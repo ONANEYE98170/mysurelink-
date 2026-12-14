@@ -3,42 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>mysurelink.com - Your Trusted Link</title>
+<title>MySureLink - Connect, Share, Love</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#f8f9ff;color:#111;text-align:center}
-header{background:#4F46E5;color:#fff;padding:50px 20px}
-header h1{font-size:42px;margin:0}
-header p{font-size:18px}
-.btn{display:inline-block;background:#25D366;color:#fff;padding:15px 30px;border-radius:30px;text-decoration:none;font-weight:bold;margin:10px}
-.btn2{background:#111}
-.box{background:#fff;margin:20px auto;padding:25px;max-width:500px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,0.08);text-align:left}
-.box h3{margin-top:0}
-footer{padding:20px;color:#777;font-size:14px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f0f2f5}
+header{background:#1877f2;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header h1{font-size:22px} header h1 span{color:#ffcc00}
+nav button{background:rgba(255,255,255,.2);color:#fff;border:0;padding:8px 12px;border-radius:20px;cursor:pointer;margin-left:4px}
+nav button.active{background:#fff;color:#1877f2;font-weight:bold}
+.container{max-width:900px;margin:20px auto;padding:0 12px}
+.card{background:#fff;padding:16px;border-radius:12px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+input,textarea,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
+.btn{background:#1877f2;color:#fff;border:0;padding:10px 18px;border-radius:8px;cursor:pointer;font-weight:bold}
+.btn-green{background:#42b72a} .btn-pink{background:#e1306c}
+.post-img{width:100%;border-radius:10px;margin-top:10px}
+.actions{display:flex;gap:10px;margin-top:10px}
+.actions button{flex:1;padding:8px;border:0;background:#f0f2f5;border-radius:8px;cursor:pointer}
+.person{display:flex;gap:10px;align-items:center}
+.person img{width:50px;height:50px;border-radius:50%;object-fit:cover}
+.hidden{display:none}
+.badge{background:#ffcc00;color:#000;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:bold}
 </style>
 </head>
 <body>
-<header>
-<h1>mysurelink.com</h1>
-<p>Your Sure Link To Trusted Services In Nigeria & Worldwide.</p>
-<a class="btn" href="https://wa.me/2348025503897">Chat On WhatsApp</a>
-</header>
-
-<div class="box">
-<h3>✅ What We Do</h3>
-<p>✔️ Verified Links & Services<br>✔️ Fast & Secure<br>✔️ Trusted Support<br>✔️ Global Access</p>
+<header><h1>My<span>SureLink</span></h1>
+<nav>
+<button onclick="showPage('feed')" id="btn-feed" class="active">Feed</button>
+<button onclick="showPage('circles')" id="btn-circles">Circles</button>
+<button onclick="showPage('ambassadors')" id="btn-ambassadors">Ambassadors</button>
+<button onclick="showPage('dating')" id="btn-dating">Dating</button>
+<button onclick="showPage('profile')" id="btn-profile">Profile</button>
+</nav></header>
+<div class="container">
+<div id="page-login" class="card"><h2>Welcome to MySureLink</h2><p>Connect, Share, Find Love.</p><input id="loginName" placeholder="Your Name e.g. Onaneye"><input id="loginEmail" placeholder="Email"><button class="btn" onclick="login()">Login / Create Account</button></div>
+<div id="page-feed" class="hidden"><div class="card"><h3 id="welcomeText">Hello!</h3><textarea id="postText" rows="3" placeholder="What's on your mind?"></textarea><input id="postImage" placeholder="Paste Image Link (optional)"><button class="btn" onclick="addPost()">Post</button></div><div id="feedList"></div></div>
+<div id="page-circles" class="hidden"><div class="card"><h3>My Circles</h3><p>Join people with same interest.</p><input id="circleName" placeholder="Create new Circle e.g. Lagos Business"><button class="btn btn-green" onclick="addCircle()">Create Circle</button><div id="circleList" style="margin-top:12px"></div></div></div>
+<div id="page-ambassadors" class="hidden"><div class="card"><h3>Ambassadors</h3><p>Top members who invite others earn rewards.</p><div id="ambList"></div><button class="btn btn-green" onclick="becomeAmbassador()">Become an Ambassador</button></div></div>
+<div id="page-dating" class="hidden"><div class="card"><h3>Dating - Find Your Match</h3><select id="myGender"><option>Male</option><option>Female</option></select><select id="lookingFor"><option>Looking for Female</option><option>Looking for Male</option></select><input id="myCity" placeholder="Your City e.g. Lagos"><button class="btn btn-pink" onclick="findMatch()">Find Matches</button><div id="matchList" style="margin-top:12px"></div></div></div>
+<div id="page-profile" class="hidden"><div class="card"><h3>My Profile</h3><p id="profileInfo"></p><input id="bioInput" placeholder="Write your bio..."><button class="btn" onclick="saveBio()">Save Bio</button></div></div>
 </div>
-
-<div class="box">
-<h3>🔥 Our Services</h3>
-<p>1. Digital Services<br>2. Business Links<br>3. Support & Guidance<br>4. And Much More...</p>
-<a class="btn btn2" href="https://wa.me/2340000000000">Get Started Now</a>
-</div>
-
-<div class="box">
-<h3>💬 Why Choose mysurelink?</h3>
-<p>We make it simple. No stress. No scam. Just a sure link you can trust.</p>
-</div>
-
-<footer>© 2026 mysurelink.com - All Rights Reserved<br>Made with trust in Nigeria</footer>
+<script>
+let userName = localStorage.getItem('msl_name') || "";
+let posts = JSON.parse(localStorage.getItem('msl_posts') || '[]');
+let circles = JSON.parse(localStorage.getItem('msl_circles') || '["Lagos Hustlers","Nollywood Fans","Tech in Nigeria"]');
+let ambassadors = JSON.parse(localStorage.getItem('msl_amb') || '[{"name":"Onaneye","points":1250},{"name":"Ada Lagos","points":980},{"name":"Tunde","points":760}]');
+if(userName){ document.getElementById('page-login').classList.add('hidden'); document.getElementById('page-feed').classList.remove('hidden'); }
+function showPage(p){
+['feed','circles','ambassadors','dating','profile'].forEach(x=>{ document.getElementById('page-'+x).classList.add('hidden'); document.getElementById('btn-'+x).classList.remove('active'); });
+document.getElementById('page-'+p).classList.remove('hidden'); document.getElementById('btn-'+p).classList.add('active');
+if(p==='feed') renderFeed(); if(p==='circles') renderCircles(); if(p==='ambassadors') renderAmb(); if(p==='profile') document.getElementById('profileInfo').innerHTML = "<b>"+userName+"</b><br>"+(localStorage.getItem('msl_bio')||'No bio yet');
+}
+function login(){ userName = document.getElementById('loginName').value || "Guest"; localStorage.setItem('msl_name', userName); document.getElementById('page-login').classList.add('hidden'); document.getElementById('page-feed').classList.remove('hidden'); document.getElementById('welcomeText').innerText = "Hello, "+userName+"!"; renderFeed(); }
+function addPost(){ let t = document.getElementById('postText').value; let img = document.getElementById('postImage').value; if(!t) return alert("Write something first"); posts.unshift({name:userName, text:t, img:img, likes:0}); localStorage.setItem('msl_posts', JSON.stringify(posts)); document.getElementById('postText').value=""; document.getElementById('postImage').value=""; renderFeed(); }
+function renderFeed(){ document.getElementById('welcomeText').innerText = "Hello, "+userName+"!"; let html=""; if(posts.length===0) html='<div class="card">No posts yet. Be the first to post!</div>'; posts.forEach((p,i)=>{ html+=`<div class="card"><b>${p.name}</b><p>${p.text}</p>${p.img?`<img class="post-img" src="${p.img}">`:''}<div class="actions"><button onclick="likePost(${i})">Like (${p.likes})</button><button onclick="alert('Comment coming in Step 2')">Comment</button><button>Share</button></div></div>`; }); document.getElementById('feedList').innerHTML=html; }
+function likePost(i){ posts[i].likes++; localStorage.setItem('msl_posts', JSON.stringify(posts)); renderFeed(); }
+function renderCircles(){ document.getElementById('circleList').innerHTML = circles.map(c=>`<div class="card" style="margin-bottom:8px">${c} <button class="btn" style="float:right;padding:5px 10px" onclick="alert('Joined ${c}')">Join</button></div>`).join(''); }
+function addCircle(){ let n=document.getElementById('circleName').value; if(!n) return; circles.push(n); localStorage.setItem('msl_circles', JSON.stringify(circles)); renderCircles(); }
+function renderAmb(){ document.getElementById('ambList').innerHTML = ambassadors.map(a=>`<div class="card person"><b>${a.name}</b> <span class="badge">${a.points} pts</span></div>`).join(''); }
+function becomeAmbassador(){ if(!ambassadors.find(a=>a.name===userName)){ ambassadors.push({name:userName, points:100}); localStorage.setItem('msl_amb', JSON.stringify(ambassadors)); renderAmb(); alert("Congratulations! You are now an Ambassador"); } }
+function findMatch(){ let city=document.getElementById('myCity').value||"Lagos"; let matches=[{name:"Ada, 24",city:city,img:"https://i.pravatar.cc/100?img=47"},{name:"Chiamaka, 26",city:city,img:"https://i.pravatar.cc/100?img=32"},{name:"Funke, 23",city:city,img:"https://i.pravatar.cc/100?img=5"}]; document.getElementById('matchList').innerHTML=matches.map(m=>`<div class="card person"><img src="${m.img}"><div><b>${m.name}</b><br>${m.city}</div><button class="btn btn-pink" style="margin-left:auto" onclick="alert('Match request sent')">Like</button></div>`).join(''); }
+function saveBio(){ localStorage.setItem('msl_bio', document.getElementById('bioInput').value); alert("Bio saved!"); }
+renderFeed(); renderCircles(); renderAmb();
+</script>
 </body>
 </html>

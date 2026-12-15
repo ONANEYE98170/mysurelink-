@@ -4,115 +4,52 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MySureLink - Feed, Teachers, Chat, Dating, Ambassadors</title>
-<meta name="description" content="MySureLink - Connect, Learn, Date, Earn as Ambassador. 30% of advert earnings shared with Ambassadors.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f0f2f5;color:#111}
-header{background:#1877f2;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-header b{font-size:20px}nav{display:flex;gap:8px;overflow:auto;padding:10px;background:#fff;position:sticky;top:52px;z-index:9}
-nav button{border:0;background:#eef2ff;padding:9px 14px;border-radius:999px;font-weight:700;cursor:pointer;white-space:nowrap}
-nav button.active{background:#1877f2;color:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#faf5ff;color:#111}
+header{background:linear-gradient(90deg,#6D28D9,#A855F7,#EC4899);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo-wrap{display:flex;align-items:center;gap:10px}.logo-wrap b{font-size:21px}
+nav{display:flex;gap:8px;overflow:auto;padding:10px;background:#fff;position:sticky;top:68px;z-index:9}
+nav button{border:0;background:#F3E8FF;padding:9px 14px;border-radius:999px;font-weight:700;cursor:pointer;white-space:nowrap;color:#6D28D9}
+nav button.active{background:#7C3AED;color:#fff}
 main{max-width:900px;margin:0 auto;padding:14px}
-.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.btn{background:#1877f2;color:#fff;border:0;padding:11px 16px;border-radius:999px;font-weight:700;cursor:pointer;width:100%;margin-top:10px}
-.btn-green{background:#00a400}.btn-gold{background:#f5b301;color:#111}
-input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin-top:8px}
-.badge{display:inline-block;background:#fff3cd;padding:5px 10px;border-radius:999px;font-weight:700;font-size:12px}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 6px rgba(109,40,217,.12);border:1px solid #F3E8FF}
+.btn{background:#7C3AED;color:#fff;border:0;padding:11px 16px;border-radius:999px;font-weight:700;cursor:pointer;width:100%;margin-top:10px}
+.btn-green{background:#00a400}.btn-gold{background:#FACC15;color:#111}.btn-pink{background:#EC4899}
+input,select,textarea{width:100%;padding:11px;border:1px solid #E9D5FF;border-radius:10px;margin-top:8px}
+.badge{display:inline-block;background:#FEF08A;padding:5px 10px;border-radius:999px;font-weight:700;font-size:12px;color:#6D28D9}
 .leader{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee}
-.ad{background:#fff8e1;border:1px dashed #f5b301;padding:14px;text-align:center;border-radius:12px;margin-bottom:14px;font-size:13px}
-.small{font-size:13px;color:#555}h2{margin:6px 0}h3{margin:8px 0}
-.footer{padding:20px;text-align:center;font-size:13px;color:#555}
-.footer a{color:#1877f2;text-decoration:none;margin:0 6px}
-.hidden{display:none}
+.ad{background:#FFF7ED;border:1px dashed #FACC15;padding:14px;text-align:center;border-radius:12px;margin-bottom:14px;font-size:13px}
+.small{font-size:13px;color:#555}.footer{padding:20px;text-align:center;font-size:13px;color:#555}.footer a{color:#7C3AED;text-decoration:none;margin:0 6px;font-weight:700}.hidden{display:none}
 </style>
 </head>
 <body>
-<header><b>MySureLink</b><span id="userLabel">Guest</span></header>
-<nav>
-<button onclick="show('feed')" id="b-feed" class="active">Feed</button>
-<button onclick="show('teachers')" id="b-teachers">Teachers 🌍 FREE</button>
-<button onclick="show('chat')" id="b-chat">Chat 🔒</button>
-<button onclick="show('dating')" id="b-dating">Dating ❤️ FREE</button>
-<button onclick="show('ambassador')" id="b-ambassador">Ambassadors 🏆</button>
-<button onclick="show('advertise')" id="b-advertise">Advertise 📢</button>
-<button onclick="show('invite')" id="b-invite">Invite Friends</button>
-<button onclick="show('profile')" id="b-profile">Profile</button>
-</nav>
+<header><div class="logo-wrap"><svg width="48" height="48" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#fff"/><circle cx="50" cy="50" r="44" fill="#6D28D9"/><text x="50" y="48" text-anchor="middle" font-size="30" font-weight="900" fill="#FACC15" font-family="Arial">MSL</text><text x="50" y="68" text-anchor="middle" font-size="9" fill="#FACC15" font-family="Arial">MY SURE LINK</text><text x="18" y="24" font-size="12" fill="#FACC15">★</text><text x="76" y="24" font-size="12" fill="#FACC15">★</text></svg><b>MySureLink</b></div><span id="userLabel">Guest</span></header>
+<nav><button onclick="show('feed')" id="b-feed" class="active">Feed</button><button onclick="show('teachers')" id="b-teachers">Teachers 🌍 FREE</button><button onclick="show('chat')" id="b-chat">Chat 🔒</button><button onclick="show('dating')" id="b-dating">Dating ❤️ FREE</button><button onclick="show('ambassador')" id="b-ambassador">Ambassadors 🏆</button><button onclick="show('advertise')" id="b-advertise">Advertise 📢</button><button onclick="show('invite')" id="b-invite">Invite Friends</button><button onclick="show('profile')" id="b-profile">Profile</button></nav>
 <main>
-
-<!-- FEED -->
-<section id="feed">
-<div class="ad">📢 ADVERTISEMENT SLOT - Google AdSense Ready<br><span class="small">Your AdSense code goes here after approval</span></div>
-<div class="card"><h2>Welcome to MySureLink</h2><p>Feed • Teachers FREE • Encrypted Chat + Voice Note • Dating FREE + Safe Chat • Ambassadors earn 30%</p><span class="badge">🏆 Ambassador: Earn 30% of Advert Earnings</span></div>
-<div class="card"><h3>Create Post (Disappears in 24hrs)</h3><textarea id="postText" placeholder="Share something..."></textarea><button class="btn" onclick="postFeed()">Post</button></div>
-<div id="feedList"></div>
-<div class="card"><h3>🏆 Top Ambassadors - Leaderboard</h3><div id="leaderboard"></div><p class="small">Top Ambassadors share 30% of advert earnings based on Active Invites.</p></div>
-</section>
-
-<!-- TEACHERS -->
-<section id="teachers" class="hidden">
-<div class="card"><h2>Teachers 🌍 — FREE</h2><p>Learn free. Find teachers for all subjects. Post your need below.</p><input id="teacherNeed" placeholder="e.g. I need Maths teacher in Lagos"><button class="btn" onclick="alert('Your teacher request posted!')">Find Teacher FREE</button></div>
-<div class="card"><h3>Featured Teachers</h3><p>✅ Mrs. Ada - English - Lagos<br>✅ Mr. Musa - Maths - Abuja<br>✅ Miss Grace - Science - Port Harcourt</p></div>
-</section>
-
-<!-- CHAT -->
-<section id="chat" class="hidden">
-<div class="card"><h2>Encrypted Chat 🔒 + Voice Note</h2><p class="small">End-to-end encrypted. Your messages are private.</p><div id="chatBox" style="border:1px solid #eee;padding:10px;border-radius:10px;min-height:100px"></div><input id="chatInput" placeholder="Type message..."><button class="btn" onclick="sendChat()">Send 🔒</button><button class="btn" style="background:#555" onclick="alert('Voice Note recorded! (Demo)')">🎤 Send Voice Note</button></div>
-</section>
-
-<!-- DATING -->
-<section id="dating" class="hidden">
-<div class="card"><h2>Dating ❤️ — FREE + Safe Chat</h2><p>Meet real people. Safe Chat only. No phone number shown until you choose.</p><div class="card" style="border:1px solid #eee">💁‍♀️ Amara, 24, Lagos - Loves music<br><button class="btn" onclick="alert('Safe Chat request sent to Amara')">Safe Chat</button></div><div class="card" style="border:1px solid #eee">🙋‍♂️ Tunde, 27, Abuja - Loves football<br><button class="btn" onclick="alert('Safe Chat request sent to Tunde')">Safe Chat</button></div></div>
-</section>
-
-<!-- AMBASSADOR -->
-<section id="ambassador" class="hidden">
-<div class="card" style="border:2px solid #f5b301"><h2>🏆 Become an Ambassador - Co-Partner</h2><p><b>You are not just a user. You are a Co-Partner.</b></p><p>Invite people. When they become Active, you earn a share of <b>30% of MySureLink Advert Earnings</b>.</p><p><b>What is ACTIVE?</b><br>✅ Sign up + Verify account<br>✅ Stay at least <b>10 minutes</b> in a session<br>✅ At least <b>5 hours in a week</b><br>✅ Do this for <b>1 whole month</b><br>Then they count as 1 Active for you.</p><p><b>Reward:</b> Undisclosed amount, based on advert earnings. More Active = Bigger Share. 30% shared every month among Ambassadors.</p></div>
-<div class="card"><h3>Your Ambassador Dashboard</h3><p>Your Name: <b id="ambName">Guest</b></p><p>Your Invite Link:</p><input id="ambLink" readonly value="https://mysurelink.com/?ref=GUEST"><button class="btn btn-green" onclick="copyLink()">Copy My Invite Link</button><p style="margin-top:12px">👥 You Invited: <b id="invitedCount">0</b> | ✅ Active: <b id="activeCount">0</b> | 💰 Estimated Share: <b>30% Pool</b></p><input id="joinAmbName" placeholder="Enter your name to join as Ambassador"><button class="btn btn-gold" onclick="joinAmb()">Join As Ambassador 🏆</button></div>
-<div class="card"><h3>How To Grow Fast</h3><p>1. Copy your link<br>2. Share on WhatsApp, Facebook, TikTok, Status<br>3. Tell them to Verify + Stay Active<br>4. Watch your Active count grow for 1 month</p></div>
-<div class="card"><h3>🏆 Ambassador Leaderboard</h3><div id="leaderboard2"></div></div>
-</section>
-
-<!-- ADVERTISE -->
-<section id="advertise" class="hidden">
-<div class="card"><h2>Advertise 📢</h2><p>Text, Banner, Image, 7 Sec Video. Reach thousands on MySureLink.</p><select id="adType"><option>Text Ad</option><option>Banner Ad</option><option>Image Ad</option><option>7 Sec Video Ad</option></select><input placeholder="Your Business Name"><input placeholder="WhatsApp Number"><button class="btn btn-green" onclick="alert('Advert request sent! We will contact you.')">Submit Advert Request</button></div>
-<div class="ad">📢 Google AdSense - Advertisement<br><span class="small">This space earns money for MySureLink + Ambassadors (30% shared)</span></div>
-</section>
-
-<!-- INVITE -->
-<section id="invite" class="hidden">
-<div class="card"><h2>Invite Friends</h2><p>Share MySureLink and grow together.</p><input id="inviteLink2" readonly value="https://mysurelink.com/?ref=GUEST"><button class="btn btn-green" onclick="copyLink()">Copy Invite Link</button><button class="btn" style="background:#25D366" onclick="alert('Opening WhatsApp Share...')">Share on WhatsApp</button></div>
-</section>
-
-<!-- PROFILE -->
-<section id="profile" class="hidden">
-<div class="card"><h2>Profile / Login</h2><input id="loginName" placeholder="Your Full Name"><input type="password" placeholder="Password"><button class="btn" onclick="login()">Login / Create Account</button><p class="small">By joining, you agree to our Terms and Privacy Policy.</p><p id="profileInfo"></p></div>
-<div class="card"><h3>Your Stats</h3><p>Ambassador Status: <b id="profileAmb">Not Yet Ambassador</b></p><p>Invited: <b id="profileInvited">0</b> | Active: <b id="profileActive">0</b></p></div>
-</section>
-
-<!-- LEGAL PAGES - AdSense Required -->
-<section id="privacy" class="hidden"><div class="card"><h2>Privacy Policy</h2><p>MySureLink respects your privacy. We collect only name, email, and activity needed to run the site. We do not sell your personal data. We use cookies and Google AdSense to show adverts. You can delete your account anytime by contacting us. For questions, contact us at support@mysurelink.com</p><button class="btn" onclick="show('feed')">Back</button></div></section>
-<section id="terms" class="hidden"><div class="card"><h2>Terms of Use</h2><p>By using MySureLink, you agree to be respectful, not post harmful content, not spam, and not click your own adverts. Ambassadors must not create fake accounts. Fake invites will be removed. MySureLink may remove accounts that break rules. Reward is based on advert earnings and Active invites as defined on Ambassador page.</p><button class="btn" onclick="show('feed')">Back</button></div></section>
-<section id="about" class="hidden"><div class="card"><h2>About Us</h2><p>MySureLink is a community platform for Feed, Free Teachers, Encrypted Chat, Free Dating, and Ambassadors. Our mission is to connect people in Nigeria and Africa and reward those who help the community grow. Ambassadors are Co-Partners sharing 30% of advert earnings.</p><button class="btn" onclick="show('feed')">Back</button></div></section>
-<section id="contact" class="hidden"><div class="card"><h2>Contact Us</h2><p>Email: support@mysurelink.com<br>Website: www.mysurelink.com<br>We reply within 48 hours.</p><button class="btn" onclick="show('feed')">Back</button></div></section>
-
+<section id="feed"><div class="ad">📢 ADVERTISEMENT SLOT - Google AdSense Ready</div><div class="card"><h2>Welcome to MySureLink 💜</h2><p>Feed • Teachers FREE • Encrypted Chat + Voice Note • Dating FREE + Safe Chat • Ambassadors earn 30%</p><span class="badge">🏆 Ambassador: Earn 30% of Advert Earnings</span></div><div class="card"><h3>Create Post (Disappears in 24hrs)</h3><textarea id="postText" placeholder="Share something..."></textarea><button class="btn" onclick="postFeed()">Post</button></div><div id="feedList"></div><div class="card"><h3>🏆 Top Ambassadors - Leaderboard</h3><div id="leaderboard"></div></div></section>
+<section id="teachers" class="hidden"><div class="card"><h2>Teachers 🌍 — FREE</h2><input placeholder="e.g. I need Maths teacher in Lagos"><button class="btn" onclick="alert('Your teacher request posted!')">Find Teacher FREE</button></div></section>
+<section id="chat" class="hidden"><div class="card"><h2>Encrypted Chat 🔒 + Voice Note</h2><div id="chatBox" style="border:1px solid #eee;padding:10px;border-radius:10px;min-height:100px"></div><input id="chatInput" placeholder="Type message..."><button class="btn" onclick="sendChat()">Send 🔒</button></div></section>
+<section id="dating" class="hidden"><div class="card"><h2>Dating ❤️ — FREE + Safe Chat</h2><div class="card" style="border:1px solid #eee">💁‍♀️ Amara, 24, Lagos<br><button class="btn btn-pink" onclick="alert('Safe Chat request sent')">Safe Chat</button></div></div></section>
+<section id="ambassador" class="hidden"><div class="card" style="border:2px solid #FACC15"><h2>🏆 Become an Ambassador - Co-Partner</h2><p>Invite people. When they become Active, you earn a share of <b>30% of MySureLink Advert Earnings</b>.</p><p><b>What is ACTIVE?</b><br>✅ Sign up + Verify<br>✅ Stay at least <b>10 minutes</b><br>✅ At least <b>5 hours in a week</b><br>✅ Do this for <b>1 whole month</b></p><p><b>Reward:</b> Undisclosed amount, based on advert earnings. More Active = Bigger Share.</p></div><div class="card"><h3>Your Ambassador Dashboard</h3><p>Your Name: <b id="ambName">Guest</b></p><input id="ambLink" readonly value="https://mysurelink.com/?ref=GUEST"><button class="btn btn-green" onclick="copyLink()">Copy My Invite Link</button><p>👥 Invited: <b id="invitedCount">0</b> | ✅ Active: <b id="activeCount">0</b> | 💰 Share: <b>30% Pool</b></p><input id="joinAmbName" placeholder="Enter your name to join"><button class="btn btn-gold" onclick="joinAmb()">Join As Ambassador 🏆</button></div><div class="card"><h3>🏆 Leaderboard</h3><div id="leaderboard2"></div></div></section>
+<section id="advertise" class="hidden"><div class="card"><h2>Advertise 📢</h2><p>Text, Banner, Image, 7 Sec Video.</p><select><option>Text Ad</option><option>Banner Ad</option><option>Image Ad</option><option>7 Sec Video Ad</option></select><input placeholder="Your Business Name"><button class="btn btn-green" onclick="alert('Advert request sent!')">Submit Advert Request</button></div></section>
+<section id="invite" class="hidden"><div class="card"><h2>Invite Friends</h2><input id="inviteLink2" readonly value="https://mysurelink.com/?ref=GUEST"><button class="btn btn-green" onclick="copyLink()">Copy Invite Link</button></div></section>
+<section id="profile" class="hidden"><div class="card"><h2>Profile / Login</h2><input id="loginName" placeholder="Your Full Name"><input type="password" placeholder="Password"><button class="btn" onclick="login()">Login / Create Account</button><p id="profileInfo"></p></div><div class="card"><p>Ambassador: <b id="profileAmb">Not Yet</b> | Invited: <b id="profileInvited">0</b> | Active: <b id="profileActive">0</b></p></div></section>
+<section id="privacy" class="hidden"><div class="card"><h2>Privacy Policy</h2><p>MySureLink respects your privacy. We do not sell your data. We use Google AdSense. Contact: support@mysurelink.com</p><button class="btn" onclick="show('feed')">Back</button></div></section>
+<section id="terms" class="hidden"><div class="card"><h2>Terms of Use</h2><p>Be respectful, no spam, no fake accounts, no clicking your own adverts. Reward based on advert earnings and Active invites.</p><button class="btn" onclick="show('feed')">Back</button></div></section>
+<section id="about" class="hidden"><div class="card"><h2>About Us</h2><p>MySureLink connects people in Nigeria and Africa. Ambassadors are Co-Partners sharing 30% of advert earnings.</p><button class="btn" onclick="show('feed')">Back</button></div></section>
+<section id="contact" class="hidden"><div class="card"><h2>Contact Us</h2><p>Email: support@mysurelink.com<br>Website: www.mysurelink.com</p><button class="btn" onclick="show('feed')">Back</button></div></section>
 </main>
-<div class="footer"><a href="#" onclick="show('about');return false">About Us</a> | <a href="#" onclick="show('privacy');return false">Privacy Policy</a> | <a href="#" onclick="show('terms');return false">Terms of Use</a> | <a href="#" onclick="show('contact');return false">Contact Us</a><br>© 2026 MySureLink - All Rights Reserved</div>
-
+<div class="footer"><a href="#" onclick="show('about');return false">About Us</a> | <a href="#" onclick="show('privacy');return false">Privacy Policy</a> | <a href="#" onclick="show('terms');return false">Terms</a> | <a href="#" onclick="show('contact');return false">Contact Us</a><br>© 2026 MySureLink 💜</div>
 <script>
-let user = localStorage.getItem('msl_name')||'Guest';
-let invited = parseInt(localStorage.getItem('msl_invited')||'0');
-let active = parseInt(localStorage.getItem('msl_active')||'0');
-let isAmb = localStorage.getItem('msl_amb')==='1';
+let user=localStorage.getItem('msl_name')||'Guest';let invited=parseInt(localStorage.getItem('msl_invited')||'0');let active=parseInt(localStorage.getItem('msl_active')||'0');let isAmb=localStorage.getItem('msl_amb')==='1';
 function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));let b=document.getElementById('b-'+id);if(b)b.classList.add('active');window.scrollTo(0,0)}
-function updateUI(){document.getElementById('userLabel').innerText='Hello, '+user;document.getElementById('ambName').innerText=user;let link='https://mysurelink.com/?ref='+user.toUpperCase().replace(/[^A-Z0-9]/g,'');document.getElementById('ambLink').value=link;document.getElementById('inviteLink2').value=link;document.getElementById('invitedCount').innerText=invited;document.getElementById('activeCount').innerText=active;document.getElementById('profileInvited').innerText=invited;document.getElementById('profileActive').innerText=active;document.getElementById('profileAmb').innerText=isAmb?'✅ Ambassador - Co-Partner (30% Share)':'Not Yet Ambassador';let leaders=[{n:'Chiamaka',a:42},{n:'Ibrahim',a:35},{n:'Funke',a:28},{n:user,a:active},{n:'David',a:18}].sort((x,y)=>y.a-x.a);let h=leaders.map((l,i)=>`<div class="leader"><span>${i+1}. ${l.n} ${i==0?'👑':''}</span><b>${l.a} Active</b></div>`).join('');document.getElementById('leaderboard').innerHTML=h;document.getElementById('leaderboard2').innerHTML=h;}
-function login(){let n=document.getElementById('loginName').value.trim();if(!n)return alert('Enter your name');user=n;localStorage.setItem('msl_name',n);document.getElementById('profileInfo').innerText='Welcome '+n+'! Your account is created.';updateUI();alert('Welcome '+n+'!');}
-function joinAmb(){let n=document.getElementById('joinAmbName').value.trim()||user;if(n==='Guest')return alert('Enter your name first');user=n;isAmb=true;localStorage.setItem('msl_name',n);localStorage.setItem('msl_amb','1');updateUI();alert('Congratulations '+n+'! You are now an Ambassador Co-Partner. Share your link to earn 30% share!');}
-function copyLink(){let el=document.getElementById('ambLink');el.select();document.execCommand('copy');alert('Link copied! Share it now: '+el.value);}
-function postFeed(){let t=document.getElementById('postText').value.trim();if(!t)return alert('Write something');let d=document.createElement('div');d.className='card';d.innerHTML=`<b>${user}</b> <span class="small">• Now • Disappears in 24hrs</span><p>${t}</p>`;document.getElementById('feedList').prepend(d);document.getElementById('postText').value='';}
+function updateUI(){document.getElementById('userLabel').innerText='Hello, '+user;document.getElementById('ambName').innerText=user;let link='https://mysurelink.com/?ref='+user.toUpperCase().replace(/[^A-Z0-9]/g,'');document.getElementById('ambLink').value=link;document.getElementById('inviteLink2').value=link;document.getElementById('invitedCount').innerText=invited;document.getElementById('activeCount').innerText=active;document.getElementById('profileInvited').innerText=invited;document.getElementById('profileActive').innerText=active;document.getElementById('profileAmb').innerText=isAmb?'✅ Ambassador (30% Share)':'Not Yet';let leaders=[{n:'Chiamaka',a:42},{n:'Ibrahim',a:35},{n:'Funke',a:28},{n:user,a:active},{n:'David',a:18}].sort((x,y)=>y.a-x.a);let h=leaders.map((l,i)=>`<div class="leader"><span>${i+1}. ${l.n} ${i==0?'👑':''}</span><b>${l.a} Active</b></div>`).join('');document.getElementById('leaderboard').innerHTML=h;document.getElementById('leaderboard2').innerHTML=h;}
+function login(){let n=document.getElementById('loginName').value.trim();if(!n)return alert('Enter your name');user=n;localStorage.setItem('msl_name',n);document.getElementById('profileInfo').innerText='Welcome '+n+'!';updateUI();alert('Welcome '+n+'!');}
+function joinAmb(){let n=document.getElementById('joinAmbName').value.trim()||user;if(n==='Guest')return alert('Enter your name first');user=n;isAmb=true;localStorage.setItem('msl_name',n);localStorage.setItem('msl_amb','1');updateUI();alert('Congratulations '+n+'! You are now Ambassador!');}
+function copyLink(){let el=document.getElementById('ambLink');el.select();document.execCommand('copy');alert('Link copied: '+el.value);}
+function postFeed(){let t=document.getElementById('postText').value.trim();if(!t)return alert('Write something');let d=document.createElement('div');d.className='card';d.innerHTML=`<b>${user}</b><p>${t}</p>`;document.getElementById('feedList').prepend(d);document.getElementById('postText').value='';}
 function sendChat(){let t=document.getElementById('chatInput').value.trim();if(!t)return;document.getElementById('chatBox').innerHTML+=`<div><b>You:</b> ${t} 🔒</div>`;document.getElementById('chatInput').value='';}
-// Check ref link - if someone joins via ref, count it for ambassador (demo)
 let params=new URLSearchParams(location.search);if(params.get('ref')){invited++;localStorage.setItem('msl_invited',invited);}
-// Demo: simulate active growth after 1 month logic (for testing)
 updateUI();show('feed');
 </script>
 </body>

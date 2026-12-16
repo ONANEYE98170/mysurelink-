@@ -605,5 +605,43 @@ updateUI();show('feed');
   window.openAdvertNow = openAdvertNow;
 })();
 </script>
+  <script>
+// ADVERT TEST - catches ANY element
+(function(){
+  function openAdvertNow(){
+    alert('Advert button tapped! Opening Advert...');
+    var all = document.querySelectorAll('main section, section');
+    all.forEach(function(s){ if(s.id!=='advertise') s.classList.add('hidden'); });
+    var sec = document.getElementById('advertise');
+    if(!sec){
+      sec = document.createElement('section');
+      sec.id = 'advertise';
+      var m = document.querySelector('main');
+      if(m) m.appendChild(sec); else document.body.insertBefore(sec, document.querySelector('footer'));
+    }
+    sec.innerHTML = '<div class="card"><h2>Advertise 📢 — Create Your Advert</h2><p>STEP 1 - Fill this form:</p><input placeholder="Your Business Name *"><input placeholder="What do you sell? *"><input placeholder="WhatsApp Number *"><button class="btn btn-gold" onclick="alert(\'Advert Published!\')">✅ PUBLISH My Advert</button></div>';
+    sec.classList.remove('hidden');
+    sec.style.display = 'block';
+    sec.style.visibility = 'visible';
+    window.scrollTo(0,0);
+  }
+  window.openAdvertNow = openAdvertNow;
+  // Catch ANY click on ANY element with Advertise text
+  document.addEventListener('click', function(e){
+    var el = e.target;
+    var txt = (el.textContent||'').trim();
+    // Also check parent
+    if(el.parentElement) txt = txt + ' ' + (el.parentElement.textContent||'');
+    if(txt.includes('Advertise')){
+      e.preventDefault();
+      e.stopPropagation();
+      openAdvertNow();
+    }
+  }, true);
+  // Also force if URL has advert
+  if(window.location.href.includes('advert')) setTimeout(openAdvertNow, 800);
+  console.log('ADVERT FIX LOADED');
+})();
+</script>
 </body>
 </html>

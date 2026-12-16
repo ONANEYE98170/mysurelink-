@@ -444,5 +444,103 @@ updateUI();show('feed');
   setTimeout(enforceAuth, 1000);
 })();
 </script>
+  <script>
+// TWO LAYERS: Sign Up on top, Login below
+(function(){
+  function getAccounts(){ try{ return JSON.parse(localStorage.getItem('msl_accounts')||'[]'); }catch(e){ return []; } }
+  function saveAccounts(a){ localStorage.setItem('msl_accounts', JSON.stringify(a)); }
+
+  function addLoginBox(){
+    if(document.getElementById('loginBox')) return;
+    let loginCard = document.getElementById('loginCard');
+    if(!loginCard) return;
+    let box = document.createElement('div');
+    box.id = 'loginBox';
+    box.className = 'card';
+    box.style.cssText = 'border:2px solid #6D28D9;margin-top:14px;';
+    box.innerHTML = `
+      <h2 style="margin:0">Login 💜</h2>
+      <p class="small">Already have an account? Login here.</p>
+      <label class="small"><b>Username / Phone Number / Email *</b></label>
+      <input id="loginIdentifier" placeholder="e.g. Chiamaka OR 0803... OR you@gmail.com">
+      <label class="small"><b>Password *</b></label>
+      <input id="loginPassword" type="password" placeholder="Enter your password">
+      <button class="btn" style="background:#111" onclick="loginExisting()">Login →</button>
+      <p class="small" id="loginError" style="color:#DC2626"></p>
+      <p class="small">New here? Fill the Create Account form above 👆</p>
+    `;
+    loginCard.parentNode.insertBefore(box, loginCard.nextSibling);
+  }
+
+  // When user creates account, also save to accounts list so they can login later
+  let oldLogin = window.login;
+  window.login = function(){
+    let n = (document.getElementById('loginName')||{}).value || '';
+    let p = (document.getElementById('loginPhone')||{}).value || '';
+    let e = (document.getElementById('loginEmail')||{}).value || '';
+    let pw = (document.getElementById('loginPass')||{}).value || '';
+    let r = null;
+    if(oldLogin) r = oldLogin();
+    // Only save if signup actually succeeded (user is now logged in)
+    setTimeout(function(){
+      if(localStorage.getItem('msl_name') && localStorage.getItem('msl_name')!=='Guest' && pw){
+        let accs = getAccounts();
+        // Avoid duplicate
+        if(!accs.find(a=>a.phone===p && p)){
+          accs.push({name: n.trim(), phone: p.trim(), email: e.trim().toLowerCase(), pass: pw});
+          saveAccounts(accs);
+        }
+      }
+    }, 200);
+    return r;
+  };
+
+  window.loginExisting = function(){
+    let ident = (document.getElementById('loginIdentifier')||{}).value || '';
+    ident = ident.trim();
+    let pw = (document.getElementById('loginPassword')||{}).value || '';
+    let err = document.getElementById('loginError');
+    if(!ident) { if(err) err.innerText='Enter Username / Phone / Email'; return alert('Enter Username / Phone / Email'); }
+    if(!pw) { if(err) err.innerText='Enter Password'; return alert('Enter Password'); }
+
+    let accs = getAccounts();
+    let low = ident.toLowerCase();
+    let found = accs.find(a => 
+      (a.name && a.name.toLowerCase()===low) ||
+      (a.phone && a.phone.replace(/\s/g,'')===ident.replace(/\s/g,'')) ||
+      (a.email && a.email.toLowerCase()===low)
+    );
+
+    // Fallback: if only 1 account ever created on this phone, allow it (old users)
+    if(!found && accs.length===0){
+      let curName = localStorage.getItem('msl_name');
+      let curPhone = localStorage.getItem('msl_phone');
+      let curEmail = localStorage.getItem('msl_email');
+      // Old version did not save password, so we accept any password for old single user and then save it
+      if(curName && (curName.toLowerCase()===low || curPhone===ident || (curEmail||'').toLowerCase()===low)){
+        found = {name:curName, phone:curPhone, email:curEmail, pass:pw};
+        saveAccounts([found]);
+      }
+    }
+
+    if(!found){ if(err) err.innerText='Account not found. Please Create Account above first.'; return alert('Account not found. Please Create Account above first.'); }
+    if(found.pass !== pw){ if(err) err.innerText='Wrong password. Try again.'; return alert('Wrong password. Try again.'); }
+
+    // Success - log them in
+    localStorage.setItem('msl_name', found.name);
+    localStorage.setItem('msl_phone', found.phone||'-');
+    localStorage.setItem('msl_email', found.email||'-');
+    if(err) err.innerText='';
+    alert('Welcome back '+found.name+'! 💜');
+    if(window.enforceAuth) window.enforceAuth();
+    if(window.updateUI) updateUI();
+    if(window.show) show('feed');
+  };
+
+  document.addEventListener('DOMContentLoaded', addLoginBox);
+  setTimeout(addLoginBox, 500);
+  setTimeout(addLoginBox, 1500);
+})();
+</script>
 </body>
 </html>

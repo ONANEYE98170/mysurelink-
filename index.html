@@ -583,35 +583,170 @@ updateUI();show('feed');
   }, true);
 })();
 </script>
+  
     <script>
-      </div>`;
-    document.body.appendChild(div);
-    window._cats = cats;
-  }
-  window.renderNews = function(){
-    let list = document.getElementById('newsList'); if(!list) return;
-    let filtered = newsData.filter(n => currentCat==='All' || n.tag===currentCat);
-    list.innerHTML = filtered.map(n=>`
-if(document.getElementById('newsHeaderBtn')) return;
+// ONE CODE: 6 HEADERS + NEWS (9 Categories + Direct Link) + ADVERT AT NEWS FOOTER
+(function(){
+  function slugify(s){ return (s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').substring(0,50) || 'news'; }
+  let cats = [
+    {name:'Education', emoji:'📚'},
+    {name:'Sports', emoji:'⚽'},
+    {name:'Business & Economy', emoji:'💰'},
+    {name:'Life', emoji:'💛'},
+    {name:'Religion', emoji:'🙏'},
+    {name:'Politics', emoji:'🏛️'},
+    {name:'Health', emoji:'💚'},
+    {name:'Nature', emoji:'🌿'},
+    {name:'Entertainment', emoji:'🎬'},
+  ];
+  let newsData = [
+    {title:'WAEC / JAMB: 5 Mistakes Students Must Avoid This Year', body:'Many students fail not because they are dull, but because of these common mistakes. Share with a student you know.', tag:'Education', time:'2h ago', slug:'waec-jamb-mistakes'},
+    {title:'Super Eagles: Who Will Score First This Weekend?', body:'Fans are debating the starting line-up. Drop your prediction — who scores first?', tag:'Sports', time:'4h ago', slug:'super-eagles-who-scores-first'},
+    {title:'Business & Economy: 3 Small Businesses You Can Start With Little Capital', body:'No big capital needed. These 3 businesses are working for many Nigerians right now, despite the economy.', tag:'Business & Economy', time:'6h ago', slug:'small-businesses-little-capital'},
+    {title:'Life Issues: How To Handle Stress And Stay Happy', body:'Life is hard for many people right now. Here are simple, real ways people are coping and staying strong.', tag:'Life', time:'8h ago', slug:'handle-stress-stay-happy'},
+    {title:'Religion: Powerful Prayer For A New Week', body:'A short prayer and encouragement to start your week with peace, favour and open doors.', tag:'Religion', time:'10h ago', slug:'powerful-prayer-new-week'},
+    {title:'Politics: What Nigerians Are Saying About The Next Election', body:'Everybody is talking. What do you think Nigeria needs most right now? Drop your view — respectfully.', tag:'Politics', time:'9h ago', slug:'nigerians-say-about-election'},
+    {title:'Health: 5 Simple Habits That Protect Your Health Every Day', body:'Drink water, sleep well, walk daily. Small habits that doctors say make a big difference.', tag:'Health', time:'5h ago', slug:'health-habits'},
+    {title:'Nature: Beautiful Places In Nigeria Many People Have Never Visited', body:'From waterfalls to hills, Nigeria is full of beautiful nature. Which one have you visited?', tag:'Nature', time:'7h ago', slug:'beautiful-places-nigeria'},
+    {title:'Entertainment: Top Movies & Music Everyone Is Talking About', body:'New songs, new movies, new gist. What are you watching and listening to this week?', tag:'Entertainment', time:'3h ago', slug:'top-movies-music-talking-about'},
+  ];
+  // ADVERTS FOR NEWS FOOTER
+  let advertData = [
+    {title:'📢 Advertise Here', body:'Your business can be here! Reach thousands on MySureLink News. Click below to advertise.', link:'?go=advertise'}
+  ];
+  let currentCat = 'All';
+  let focusSlug = '';
+  function addNewsBtn(){
+    if(document.getElementById('newsHeaderBtn')) return;
     let nav = document.querySelector('nav') || document.querySelector('header');
     if(!nav) return;
     let btn = document.createElement('button');
     btn.id = 'newsHeaderBtn';
     btn.textContent = '📰 News';
     btn.style.cssText = 'background:#111827;color:#fff;border:0;padding:8px 14px;border-radius:999px;font-weight:700;margin-left:6px;cursor:pointer';
+    btn.onclick = function(){ showNews(); };
+    nav.appendChild(btn);
+  }
+  function createNewsPage(){
+    if(document.getElementById('newsPage')) return;
+    let div = document.createElement('div');
+    div.id = 'newsPage';
+    div.style.cssText = 'display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#FFF7F0;z-index:99999;overflow-y:auto;padding:16px;padding-bottom:80px';
+    let tabs = '<button onclick="filterCat(\'All\')" style="background:#111827;color:#fff;border:0;padding:7px 14px;border-radius:999px;white-space:nowrap">All</button>' + cats.map(c=>`<button onclick="filterCat('${c.name}')" style="background:#fff;border:1px solid #ddd;padding:7px 14px;border-radius:999px;white-space:nowrap">${c.emoji} ${c.name}</button>`).join('');
+    let postBoxes = cats.map((c,i)=>`
+      <div style="background:#fff;border:1px solid #eee;border-radius:14px;padding:12px;margin-bottom:12px">
+        <b>${c.emoji} Post ${c.name} News</b>
+        <input id="title-${i}" placeholder="Title for ${c.name}..." style="width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;margin:8px 0;box-sizing:border-box">
+        <textarea id="body-${i}" placeholder="Write ${c.name} news body here... (bigger box)" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;min-height:110px;box-sizing:border-box"></textarea>
+        <button onclick="addNewsFor(${i})" style="background:#111827;color:#fff;border:0;padding:8px 20px;border-radius:999px;font-weight:700;margin-top:8px">Post</button>
+      </div>`).join('');
+    div.innerHTML = `
+      <div style="max-width:520px;margin:0 auto">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h2 style="margin:0">📰 MySureLink News</h2>
+          <button onclick="document.getElementById('newsPage').style.display='none'" style="background:#eee;border:0;border-radius:50%;width:34px;height:34px;font-size:18px">✕</button>
+        </div>
+        <p style="color:#666;font-size:14px">Education • Sports • Business & Economy • Life • Religion • Politics • Health • Nature • Entertainment</p>
+        <div style="display:flex;gap:6px;overflow-x:auto;padding:6px 0">${tabs}</div>
+        <input id="newsSearch" placeholder="🔍 Search news..." oninput="filterNews()" style="width:100%;padding:12px;border-radius:999px;border:1px solid #ddd;margin:8px 0;box-sizing:border-box">
+        <div id="newsList"></div>
+        <h3 style="margin:18px 0 10px 0">✍️ Post News (Admin) — One Box Per Category</h3>
+        <div id="postBoxes">${postBoxes}</div>
+        <!-- ADVERT AT FOOTER OF NEWS PAGE -->
+        <h3 style="margin:22px 0 10px 0">🪧 Advert — Shows at Footer of News Page</h3>
+        <div id="newsAdvertFooter"></div>
+        <div style="background:#fff;border:1px solid #eee;border-radius:14px;padding:12px;margin-bottom:12px">
+          <b>🪧 Post Advert for News Footer</b>
+          <input id="advertTitle" placeholder="Advert Title... e.g. Mama Nkechi Shop" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;margin:8px 0;box-sizing:border-box">
+          <textarea id="advertBody" placeholder="Write advert body here... (bigger box) e.g. We sell... Call 080..." style="width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;min-height:110px;box-sizing:border-box"></textarea>
+          <input id="advertLink" placeholder="Advert link / WhatsApp number (optional)" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;margin:8px 0;box-sizing:border-box">
+          <button onclick="addAdvert()" style="background:#F97316;color:#fff;border:0;padding:8px 20px;border-radius:999px;font-weight:700;margin-top:4px">Post Advert</button>
+        </div>
+      </div>`;
+    document.body.appendChild(div);
+    window._cats = cats;
+  }
+  window.renderAdvert = function(){
+    let box = document.getElementById('newsAdvertFooter'); if(!box) return;
+    box.innerHTML = advertData.map(a=>`
+      <div style="background:#111827;color:#fff;border-radius:14px;padding:16px;margin-bottom:12px;text-align:center">
+        <div style="font-size:11px;letter-spacing:1px;color:#FDBA74;font-weight:700">ADVERTISEMENT</div>
+        <h3 style="margin:8px 0 6px 0">${a.title}</h3>
+        <p style="color:#E5E7EB;margin:0 0 12px 0;font-size:14px">${a.body}</p>
+        <button onclick="window.location.href='https://www.mysurelink.com/?go=advertise'" style="background:#F97316;color:#fff;border:0;padding:10px 20px;border-radius:999px;font-weight:700">Advertise Here / Contact Us</button>
+      </div>`).join('');
+  };
+  window.addAdvert = function(){
+    let t = document.getElementById('advertTitle').value.trim();
+    let b = document.getElementById('advertBody').value.trim();
+    if(!t||!b){ alert('Fill Advert Title and Body'); return; }
+    advertData.unshift({title:t, body:b});
+    document.getElementById('advertTitle').value=''; document.getElementById('advertBody').value=''; document.getElementById('advertLink').value='';
+    renderAdvert(); alert('✅ Advert Posted! It will show at the footer of News Page.');
+  };
+  window.renderNews = function(){
+    let list = document.getElementById('newsList'); if(!list) return;
+    let filtered = newsData.filter(n => currentCat==='All' || n.tag===currentCat);
+    if(focusSlug){ filtered.sort((a,b)=> (b.slug===focusSlug) - (a.slug===focusSlug)); }
+    list.innerHTML = filtered.map(n=>{
+      let isFocus = n.slug===focusSlug;
+      let link = 'https://www.mysurelink.com/?go=news&post=' + n.slug;
+      return `
+      <div id="news-${n.slug}" style="background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;${isFocus?'border:2px solid #25D366;box-shadow:0 0 0 3px #D1FAE5':''}">
+        ${isFocus?'<div style="background:#25D366;color:#fff;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;display:inline-block">👆 You opened this news</div>':''}
+        <div style="margin-top:8px"><span style="background:#FEF3C7;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700">${n.tag} • ${n.time}</span></div>
+        <h3 style="margin:8px 0 6px 0">${n.title}</h3>
+        <p style="color:#555;margin:0 0 10px 0;font-size:14px">${n.body}</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button onclick="shareNewsOne('${n.slug}')" style="background:#25D366;color:#fff;border:0;padding:8px 14px;border-radius:999px;font-weight:700">↗ Share on WhatsApp</button>
+          <button onclick="copyNewsLink('${n.slug}')" style="background:#111827;color:#fff;border:0;padding:8px 14px;border-radius:999px;font-weight:700">🔗 Copy Link</button>
+        </div>
+        <div style="font-size:12px;color:#888;margin-top:8px;word-break:break-all">Link: ${link}</div>
+      </div>`;
+    }).join('');
+    renderAdvert();
+    if(focusSlug){ setTimeout(function(){ let el=document.getElementById('news-'+focusSlug); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }, 300); }
+  };
+  window.filterCat = function(cat){ currentCat = cat; focusSlug=''; renderNews(); };
+  window.filterNews = function(){
+    let q = (document.getElementById('newsSearch').value||'').toLowerCase();
+    document.querySelectorAll('#newsList > div').forEach(c=>{ c.style.display = c.textContent.toLowerCase().includes(q) ? 'block' : 'none'; });
+  };
+  window.addNewsFor = function(i){
+    let cat = window._cats[i].name;
+    let t = document.getElementById('title-'+i).value.trim();
+    let b = document.getElementById('body-'+i).value.trim();
+    if(!t||!b){ alert('Fill Title and Body for ' + cat); return; }
+    let slug = slugify(t);
+    newsData.unshift({title:t, body:b, tag:cat, time:'Just now', slug:slug});
     document.getElementById('title-'+i).value=''; document.getElementById('body-'+i).value='';
-    currentCat='All'; renderNews(); alert('✅ ' + cat + ' News Published!');
+    currentCat='All'; focusSlug=slug; renderNews();
+    alert('✅ ' + cat + ' News Published!\n\nDirect link:\nhttps://www.mysurelink.com/?go=news&post=' + slug);
   };
-  window.shareNewsOne = function(title){
-    let url = 'https://www.mysurelink.com/?go=news';
-    window.open('https://wa.me/?text=' + encodeURIComponent('📰 ' + title + ' — Read on MySureLink News: ' + url), '_blank');
+  window.copyNewsLink = function(slug){
+    let link = 'https://www.mysurelink.com/?go=news&post=' + slug;
+    if(navigator.clipboard) navigator.clipboard.writeText(link).then(function(){ alert('✅ Link copied:\n' + link); });
+    else { prompt('Copy this link:', link); }
   };
-  window.showNews = function(){ createNewsPage(); currentCat='All'; renderNews(); document.getElementById('newsPage').style.display='block'; };
-  // LINKS FOR 6 HEADERS
+  window.shareNewsOne = function(slug){
+    let n = newsData.find(x=>x.slug===slug);
+    let link = 'https://www.mysurelink.com/?go=news&post=' + slug;
+    let title = n ? n.title : 'News';
+    window.open('https://wa.me/?text=' + encodeURIComponent('📰 ' + title + ' — Read it here: ' + link), '_blank');
+  };
+  window.showNews = function(postSlug){
+    createNewsPage();
+    if(postSlug){ focusSlug = postSlug; currentCat='All'; }
+    else if(!focusSlug){ currentCat='All'; }
+    renderNews(); renderAdvert();
+    document.getElementById('newsPage').style.display='block';
+  };
   function openGo(){
-    let go = (new URLSearchParams(window.location.search).get('go')||'').toLowerCase().trim();
+    let params = new URLSearchParams(window.location.search);
+    let go = (params.get('go')||'').toLowerCase().trim();
+    let post = params.get('post') || '';
     if(!go) return;
-    if(go === 'news'){ setTimeout(function(){ if(window.showNews) window.showNews(); }, 800); return; }
+    if(go === 'news'){ setTimeout(function(){ if(window.showNews) window.showNews(post); }, 800); return; }
     if(go === 'advertise' || go === 'advert'){ setTimeout(function(){ if(window.showOldFull) window.showOldFull(); else if(window.showAdvertPopup) window.showAdvertPopup(); }, 800); return; }
     let map = {'findlove':'Find Love','dating':'Find Love','love':'Find Love','ambassador':'Ambassador','ambassadors':'Ambassador','circles':'Circle','circle':'Circle','feed':'Feed','home':'Feed'};
     let word = map[go] || go;
@@ -620,5 +755,7 @@ if(document.getElementById('newsHeaderBtn')) return;
   addNewsBtn(); setInterval(addNewsBtn, 2000);
   window.addEventListener('load', openGo); setTimeout(openGo, 1000);
 })();
+</script> 
+    
 </body>
 </html>

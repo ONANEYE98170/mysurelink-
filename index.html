@@ -583,5 +583,115 @@ updateUI();show('feed');
   }, true);
 })();
 </script>
+  <script>
+// ONE CODE: NEWS (9 Categories, Each With Its Own Post Boxes) + ALL SHARE LINKS
+(function(){
+  let cats = [
+    {name:'Education', emoji:'📚'},
+    {name:'Sports', emoji:'⚽'},
+    {name:'Business & Economy', emoji:'💰'},
+    {name:'Life', emoji:'💛'},
+    {name:'Religion', emoji:'🙏'},
+    {name:'Politics', emoji:'🏛️'},
+    {name:'Health', emoji:'💚'},
+    {name:'Nature', emoji:'🌿'},
+    {name:'Entertainment', emoji:'🎬'},
+  ];
+  let newsData = [
+    {title:'WAEC / JAMB: 5 Mistakes Students Must Avoid This Year', body:'Many students fail not because they are dull, but because of these common mistakes. Share with a student you know.', tag:'Education', time:'2h ago'},
+    {title:'Super Eagles: Who Will Score First This Weekend?', body:'Fans are debating the starting line-up. Drop your prediction — who scores first?', tag:'Sports', time:'4h ago'},
+    {title:'Business & Economy: 3 Small Businesses You Can Start With Little Capital', body:'No big capital needed. These 3 businesses are working for many Nigerians right now, despite the economy.', tag:'Business & Economy', time:'6h ago'},
+    {title:'Life Issues: How To Handle Stress And Stay Happy', body:'Life is hard for many people right now. Here are simple, real ways people are coping and staying strong.', tag:'Life', time:'8h ago'},
+    {title:'Religion: Powerful Prayer For A New Week', body:'A short prayer and encouragement to start your week with peace, favour and open doors.', tag:'Religion', time:'10h ago'},
+    {title:'Politics: What Nigerians Are Saying About The Next Election', body:'Everybody is talking. What do you think Nigeria needs most right now? Drop your view — respectfully.', tag:'Politics', time:'9h ago'},
+    {title:'Health: 5 Simple Habits That Protect Your Health Every Day', body:'Drink water, sleep well, walk daily. Small habits that doctors say make a big difference.', tag:'Health', time:'5h ago'},
+    {title:'Nature: Beautiful Places In Nigeria Many People Have Never Visited', body:'From waterfalls to hills, Nigeria is full of beautiful nature. Which one have you visited?', tag:'Nature', time:'7h ago'},
+    {title:'Entertainment: Top Movies & Music Everyone Is Talking About', body:'New songs, new movies, new gist. What are you watching and listening to this week?', tag:'Entertainment', time:'3h ago'},
+  ];
+  let currentCat = 'All';
+  function addNewsBtn(){
+    if(document.getElementById('newsHeaderBtn')) return;
+    let nav = document.querySelector('nav') || document.querySelector('header');
+    if(!nav) return;
+    let btn = document.createElement('button');
+    btn.id = 'newsHeaderBtn';
+    btn.textContent = '📰 News';
+    btn.style.cssText = 'background:#111827;color:#fff;border:0;padding:8px 14px;border-radius:999px;font-weight:700;margin-left:6px;cursor:pointer';
+    btn.onclick = function(){ showNews(); };
+    nav.appendChild(btn);
+  }
+  function createNewsPage(){
+    if(document.getElementById('newsPage')) return;
+    let div = document.createElement('div');
+    div.id = 'newsPage';
+    div.style.cssText = 'display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#FFF7F0;z-index:99999;overflow-y:auto;padding:16px;padding-bottom:80px';
+    let tabs = '<button onclick="filterCat(\'All\')" style="background:#111827;color:#fff;border:0;padding:7px 14px;border-radius:999px;white-space:nowrap">All</button>' + cats.map(c=>`<button onclick="filterCat('${c.name}')" style="background:#fff;border:1px solid #ddd;padding:7px 14px;border-radius:999px;white-space:nowrap">${c.emoji} ${c.name}</button>`).join('');
+    // 9 POST BOXES - one per category, each with Title + Bigger Body + Small Post button
+    let postBoxes = cats.map((c,i)=>`
+      <div style="background:#fff;border:1px solid #eee;border-radius:14px;padding:12px;margin-bottom:12px">
+        <b>${c.emoji} Post ${c.name} News</b>
+        <input id="title-${i}" placeholder="Title for ${c.name}..." style="width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;margin:8px 0;box-sizing:border-box">
+        <textarea id="body-${i}" placeholder="Write ${c.name} news body here... (bigger box)" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;min-height:110px;box-sizing:border-box"></textarea>
+        <button onclick="addNewsFor(${i})" style="background:#111827;color:#fff;border:0;padding:8px 20px;border-radius:999px;font-weight:700;margin-top:8px">Post</button>
+      </div>`).join('');
+    div.innerHTML = `
+      <div style="max-width:520px;margin:0 auto">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h2 style="margin:0">📰 MySureLink News</h2>
+          <button onclick="document.getElementById('newsPage').style.display='none'" style="background:#eee;border:0;border-radius:50%;width:34px;height:34px;font-size:18px">✕</button>
+        </div>
+        <p style="color:#666;font-size:14px">Education • Sports • Business & Economy • Life • Religion • Politics • Health • Nature • Entertainment</p>
+        <div style="display:flex;gap:6px;overflow-x:auto;padding:6px 0">${tabs}</div>
+        <input id="newsSearch" placeholder="🔍 Search news..." oninput="filterNews()" style="width:100%;padding:12px;border-radius:999px;border:1px solid #ddd;margin:8px 0;box-sizing:border-box">
+        <div id="newsList"></div>
+        <h3 style="margin:18px 0 10px 0">✍️ Post News (Admin) — One Box Per Category</h3>
+        <div id="postBoxes">${postBoxes}</div>
+      </div>`;
+    document.body.appendChild(div);
+    window._cats = cats;
+  }
+  window.renderNews = function(){
+    let list = document.getElementById('newsList'); if(!list) return;
+    let filtered = newsData.filter(n => currentCat==='All' || n.tag===currentCat);
+    list.innerHTML = filtered.map(n=>`
+      <div style="background:#fff;border-radius:14px;padding:14px;margin-bottom:12px">
+        <span style="background:#FEF3C7;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700">${n.tag} • ${n.time}</span>
+        <h3 style="margin:8px 0 6px 0">${n.title}</h3>
+        <p style="color:#555;margin:0 0 10px 0;font-size:14px">${n.body}</p>
+        <button onclick="shareNewsOne('${n.title.replace(/'/g,'')}')" style="background:#25D366;color:#fff;border:0;padding:8px 14px;border-radius:999px;font-weight:700">↗ Share on WhatsApp</button>
+      </div>`).join('');
+  };
+  window.filterCat = function(cat){ currentCat = cat; renderNews(); };
+  window.filterNews = function(){
+    let q = (document.getElementById('newsSearch').value||'').toLowerCase();
+    document.querySelectorAll('#newsList > div').forEach(c=>{ c.style.display = c.textContent.toLowerCase().includes(q) ? 'block' : 'none'; });
+  };
+  window.addNewsFor = function(i){
+    let cat = window._cats[i].name;
+    let t = document.getElementById('title-'+i).value.trim();
+    let b = document.getElementById('body-'+i).value.trim();
+    if(!t||!b){ alert('Fill Title and Body for ' + cat); return; }
+    newsData.unshift({title:t, body:b, tag:cat, time:'Just now'});
+    document.getElementById('title-'+i).value=''; document.getElementById('body-'+i).value='';
+    currentCat='All'; renderNews(); alert('✅ ' + cat + ' News Published!');
+  };
+  window.shareNewsOne = function(title){
+    let url = 'https://www.mysurelink.com/?go=news';
+    window.open('https://wa.me/?text=' + encodeURIComponent('📰 ' + title + ' — Read on MySureLink News: ' + url), '_blank');
+  };
+  window.showNews = function(){ createNewsPage(); renderNews(); document.getElementById('newsPage').style.display='block'; };
+  function openGo(){
+    let go = (new URLSearchParams(window.location.search).get('go')||'').toLowerCase().trim();
+    if(!go) return;
+    if(go === 'news'){ setTimeout(function(){ if(window.showNews) window.showNews(); }, 800); return; }
+    if(go === 'advertise' || go === 'advert'){ setTimeout(function(){ if(window.showOldFull) window.showOldFull(); else if(window.showAdvertPopup) window.showAdvertPopup(); }, 800); return; }
+    let map = {'findlove':'Find Love','dating':'Find Love','love':'Find Love','ambassador':'Ambassador','ambassadors':'Ambassador','circles':'Circle','circle':'Circle','feed':'Feed','home':'Feed'};
+    let word = map[go] || go;
+    let tries = 0; let timer = setInterval(function(){ tries++; let all = document.querySelectorAll('button, a'); for(let el of all){ let t = (el.textContent||'').trim(); if((t === word || t.startsWith(word + ' ')) && t.length < 30){ el.click(); clearInterval(timer); return; } } if(tries > 12) clearInterval(timer); }, 800);
+  }
+  addNewsBtn(); setInterval(addNewsBtn, 2000);
+  window.addEventListener('load', openGo); setTimeout(openGo, 1000);
+})();
+</script>
 </body>
 </html>

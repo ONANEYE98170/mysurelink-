@@ -542,5 +542,68 @@ updateUI();show('feed');
   setTimeout(addLoginBox, 1500);
 })();
 </script>
+  <script>
+// FIX ADVERT FOREVER - bypass show()
+(function(){
+  function openAdvertNow(){
+    // 1. Hide ALL sections
+    document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+    document.querySelectorAll('section').forEach(s=>{
+      if(s.id==='advertise') s.classList.remove('hidden');
+      if(s.id==='circle-open') s.classList.add('hidden');
+    });
+    // 2. Find or create advertise section
+    let sec = document.getElementById('advertise');
+    if(!sec){
+      sec = document.createElement('section');
+      sec.id = 'advertise';
+      document.querySelector('main').appendChild(sec);
+    }
+    // 3. Always fill it with the form - so it can NEVER be blank
+    sec.innerHTML = `
+      <div class="card">
+        <h2>Advertise 📢 — Create Your Advert</h2>
+        <p class="small">Your advert will appear in Feed + Find Love. Users cannot close it — they wait 5 seconds.</p>
+        <label class="small"><b>Advert Type</b></label>
+        <select id="adType"><option>Text Ad</option><option>Banner Ad</option><option>Image Ad</option><option>7 Sec Video Ad</option></select>
+        <label class="small"><b>Business Name *</b></label>
+        <input id="adBiz" placeholder="Your Business Name *">
+        <label class="small"><b>What do you sell? *</b></label>
+        <input id="adText" placeholder="e.g. Fresh cakes in Lagos">
+        <label class="small"><b>WhatsApp Number *</b></label>
+        <input id="adPhone" placeholder="WhatsApp Number *">
+        <button class="btn btn-green" onclick="previewAd()">👀 Preview My Advert</button>
+        <button class="btn btn-gold" onclick="publishAd()">✅ PUBLISH My Advert — Show It Now!</button>
+        <div id="adPreview"></div>
+        <p class="small" style="margin-top:10px">STEP 1 — Create Your Advert is above. Fill it and Publish.</p>
+      </div>`;
+    sec.classList.remove('hidden');
+    sec.style.display = 'block';
+    // 4. Make nav active
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    window.scrollTo(0,0);
+    console.log('Advert opened');
+  }
+  // Override show() again, LAST, so it wins
+  window.show = (function(old){
+    return function(id){
+      if(id==='advertise'){ openAdvertNow(); return; }
+      if(old) return old(id);
+    };
+  })(window.show);
+  // Also catch EVERY tap on any Advertise button, even if onclick is wrong
+  document.addEventListener('click', function(e){
+    let t = e.target;
+    // Walk up to button
+    while(t && t.tagName!=='BUTTON' && t.tagName!=='A'){ t=t.parentElement; }
+    if(t && t.textContent && t.textContent.includes('Advertise')){
+      e.preventDefault();
+      e.stopPropagation();
+      openAdvertNow();
+    }
+  }, true); // capture = runs first
+  window.openAdvertNow = openAdvertNow;
+})();
+</script>
 </body>
 </html>

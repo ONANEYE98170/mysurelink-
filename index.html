@@ -206,5 +206,44 @@ function showAdminTab(tab){let el=document.getElementById('adminContent');let fe
 let params=new URLSearchParams(location.search);if(params.get('ref')){invited++;localStorage.setItem('msl_invited',invited);}
 updateUI();show('feed');
 </script>
+  <script>
+// FIX: Advertise blank fix
+(function(){
+  function ensureAdvertise(){
+    var sec = document.getElementById('advertise');
+    if(!sec){
+      var main = document.querySelector('main');
+      sec = document.createElement('section');
+      sec.id = 'advertise';
+      sec.innerHTML = '<div class="card"><h2>Advertise 📢 — Create Your Advert</h2><p class="small">Your advert will appear in Feed + Find Love. Users cannot close it — they wait 5 seconds.</p><select id="adType"><option>Text Ad</option><option>Banner Ad</option><option>Image Ad</option><option>7 Sec Video Ad</option></select><input id="adBiz" placeholder="Your Business Name *"><input id="adText" placeholder="What do you sell? * e.g. Fresh cakes in Lagos"><input id="adPhone" placeholder="WhatsApp Number *"><button class="btn btn-green" onclick="previewAd()">👀 Preview My Advert</button><button class="btn btn-gold" onclick="publishAd()">✅ PUBLISH My Advert — Show It Now!</button><div id="adPreview"></div></div>';
+      if(main) main.appendChild(sec);
+    }
+    return sec;
+  }
+  var oldShow = window.show;
+  window.show = function(id){
+    if(id === 'advertise'){
+      var sec = ensureAdvertise();
+      document.querySelectorAll('main section').forEach(function(s){ s.classList.add('hidden'); });
+      sec.classList.remove('hidden');
+      document.querySelectorAll('nav button').forEach(function(b){ b.classList.remove('active'); });
+      var b = document.getElementById('b-advertise'); if(b) b.classList.add('active');
+      window.scrollTo(0,0);
+      return;
+    }
+    if(oldShow) return oldShow(id);
+  };
+  // Also fix any Advertise button that has wrong onclick
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(t && t.textContent && t.textContent.indexOf('Advertise') !== -1){
+      setTimeout(function(){ 
+        var sec = document.getElementById('advertise');
+        if(sec && sec.classList.contains('hidden')){ window.show('advertise'); }
+      }, 50);
+    }
+  });
+})();
+</script>
 </body>
 </html>

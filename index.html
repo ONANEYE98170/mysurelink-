@@ -356,5 +356,93 @@ updateUI();show('feed');
   if(window.renderCircles) renderCircles();
 })();
 </script>
+  <script>
+// FIX: Logout only after login + Login gate on first visit
+(function(){
+  function getUser(){ return localStorage.getItem('msl_name')||'Guest'; }
+  function findLogoutBtn(){
+    // Find button with text Logout anywhere in header
+    let btns = document.querySelectorAll('button');
+    for(let b of btns){ if(b.textContent.trim()==='Logout') return b; }
+    return null;
+  }
+  function ensureLogoutBtn(){
+    let header = document.querySelector('header');
+    let btn = findLogoutBtn();
+    if(!btn && header){
+      btn = document.createElement('button');
+      btn.textContent = 'Logout';
+      btn.style.cssText = 'background:#fff;color:#6D28D9;border:0;padding:7px 12px;border-radius:999px;font-weight:700;cursor:pointer;margin-left:8px';
+      btn.onclick = function(){ logoutUser(); };
+      header.appendChild(btn);
+    }
+    if(btn) btn.onclick = function(){ logoutUser(); };
+    return btn;
+  }
+  window.logoutUser = function(){
+    if(!confirm('Logout?')) return;
+    localStorage.removeItem('msl_name');
+    localStorage.removeItem('msl_phone');
+    localStorage.removeItem('msl_email');
+    localStorage.removeItem('msl_pic');
+    location.reload();
+  };
+  window.enforceAuth = function(){
+    let u = getUser();
+    let isLogged = u !== 'Guest' && u !== '' && u !== null;
+    let logoutBtn = ensureLogoutBtn();
+    if(logoutBtn) logoutBtn.style.display = isLogged ? 'inline-block' : 'none';
+
+    let userLabel = document.getElementById('userLabel');
+    if(userLabel) userLabel.innerText = isLogged ? 'Hello, '+u : 'Hello, Guest';
+
+    let nav = document.querySelector('nav');
+    if(nav) nav.style.display = isLogged ? 'flex' : 'none';
+
+    // If Guest: force to Profile / Login, hide everything else
+    if(!isLogged){
+      document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+      let prof = document.getElementById('profile');
+      if(prof) prof.classList.remove('hidden');
+      let loginCard = document.getElementById('loginCard');
+      if(loginCard) loginCard.style.display = 'block';
+      let loggedInCard = document.getElementById('loggedInCard');
+      if(loggedInCard) loggedInCard.style.display = 'none';
+      let joinCard = document.getElementById('joinCard');
+      if(joinCard) joinCard.style.display = 'none';
+    } else {
+      // Logged in: show Feed, hide login
+      let loginCard = document.getElementById('loginCard');
+      if(loginCard) loginCard.style.display = 'none';
+      let loggedInCard = document.getElementById('loggedInCard');
+      if(loggedInCard) loggedInCard.style.display = 'block';
+      // If we are on profile and logged in, allow feed
+      // Don't force redirect if user is already browsing
+    }
+  };
+  // Wrap original show() so Guest cannot escape login
+  let oldShow = window.show;
+  window.show = function(id){
+    if(getUser()==='Guest' && id!=='profile'){
+      alert('Please Login or Create Account first 💜');
+      id = 'profile';
+    }
+    if(oldShow) return oldShow(id);
+    enforceAuth();
+  };
+  // Wrap login() so after login, Logout appears + Feed shows
+  let oldLogin = window.login;
+  window.login = function(){
+    let r = null;
+    if(oldLogin) r = oldLogin();
+    setTimeout(function(){ enforceAuth(); if(getUser()!=='Guest') { if(oldShow) oldShow('feed'); } }, 100);
+    return r;
+  };
+  // Run on load
+  document.addEventListener('DOMContentLoaded', enforceAuth);
+  setTimeout(enforceAuth, 300);
+  setTimeout(enforceAuth, 1000);
+})();
+</script>
 </body>
 </html>

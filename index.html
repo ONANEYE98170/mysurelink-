@@ -245,5 +245,116 @@ updateUI();show('feed');
   });
 })();
 </script>
+  <script>
+// FACEBOOK GROUP STYLE CIRCLES
+(function(){
+  let circlePosts = JSON.parse(localStorage.getItem('msl_circle_posts')||'{}');
+  let currentCircle = -1;
+  function saveCirclePosts(){ localStorage.setItem('msl_circle_posts', JSON.stringify(circlePosts)); }
+
+  window.openCircle = function(idx){
+    currentCircle = idx;
+    let c = circles[idx]; if(!c) return;
+    document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+    let sec = document.getElementById('circle-open');
+    if(!sec){
+      sec = document.createElement('section');
+      sec.id = 'circle-open';
+      document.querySelector('main').appendChild(sec);
+    }
+    sec.classList.remove('hidden');
+    let posts = circlePosts[idx]||[];
+    let postsHTML = posts.map((p,i)=>`
+      <div class="card">
+        <b>${p.name}</b> <span class="small">${p.time||''}</span>
+        <p>${p.text}</p>
+        ${p.img?`<img src="${p.img}" style="width:100%;border-radius:10px">`:''}
+        <div class="post-actions">
+          <button class="btn btn-small" onclick="likeCirclePost(${idx},${i})">❤️ Like (${p.likes||0})</button>
+          <button class="btn btn-small" onclick="document.getElementById('ccmt-${i}').focus()">💬 Comment (${(p.comments||[]).length})</button>
+          ${c.admin && c.admin.includes(user) ? `<button class="btn btn-small" style="background:#DC2626" onclick="deleteCirclePost(${idx},${i})">🗑️ Delete (Admin)</button>`:''}
+        </div>
+        <div>${(p.comments||[]).map(cm=>`<div class="comment-box">💬 ${cm}</div>`).join('')}</div>
+        <input id="ccmt-${i}" placeholder="Write a comment...">
+        <button class="btn btn-small" onclick="commentCirclePost(${idx},${i})">Send Comment</button>
+      </div>`).join('') || '<p class="small">No posts yet in this Circle. Be the first to post! 🟣</p>';
+
+    let membersHTML = `<p class="small">👥 ${c.members} members • Admin: ${c.admin||'MySureLink'}</p>`;
+
+    sec.innerHTML = `
+      <div class="card" style="padding:0;overflow:hidden">
+        <img src="${c.img||'https://picsum.photos/600/200?people'}" style="width:100%;height:140px;object-fit:cover">
+        <div style="padding:14px">
+          <h2 style="margin:0">${c.name}</h2>
+          <p class="small">${c.desc||''} • ${c.cat||''} Circle • ${c.privacy||'Public'}</p>
+          ${membersHTML}
+          <button class="btn ${c.joined?'btn-green':'btn-gold'}" onclick="joinCircleFromOpen(${idx})">${c.joined?'✅ Joined — Leave Circle':'➕ Join Circle'}</button>
+          ${c.admin && c.admin.includes(user) ? `<button class="btn" style="background:#DC2626" onclick="deleteCircleGroup(${idx})">🗑️ Delete This Circle (Admin)</button>`:''}
+          <button class="btn" onclick="show('circles')">← Back to All Circles</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Post in this Circle 🟣</h3>
+        <textarea id="circlePostText" placeholder="Share in ${c.name}..."></textarea>
+        <input type="file" accept="image/*" onchange="uploadCirclePostPic(event)">
+        <p class="small" id="circlePostPicStatus">No picture.</p>
+        <button class="btn" onclick="postInCircle(${idx})">Post in Circle →</button>
+        <p class="small">${c.joined?'You are a member — your post will show here.':'Join this Circle to post.'}</p>
+      </div>
+      ${postsHTML}
+    `;
+    window.scrollTo(0,0);
+  };
+
+  let tmpCirclePic = '';
+  window.uploadCirclePostPic = function(e){
+    let f=e.target.files[0]; if(!f) return;
+    let r=new FileReader(); r.onload=function(){ tmpCirclePic=r.result; document.getElementById('circlePostPicStatus').innerText='✅ Picture ready!'; }; r.readAsDataURL(f);
+  };
+  window.postInCircle = function(idx){
+    let t=document.getElementById('circlePostText').value.trim();
+    if(!t) return alert('Write something');
+    let c=circles[idx];
+    if(!c.joined) return alert('Join this Circle first to post');
+    if(!circlePosts[idx]) circlePosts[idx]=[];
+    circlePosts[idx].unshift({name:user, text:t, img:tmpCirclePic, likes:0, comments:[], time:new Date().toLocaleString()});
+    tmpCirclePic=''; saveCirclePosts(); openCircle(idx);
+  };
+  window.likeCirclePost = function(ci,pi){ circlePosts[ci][pi].likes=(circlePosts[ci][pi].likes||0)+1; saveCirclePosts(); openCircle(ci); };
+  window.commentCirclePost = function(ci,pi){
+    let el=document.getElementById('ccmt-'+pi); let t=el.value.trim(); if(!t) return;
+    if(!circlePosts[ci][pi].comments) circlePosts[ci][pi].comments=[];
+    circlePosts[ci][pi].comments.push(user+': '+t); saveCirclePosts(); openCircle(ci);
+  };
+  window.deleteCirclePost = function(ci,pi){ if(!confirm('Delete this post?')) return; circlePosts[ci].splice(pi,1); saveCirclePosts(); openCircle(ci); };
+  window.joinCircleFromOpen = function(idx){ joinCircle(idx); openCircle(idx); };
+  window.deleteCircleGroup = function(idx){ if(!confirm('Delete this Circle?')) return; circles.splice(idx,1); localStorage.setItem('msl_circles', JSON.stringify(circles)); renderCircles(); show('circles'); };
+
+  // Make every Circle card openable like Facebook Group
+  let oldRender = window.renderCircles;
+  window.renderCircles = function(){
+    if(oldRender) oldRender();
+    // Add Open button to each circle card
+    let list = document.getElementById('circlesList');
+    if(list){
+      let cards = list.querySelectorAll('.circle-card');
+      cards.forEach((card, i)=>{
+        if(!card.querySelector('.open-circle-btn')){
+          let btn = document.createElement('button');
+          btn.className = 'btn open-circle-btn';
+          btn.innerText = '👀 Open Circle — Like Facebook Group';
+          btn.onclick = function(){ openCircle(circles.indexOf(circles.filter(c=>true)[i]) ?? i); };
+          // Safer: use index from circles array by name
+          let name = card.querySelector('h3') ? card.querySelector('h3').innerText : '';
+          let realIdx = circles.findIndex(c=>c.name===name);
+          btn.onclick = function(){ openCircle(realIdx); };
+          card.querySelector('.circle-body').appendChild(btn);
+        }
+      });
+    }
+  };
+  if(window.renderCircles) renderCircles();
+})();
+</script>
 </body>
 </html>

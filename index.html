@@ -680,72 +680,20 @@ updateUI();show('feed');
   addNewsBtn(); setInterval(addNewsBtn, 2000);
   window.addEventListener('load', openGo); setTimeout(openGo, 1000);
 })();
-</script> 
-                <option value="text">Text Ad — Lowest Data</option>
-            <option value="banner">Banner Ad — Wide Picture</option>
-            <option value="picture">Picture Ad — Product Photo</option>
-            <option value="video">Video Ad — 7 Sec Video</option>
-          </select>
-          <label style="font-weight:700;font-size:14px">Your Business Name *</label>
-          <input id="adBizOld" placeholder="e.g. Fresh Cakes Lagos" style="width:100%;padding:12px;margin:8px 0 14px 0;border-radius:10px;border:1px solid #ddd">
-          <label style="font-weight:700;font-size:14px">What do you sell? *</label>
-          <input id="adTextOld" placeholder="e.g. Fresh cakes, small chops, delivery in Lagos" style="width:100%;padding:12px;margin:8px 0 14px 0;border-radius:10px;border:1px solid #ddd">
-          <label style="font-weight:700;font-size:14px">Your WhatsApp Number *</label>
-          <input id="adPhoneOld" placeholder="e.g. 0803 123 4567" style="width:100%;padding:12px;margin:8px 0 14px 0;border-radius:10px;border:1px solid #ddd">
-          <div id="adDynOld"></div><div id="adPrevOld"></div>
-          <button onclick="previewOld()" style="width:100%;background:#16A34A;color:#fff;border:0;padding:13px;border-radius:999px;font-weight:700;margin-top:10px">👀 Preview My Advert</button>
-          <button onclick="publishOld()" style="width:100%;background:#F59E0B;color:#111;border:0;padding:13px;border-radius:999px;font-weight:800;margin-top:10px">✅ PUBLISH My Advert — Show It Now!</button>
-        </div>
-      </div>`;
-    document.body.appendChild(pop);
-    changeOldType();
-  }
-  window.changeOldType = function(){
-    let t = document.getElementById('adTypeOld').value;
-    let d = document.getElementById('adDynOld');
-    if(t==='text'){ d.innerHTML = '<label style="font-weight:700;font-size:14px">Your Advert Text *</label><textarea id="adContentOld" placeholder="Type your advert here..." style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;min-height:80px;margin:8px 0"></textarea>'; }
-    else if(t==='video'){ d.innerHTML = '<label style="font-weight:700;font-size:14px">Upload 7 Sec Video *</label><input type="file" accept="video/*" onchange="readOldFile(event)" style="width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px"><video id="adOldVideo" controls style="width:100%;border-radius:10px;display:none"></video>'; }
-    else { d.innerHTML = '<label style="font-weight:700;font-size:14px">Upload Advert Picture (Optional)</label><input type="file" accept="image/*" onchange="readOldFile(event)" style="width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px"><img id="adOldImg" style="width:100%;border-radius:10px;display:none">'; }
-  };
-  let oldData='';
-  window.readOldFile = function(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){ oldData=r.result; let im=document.getElementById('adOldImg'); let vi=document.getElementById('adOldVideo'); if(im){im.src=oldData;im.style.display='block';} if(vi){vi.src=oldData;vi.style.display='block';} }; r.readAsDataURL(f); };
-  window.previewOld = function(){
-    let biz=document.getElementById('adBizOld').value||'Fresh Cakes Lagos';
-    let what=document.getElementById('adTextOld').value||'Fresh cakes';
-    let t=document.getElementById('adTypeOld').value; let c='';
-    if(t==='text'){ c='<p>'+((document.getElementById('adContentOld')||{}).value||what)+'</p>'; }
-    else if(t==='video' && oldData){ c='<video src="'+oldData+'" controls style="width:100%;border-radius:10px"></video>'; }
-    else if(oldData){ c='<img src="'+oldData+'" style="width:100%;border-radius:10px">'; }
-    document.getElementById('adPrevOld').innerHTML='<div style="border:2px dashed #6D28D9;border-radius:12px;padding:12px;margin-top:12px"><b>👀 PREVIEW — '+biz+'</b><p>'+what+'</p>'+c+'</div>';
-  };
-  window.publishOld = function(){
-    let b=document.getElementById('adBizOld').value.trim(); let w=document.getElementById('adTextOld').value.trim();
-    if(!b||!w){ alert('Fill Business Name and What do you sell'); return; }
-    alert('✅ Advert Published! — '+b); document.getElementById('advertPopup').remove();
-  };
-  // CORRECT CHECK - only the button itself, NOT its big parent
-  document.addEventListener('click', function(e){
-    let btn = e.target.closest ? e.target.closest('button, a') : null;
-    if(!btn) return;
-    let txt = (btn.textContent||'').trim();
-    // Only if THIS button says Advertise, and it's a small button (not whole page)
-    if(txt === 'Advertise 📢' || txt === 'Advertise' || txt.startsWith('Advertise')){
-      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-      showOldFull();
-      return false;
-    }
-  }, true);
-})();
+
+
 </script>
-<script>
-// ADVERT - OLD LOOK BUT LESS THAN HALF SCREEN (BOTTOM SHEET)
+  <script>
+// ADVERT FIXED - ONLY OPENS WHEN YOU TAP ADVERTISE BUTTON, LESS THAN HALF SCREEN
 (function(){
-  function showOldSmall(){
+  // Remove any advert popup that is stuck open on load
+  setTimeout(function(){ let o=document.getElementById('advertPopup'); if(o) o.remove(); }, 300);
+
+  function showAdvertSmall(){
     let old = document.getElementById('advertPopup');
     if(old) old.remove();
     let pop = document.createElement('div');
     pop.id = 'advertPopup';
-    // Dark background behind, but advert box is less than half screen
     pop.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.45);z-index:999999;display:flex;align-items:flex-end;justify-content:center;';
     pop.innerHTML = `
       <div style="width:100%;max-width:480px;background:#FFF7F0;border-radius:20px 20px 0 0;padding:16px;padding-bottom:20px;max-height:46vh;overflow-y:auto;box-shadow:0 -4px 20px rgba(0,0,0,0.25)">
@@ -778,7 +726,6 @@ updateUI();show('feed');
         </div>
       </div>`;
     document.body.appendChild(pop);
-    // Click dark background to close
     pop.addEventListener('click', function(e){ if(e.target===pop) pop.remove(); });
     changeOldType();
   }
@@ -809,15 +756,18 @@ updateUI();show('feed');
     if(!b||!w){ alert('Fill Business Name and What do you sell'); return; }
     alert('✅ Advert Published! — '+b); document.getElementById('advertPopup').remove();
   };
-  window.showAdvertPopup = showOldSmall;
-  window.showOldFull = showOldSmall;
+  window.showAdvertPopup = showAdvertSmall;
+  window.showOldFull = showAdvertSmall;
+
+  // FIXED: Only check the exact button you tapped, NOT the whole page
   window.addEventListener('click', function(e){
-    let el=e.target; let txt=(el.textContent||'');
-    if(el.parentElement) txt+=' '+(el.parentElement.textContent||'');
-    if(txt.includes('Advertise')){
-      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-      showOldSmall();
-      return false;
+    let btn = e.target.closest ? e.target.closest('button, a') : null;
+    if(!btn) return;
+    let txt = (btn.textContent||'').trim();
+    // Only if that button itself says Advertise, and is short
+    if(txt.startsWith('Advertise') && txt.length < 40){
+      e.preventDefault(); e.stopPropagation();
+      showAdvertSmall();
     }
   }, true);
 })();

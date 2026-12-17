@@ -772,76 +772,74 @@ updateUI();show('feed');
   }, true);
 })();
 </script>
-  <script>
-// NUT CIRCLE - ADD CHANGE PICTURE BUTTON INSIDE CIRCLE
+
+<script>
+// NUT CIRCLE - FIXED: BUTTON ONLY INSIDE CIRCLE, CHANGES BOTH PICTURES
 (function(){
-  function addChangePic(){
-    // Find the circle picture - the big image at top of circle page
-    // We look for any image inside Circles area
+  function isInsideCircle(){
+    // Inside circle has "Back to All Circles" and "Delete This Circle"
+    let t = document.body.innerText || '';
+    return t.includes('Back to All Circles') && t.includes('NIGERIA UNION OF TEACHERS');
+  }
+  function addBtnInside(){
+    if(!isInsideCircle()) return;
+    if(document.getElementById('nutChangePicBtn2')) return;
+    // Inside circle, the banner is the big image at the top
     let imgs = document.querySelectorAll('img');
-    let circleImg = null;
-    // Find the biggest / first circle image that is visible
+    let banner = null;
     for(let im of imgs){
-      if(im.offsetWidth > 60 && im.offsetWidth < 500 && im.src){
-        // Skip logo, skip advert, skip post images - we will add button near top image
-        if(im.src.includes('logo') || im.src.includes('advert')) continue;
-        circleImg = im;
+      if(im.offsetWidth > 200 && im.offsetHeight > 80){
+        banner = im;
         break;
       }
     }
-    if(!circleImg) return;
-    // Don't add twice
-    if(document.getElementById('nutChangePicBtn')) return;
-
-    // Wrap image in a container if not already
-    let parent = circleImg.parentElement;
+    if(!banner) return;
+    let parent = banner.parentElement;
     if(parent) parent.style.position = 'relative';
-
     let btn = document.createElement('button');
-    btn.id = 'nutChangePicBtn';
+    btn.id = 'nutChangePicBtn2';
     btn.textContent = '📷 Change Picture';
-    btn.style.cssText = 'position:absolute;bottom:8px;right:8px;background:#111;color:#fff;border:0;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700;z-index:999;box-shadow:0 2px 8px rgba(0,0,0,0.3)';
+    btn.style.cssText = 'position:absolute;bottom:10px;right:10px;background:#111;color:#fff;border:0;padding:9px 13px;border-radius:999px;font-size:12px;font-weight:700;z-index:999;box-shadow:0 2px 8px rgba(0,0,0,0.4)';
     btn.onclick = function(e){
       e.stopPropagation();
       let input = document.createElement('input');
-      input.type = 'file';
-      input.accept = 'image/*';
+      input.type = 'file'; input.accept = 'image/*';
       input.onchange = function(ev){
         let f = ev.target.files[0]; if(!f) return;
         let r = new FileReader();
         r.onload = function(){
-          // Change the picture on screen immediately
-          circleImg.src = r.result;
-          // Save it so it stays after refresh
+          banner.src = r.result;
           try{ localStorage.setItem('nutCirclePic', r.result); }catch(e){}
-          alert('✅ N.U.T. Picture Changed!');
+          alert('✅ N.U.T. Picture Changed! Go back to All Circles, it will show there too.');
         };
         r.readAsDataURL(f);
       };
       input.click();
     };
     if(parent) parent.appendChild(btn);
-
-    // Restore saved picture on load
+    // Restore saved pic inside too
     try{
       let saved = localStorage.getItem('nutCirclePic');
-      if(saved) circleImg.src = saved;
+      if(saved) banner.src = saved;
     }catch(e){}
   }
-
-  // Try every 1 second for 10 seconds, so it works when you open the circle
-  let tries = 0;
-  let timer = setInterval(function(){
-    addChangePic();
-    tries++;
-    if(tries > 10) clearInterval(timer);
-  }, 1000);
-
-  // Also try when you tap a circle
-  document.addEventListener('click', function(){
-    setTimeout(addChangePic, 500);
-  });
+  // Also fix list picture on All Circles page
+  function fixListPic(){
+    if(isInsideCircle()) return;
+    try{
+      let saved = localStorage.getItem('nutCirclePic');
+      if(!saved) return;
+      let imgs = document.querySelectorAll('img');
+      for(let im of imgs){
+        // List card image is wide, near NUT text
+        if(im.offsetWidth > 200 && im.alt && im.alt.includes('NIGERIA')) im.src = saved;
+      }
+    }catch(e){}
+  }
+  setInterval(function(){ addBtnInside(); fixListPic(); }, 1000);
+  document.addEventListener('click', function(){ setTimeout(function(){ addBtnInside(); fixListPic(); }, 600); });
 })();
 </script>
+
 </body>
 </html>

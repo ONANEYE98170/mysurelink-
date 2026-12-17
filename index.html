@@ -773,65 +773,66 @@ updateUI();show('feed');
 })();
 </script>
 <script>
-// UNIVERSAL - CHANGE PICTURE FOR ANY CIRCLE, INSIDE THE CIRCLE
+// STRONG UNIVERSAL - BUTTON ALWAYS SHOWS INSIDE ANY CIRCLE
 (function(){
+  function isInsideCircle(){
+    let t = document.body.innerText || '';
+    return t.includes('Back to All Circles');
+  }
   function getCircleName(){
-    // Circle title is the big H1 / H2 at top inside circle
     let heads = document.querySelectorAll('h1,h2,h3');
     for(let h of heads){
       let t = (h.innerText||'').trim();
-      if(t && t.length > 3 && t.length < 80 && !t.includes('Post in') && !t.includes('MySureLink')) return t;
+      if(t && t.length>3 && t.length<80 && !t.includes('Post in') && !t.includes('MySureLink') && !t.includes('All Circles')) return t;
     }
     return 'Circle';
   }
-  function isInsideCircle(){
-    let t = document.body.innerText || '';
-    return t.includes('Back to All Circles') && t.includes('Join Circle');
-  }
-  function addBtn(){
-    if(!isInsideCircle()) return;
-    if(document.getElementById('universalChangePicBtn')) return;
-    let imgs = document.querySelectorAll('img');
-    let banner = null;
-    for(let im of imgs){
-      if(im.offsetWidth > 200 && im.offsetHeight > 80){
-        banner = im; break;
-      }
+  function ensureButton(){
+    if(!isInsideCircle()){
+      let old = document.getElementById('strongChangePicBtn');
+      if(old) old.remove();
+      return;
     }
-    if(!banner) return;
-    let parent = banner.parentElement;
-    if(parent) parent.style.position = 'relative';
+    if(document.getElementById('strongChangePicBtn')) return;
     let btn = document.createElement('button');
-    btn.id = 'universalChangePicBtn';
-    btn.textContent = '📷 Change Picture';
-    btn.style.cssText = 'position:absolute;bottom:10px;right:10px;background:#111;color:#fff;border:0;padding:9px 13px;border-radius:999px;font-size:12px;font-weight:700;z-index:999;box-shadow:0 2px 8px rgba(0,0,0,0.4)';
+    btn.id = 'strongChangePicBtn';
+    btn.textContent = '📷 Change Circle Picture';
+    btn.style.cssText = 'position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#111;color:#fff;border:0;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:700;z-index:99999;box-shadow:0 4px 14px rgba(0,0,0,0.4)';
     btn.onclick = function(e){
       e.stopPropagation();
       let name = getCircleName();
       let input = document.createElement('input');
-      input.type = 'file'; input.accept = 'image/*';
-      input.onchange = function(ev){
-        let f = ev.target.files[0]; if(!f) return;
-        let r = new FileReader();
-        r.onload = function(){
-          banner.src = r.result;
-          try{ localStorage.setItem('circlePic_' + name, r.result); }catch(e){}
-          alert('✅ Picture Changed for ' + name + '!');
+      input.type='file'; input.accept='image/*';
+      input.onchange=function(ev){
+        let f=ev.target.files[0]; if(!f) return;
+        let r=new FileReader();
+        r.onload=function(){
+          // Change ALL big images on this page to new pic
+          let imgs=document.querySelectorAll('img');
+          let changed=0;
+          for(let im of imgs){
+            if(im.offsetWidth>200 && im.offsetHeight>80){ im.src=r.result; changed++; }
+          }
+          try{ localStorage.setItem('circlePic_'+name, r.result); }catch(e){}
+          alert('✅ Changed! Images updated: '+changed+' for '+name);
         };
         r.readAsDataURL(f);
       };
       input.click();
     };
-    if(parent) parent.appendChild(btn);
-    // Restore saved pic for THIS circle
+    document.body.appendChild(btn);
+    // Auto-restore saved pic
     try{
-      let saved = localStorage.getItem('circlePic_' + getCircleName());
-      if(saved) banner.src = saved;
+      let saved=localStorage.getItem('circlePic_'+getCircleName());
+      if(saved){
+        let imgs=document.querySelectorAll('img');
+        for(let im of imgs){ if(im.offsetWidth>200 && im.offsetHeight>80) im.src=saved; }
+      }
     }catch(e){}
   }
-  setInterval(addBtn, 800);
-  document.addEventListener('click', function(){ setTimeout(addBtn, 600); });
+  setInterval(ensureButton, 700);
 })();
 </script>
+
 </ody>
 </html>

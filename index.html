@@ -772,36 +772,42 @@ updateUI();show('feed');
   }, true);
 })();
 </script>
-
 <script>
-// NUT CIRCLE - FIXED: BUTTON ONLY INSIDE CIRCLE, CHANGES BOTH PICTURES
+// UNIVERSAL - CHANGE PICTURE FOR ANY CIRCLE, INSIDE THE CIRCLE
 (function(){
-  function isInsideCircle(){
-    // Inside circle has "Back to All Circles" and "Delete This Circle"
-    let t = document.body.innerText || '';
-    return t.includes('Back to All Circles') && t.includes('NIGERIA UNION OF TEACHERS');
+  function getCircleName(){
+    // Circle title is the big H1 / H2 at top inside circle
+    let heads = document.querySelectorAll('h1,h2,h3');
+    for(let h of heads){
+      let t = (h.innerText||'').trim();
+      if(t && t.length > 3 && t.length < 80 && !t.includes('Post in') && !t.includes('MySureLink')) return t;
+    }
+    return 'Circle';
   }
-  function addBtnInside(){
+  function isInsideCircle(){
+    let t = document.body.innerText || '';
+    return t.includes('Back to All Circles') && t.includes('Join Circle');
+  }
+  function addBtn(){
     if(!isInsideCircle()) return;
-    if(document.getElementById('nutChangePicBtn2')) return;
-    // Inside circle, the banner is the big image at the top
+    if(document.getElementById('universalChangePicBtn')) return;
     let imgs = document.querySelectorAll('img');
     let banner = null;
     for(let im of imgs){
       if(im.offsetWidth > 200 && im.offsetHeight > 80){
-        banner = im;
-        break;
+        banner = im; break;
       }
     }
     if(!banner) return;
     let parent = banner.parentElement;
     if(parent) parent.style.position = 'relative';
     let btn = document.createElement('button');
-    btn.id = 'nutChangePicBtn2';
+    btn.id = 'universalChangePicBtn';
     btn.textContent = '📷 Change Picture';
     btn.style.cssText = 'position:absolute;bottom:10px;right:10px;background:#111;color:#fff;border:0;padding:9px 13px;border-radius:999px;font-size:12px;font-weight:700;z-index:999;box-shadow:0 2px 8px rgba(0,0,0,0.4)';
     btn.onclick = function(e){
       e.stopPropagation();
+      let name = getCircleName();
       let input = document.createElement('input');
       input.type = 'file'; input.accept = 'image/*';
       input.onchange = function(ev){
@@ -809,35 +815,22 @@ updateUI();show('feed');
         let r = new FileReader();
         r.onload = function(){
           banner.src = r.result;
-          try{ localStorage.setItem('nutCirclePic', r.result); }catch(e){}
-          alert('✅ N.U.T. Picture Changed! Go back to All Circles, it will show there too.');
+          try{ localStorage.setItem('circlePic_' + name, r.result); }catch(e){}
+          alert('✅ Picture Changed for ' + name + '!');
         };
         r.readAsDataURL(f);
       };
       input.click();
     };
     if(parent) parent.appendChild(btn);
-    // Restore saved pic inside too
+    // Restore saved pic for THIS circle
     try{
-      let saved = localStorage.getItem('nutCirclePic');
+      let saved = localStorage.getItem('circlePic_' + getCircleName());
       if(saved) banner.src = saved;
     }catch(e){}
   }
-  // Also fix list picture on All Circles page
-  function fixListPic(){
-    if(isInsideCircle()) return;
-    try{
-      let saved = localStorage.getItem('nutCirclePic');
-      if(!saved) return;
-      let imgs = document.querySelectorAll('img');
-      for(let im of imgs){
-        // List card image is wide, near NUT text
-        if(im.offsetWidth > 200 && im.alt && im.alt.includes('NIGERIA')) im.src = saved;
-      }
-    }catch(e){}
-  }
-  setInterval(function(){ addBtnInside(); fixListPic(); }, 1000);
-  document.addEventListener('click', function(){ setTimeout(function(){ addBtnInside(); fixListPic(); }, 600); });
+  setInterval(addBtn, 800);
+  document.addEventListener('click', function(){ setTimeout(addBtn, 600); });
 })();
 </script>
 

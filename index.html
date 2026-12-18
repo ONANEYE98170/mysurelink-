@@ -833,111 +833,10 @@ updateUI();show('feed');
   setInterval(ensureButton, 700);
 })();
 </script>
-  <!-- ===== HOW TO GO? - ONE CODE - AUTO ADDS TAB + PAGE - WORLDWIDE ===== -->
+<!-- ===== HOW TO GO? - ONE CODE - OVERLAY VERSION - ALWAYS OPENS ===== -->
 <script>
 (function(){
-  // ---- 1. CREATE THE PAGE (hidden at first) ----
-  if(!document.getElementById('page-howtogo')){
-    let page = document.createElement('div');
-    page.id = 'page-howtogo';
-    page.className = 'page';
-    page.style.cssText = 'display:none;padding:14px';
-    page.innerHTML = `
-      <h2 style="margin:0">🚌 How To Go?</h2>
-      <p style="font-size:13px;color:#555;margin:6px 0 14px">Worldwide Transport, Direction & Fare in YOUR currency.</p>
-      <div style="background:#fff;padding:16px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,0.08)">
-        <label style="font-size:13px;font-weight:700">🌍 Country</label>
-        <select id="goCountry" onchange="updateGoCities()" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0 10px;font-size:15px">
-          <option value="Nigeria">🇳🇬 Nigeria</option>
-          <option value="Ghana">🇬🇭 Ghana</option>
-          <option value="Kenya">🇰🇪 Kenya</option>
-          <option value="South Africa">🇿🇦 South Africa</option>
-          <option value="United Kingdom">🇬🇧 United Kingdom</option>
-          <option value="United States">🇺🇸 United States</option>
-          <option value="Canada">🇨🇦 Canada</option>
-          <option value="India">🇮🇳 India</option>
-          <option value="United Arab Emirates">🇦🇪 UAE</option>
-          <option value="Philippines">🇵🇭 Philippines</option>
-          <option value="Brazil">🇧🇷 Brazil</option>
-          <option value="Other">🌍 Other Country</option>
-        </select>
-        <label style="font-size:13px;font-weight:700">🏙️ City</label>
-        <select id="goCity" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0 10px;font-size:15px"></select>
-        <input id="goCityCustom" placeholder="Type your city if not in list" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:0 0 10px;display:none">
-        <input id="fromPlace" placeholder="From: e.g. Ikeja" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0;font-size:15px">
-        <input id="toPlace" placeholder="To: e.g. Lekki Phase 1" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0;font-size:15px">
-        <select id="goMode" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0;font-size:15px">
-          <option value="transit">🚌 Bus / Danfo / Trotro / Matatu / BRT</option>
-          <option value="driving">🚕 Car / Bolt / Uber / Taxi</option>
-          <option value="walking">🛵 Keke / Okada / Bike / Walk</option>
-          <option value="train">🚆 Train / Metro</option>
-        </select>
-        <button onclick="showGoRouteWorld()" style="width:100%;padding:14px;background:#111;color:#fff;border:0;border-radius:12px;font-weight:700;font-size:15px">Show Route & Fare →</button>
-        <div id="goResult" style="display:none;margin-top:14px;background:#f0f4ff;padding:12px;border-radius:12px">
-          <b id="goTitle" style="font-size:16px"></b>
-          <p id="goCurrencyNote" style="font-size:12px;color:#1a73e8;font-weight:700;margin:4px 0"></p>
-          <p id="goFare" style="font-size:14px;margin:8px 0;line-height:1.6"></p>
-          <p id="goSteps" style="font-size:13px;color:#333;line-height:1.6"></p>
-          <p style="font-size:12px;color:#777">Fare is estimate from members + official fares. Always confirm before you board.</p>
-          <a id="goMapLink" target="_blank" style="display:block;text-align:center;background:#1a73e8;color:#fff;padding:12px;border-radius:10px;text-decoration:none;font-weight:700;margin:8px 0">📍 Open Live Turn-by-Turn in Google Maps</a>
-          <iframe id="goMap" style="width:100%;height:300px;border:0;border-radius:12px"></iframe>
-        </div>
-      </div>
-      <h3 style="margin:18px 0 8px">🔥 Popular Routes - Tap One</h3>
-      <div id="goPopular" style="display:flex;flex-wrap:wrap;gap:8px"></div>
-      <div style="background:#fff7e6;padding:14px;border-radius:16px;margin-top:18px">
-        <b>💡 Know fare today in YOUR city? Help others</b>
-        <p style="font-size:13px;color:#555">Post in News: "Ikeja to Lekki = ₦1,200 Danfo today" or "Accra to Madina = GH₵8 Trotro".</p>
-      </div>
-    `;
-    document.body.appendChild(page);
-  }
-
-  // ---- 2. AUTO-ADD HEADER TAB ----
-  function addTab(){
-    if(document.getElementById('btn-howtogo')) return;
-    // Find your menu: look for News button
-    let allBtns = document.querySelectorAll('button, a, div');
-    let newsBtn = null;
-    for(let b of allBtns){
-      if((b.innerText||'').trim() === 'News' || (b.innerText||'').trim().includes('📰')){
-        newsBtn = b; break;
-      }
-    }
-    let tab = document.createElement('button');
-    tab.id = 'btn-howtogo';
-    tab.textContent = '🚌 How To Go?';
-    tab.style.cssText = 'padding:10px 14px;border-radius:999px;border:1px solid #ddd;background:#fff;font-weight:700;cursor:pointer;white-space:nowrap';
-    tab.onclick = function(){ showGoPage(); };
-    if(newsBtn && newsBtn.parentNode){
-      newsBtn.parentNode.insertBefore(tab, newsBtn.nextSibling);
-    } else {
-      // Fallback: fixed bar at top if menu not found
-      tab.style.cssText = 'position:fixed;top:70px;right:10px;z-index:99999;background:#111;color:#fff;padding:10px 14px;border-radius:999px;border:0;font-weight:700';
-      document.body.appendChild(tab);
-    }
-  }
-
-  // ---- 3. SHOW PAGE FUNCTION ----
-  window.showGoPage = function(){
-    document.querySelectorAll('.page').forEach(p=>p.style.display='none');
-    let pg = document.getElementById('page-howtogo');
-    if(pg) pg.style.display='block';
-    window.scrollTo({top:0, behavior:'smooth'});
-    updateGoCities();
-  };
-  // Make your existing showPage also work for howtogo
-  let oldShow = window.showPage;
-  window.showPage = function(name){
-    if(name==='howtogo'){ showGoPage(); return; }
-    if(oldShow) oldShow(name);
-    else {
-      document.querySelectorAll('.page').forEach(p=>p.style.display='none');
-      let pg=document.getElementById('page-'+name); if(pg) pg.style.display='block';
-    }
-  };
-
-  // ---- 4. DATA + LOGIC ----
+  // --- DATA ---
   window.GO_DATA = {
     "Nigeria": { currency:"₦ Naira (NGN)", cities:["Lagos","Abuja","Kano","Port Harcourt","Ibadan","Enugu","Benin City","Kaduna"],
       popular:[["Ikeja","Lekki Phase 1"],["Oshodi","Ajah"],["Ketu","Obalende"],["Wuse 2","Garki"]],
@@ -945,8 +844,7 @@ updateUI();show('feed');
       generic:"Danfo (short): ₦400 - ₦700 | Danfo (long): ₦800 - ₦1,800 | Keke: ₦200 - ₦500 | Okada: ₦500 - ₦1,500 | Bolt: ₦3,000+" },
     "Ghana": { currency:"GH₵ Cedi (GHS)", cities:["Accra","Kumasi","Takoradi","Tamale"], popular:[["Accra","Madina"],["Circle","Kasoa"]],
       fares:{"accra-madina":"Trotro: GH₵8 - GH₵12 | Bolt: GH₵60 - GH₵90"}, generic:"Trotro (short): GH₵5 - GH₵10 | Trotro (long): GH₵12 - GH₵25 | Bolt: GH₵40+" },
-    "Kenya": { currency:"KSh Shilling (KES)", cities:["Nairobi","Mombasa","Kisumu"], popular:[["Nairobi CBD","Westlands"]],
-      fares:{}, generic:"Matatu (short): KSh 50 - 100 | Matatu (long): KSh 100 - 250 | Boda: KSh 150 - 400 | Bolt: KSh 400+" },
+    "Kenya": { currency:"KSh Shilling (KES)", cities:["Nairobi","Mombasa","Kisumu"], popular:[["Nairobi CBD","Westlands"]], fares:{}, generic:"Matatu (short): KSh 50 - 100 | Matatu (long): KSh 100 - 250 | Boda: KSh 150 - 400 | Bolt: KSh 400+" },
     "South Africa": { currency:"R Rand (ZAR)", cities:["Johannesburg","Cape Town","Durban"], popular:[], fares:{}, generic:"Minibus Taxi: R15 - R35 | Bus: R20 - R40 | Uber: R100+ | Train: R15 - R30" },
     "United Kingdom": { currency:"£ Pound (GBP)", cities:["London","Manchester","Birmingham"], popular:[], fares:{}, generic:"Bus: £1.75 - £2.50 | Tube: £2.80 - £3.50 | Train: £15 - £60 | Uber: £15+" },
     "United States": { currency:"$ Dollar (USD)", cities:["New York","Los Angeles","Houston","Atlanta"], popular:[], fares:{}, generic:"Bus / Subway: $2.90 | Uber: $15 - $35 | Taxi: $20+" },
@@ -992,12 +890,70 @@ updateUI();show('feed');
     document.getElementById('goSteps').innerText = 'Step 1: Go to ' + from + ' bus stop / park in ' + city + '. Step 2: Enter bus shouting "' + to + '". Step 3: Drop at ' + to + ' landmark.';
     document.getElementById('goMap').src = 'https://www.google.com/maps?q=' + encodeURIComponent(from + ' to ' + to + ', ' + city + ', ' + country) + '&output=embed';
     document.getElementById('goMapLink').href = 'https://www.google.com/maps/dir/' + encodeURIComponent(from + ', ' + city + ', ' + country) + '/' + encodeURIComponent(to + ', ' + city + ', ' + country);
-    document.getElementById('goResult').scrollIntoView({behavior:'smooth'});
   };
 
-  setTimeout(addTab, 500);
-  setInterval(addTab, 2000);
-  setTimeout(updateGoCities, 600);
+  // --- OPEN AS FULL-SCREEN OVERLAY (does not depend on your page system) ---
+  window.openHowToGo = function(){
+    let old = document.getElementById('howtogo-overlay');
+    if(old){ old.style.display='block'; return; }
+    let ov = document.createElement('div');
+    ov.id = 'howtogo-overlay';
+    ov.style.cssText = 'position:fixed;inset:0;background:#f6f6ff;z-index:999999;overflow-y:auto;padding:14px;padding-bottom:80px';
+    ov.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2 style="margin:0">🚌 How To Go?</h2>
+        <button onclick="document.getElementById('howtogo-overlay').style.display='none'" style="background:#111;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:700">✕ Close</button>
+      </div>
+      <p style="font-size:13px;color:#555;margin:6px 0 14px">Worldwide Transport, Direction & Fare in YOUR currency.</p>
+      <div style="background:#fff;padding:16px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,0.08)">
+        <label style="font-size:13px;font-weight:700">🌍 Country</label>
+        <select id="goCountry" onchange="updateGoCities()" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0 10px;font-size:15px">
+          <option value="Nigeria">🇳🇬 Nigeria</option><option value="Ghana">🇬🇭 Ghana</option><option value="Kenya">🇰🇪 Kenya</option><option value="South Africa">🇿🇦 South Africa</option><option value="United Kingdom">🇬🇧 United Kingdom</option><option value="United States">🇺🇸 United States</option><option value="Canada">🇨🇦 Canada</option><option value="India">🇮🇳 India</option><option value="United Arab Emirates">🇦🇪 UAE</option><option value="Philippines">🇵🇭 Philippines</option><option value="Brazil">🇧🇷 Brazil</option><option value="Other">🌍 Other Country</option>
+        </select>
+        <label style="font-size:13px;font-weight:700">🏙️ City</label>
+        <select id="goCity" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0 10px;font-size:15px"></select>
+        <input id="goCityCustom" placeholder="Type your city if not in list" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:0 0 10px;display:none">
+        <input id="fromPlace" placeholder="From: e.g. Ikeja" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0;font-size:15px">
+        <input id="toPlace" placeholder="To: e.g. Lekki Phase 1" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0;font-size:15px">
+        <select id="goMode" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0;font-size:15px">
+          <option value="transit">🚌 Bus / Danfo / Trotro / Matatu / BRT</option><option value="driving">🚕 Car / Bolt / Uber / Taxi</option><option value="walking">🛵 Keke / Okada / Bike / Walk</option><option value="train">🚆 Train / Metro</option>
+        </select>
+        <button onclick="showGoRouteWorld()" style="width:100%;padding:14px;background:#111;color:#fff;border:0;border-radius:12px;font-weight:700;font-size:15px">Show Route & Fare →</button>
+        <div id="goResult" style="display:none;margin-top:14px;background:#f0f4ff;padding:12px;border-radius:12px">
+          <b id="goTitle" style="font-size:16px"></b>
+          <p id="goCurrencyNote" style="font-size:12px;color:#1a73e8;font-weight:700;margin:4px 0"></p>
+          <p id="goFare" style="font-size:14px;margin:8px 0;line-height:1.6"></p>
+          <p id="goSteps" style="font-size:13px;color:#333;line-height:1.6"></p>
+          <p style="font-size:12px;color:#777">Fare is estimate from members + official fares. Always confirm before you board.</p>
+          <a id="goMapLink" target="_blank" style="display:block;text-align:center;background:#1a73e8;color:#fff;padding:12px;border-radius:10px;text-decoration:none;font-weight:700;margin:8px 0">📍 Open Live Turn-by-Turn in Google Maps</a>
+          <iframe id="goMap" style="width:100%;height:300px;border:0;border-radius:12px"></iframe>
+        </div>
+      </div>
+      <h3 style="margin:18px 0 8px">🔥 Popular Routes - Tap One</h3>
+      <div id="goPopular" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    `;
+    document.body.appendChild(ov);
+    updateGoCities();
+  };
+
+  // --- AUTO-ADD / FIX HEADER TAB ---
+  function fixTab(){
+    let tab = document.getElementById('btn-howtogo');
+    if(!tab){
+      let all = document.querySelectorAll('button, a, div');
+      let newsBtn = null;
+      for(let b of all){ if((b.innerText||'').trim()==='News'){ newsBtn=b; break; } }
+      tab = document.createElement('button');
+      tab.id='btn-howtogo'; tab.textContent='🚌 How To Go?';
+      tab.style.cssText='padding:10px 14px;border-radius:999px;border:1px solid #ddd;background:#fff;font-weight:700;cursor:pointer;white-space:nowrap';
+      if(newsBtn && newsBtn.parentNode) newsBtn.parentNode.insertBefore(tab, newsBtn.nextSibling);
+      else document.body.appendChild(tab);
+    }
+    // FORCE it to open overlay, not old showPage
+    tab.onclick = function(e){ e.preventDefault(); e.stopPropagation(); openHowToGo(); };
+  }
+  setTimeout(fixTab, 500);
+  setInterval(fixTab, 2000);
 })();
 </script>
 </body>

@@ -833,6 +833,169 @@ updateUI();show('feed');
   setInterval(ensureButton, 700);
 })();
 </script>
+<!-- ============ HOW TO GO? - WORLDWIDE + LOCAL CURRENCY ============ -->
+<div id="page-howtogo" class="page" style="display:none;padding:14px">
 
-</ody>
+  <h2 style="margin:0">🚌 How To Go?</h2>
+  <p style="font-size:13px;color:#555;margin:6px 0 14px">Worldwide Transport, Direction & Fare in YOUR currency.</p>
+
+  <div style="background:#fff;padding:16px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,0.08)">
+    
+    <!-- COUNTRY + CITY -->
+    <label style="font-size:13px;font-weight:700">🌍 Country</label>
+    <select id="goCountry" onchange="updateGoCities()" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0 10px;font-size:15px">
+      <option value="Nigeria">🇳🇬 Nigeria</option>
+      <option value="Ghana">🇬🇭 Ghana</option>
+      <option value="Kenya">🇰🇪 Kenya</option>
+      <option value="South Africa">🇿🇦 South Africa</option>
+      <option value="United Kingdom">🇬🇧 United Kingdom</option>
+      <option value="United States">🇺🇸 United States</option>
+      <option value="Canada">🇨🇦 Canada</option>
+      <option value="India">🇮🇳 India</option>
+      <option value="United Arab Emirates">🇦🇪 UAE</option>
+      <option value="Philippines">🇵🇭 Philippines</option>
+      <option value="Brazil">🇧🇷 Brazil</option>
+      <option value="Other">🌍 Other Country</option>
+    </select>
+
+    <label style="font-size:13px;font-weight:700">🏙️ City</label>
+    <select id="goCity" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0 10px;font-size:15px"></select>
+    <input id="goCityCustom" placeholder="Type your city if not in list" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:0 0 10px;display:none">
+
+    <input id="fromPlace" placeholder="From: e.g. Ikeja" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0;font-size:15px">
+    <input id="toPlace" placeholder="To: e.g. Lekki Phase 1" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0;font-size:15px">
+
+    <select id="goMode" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0;font-size:15px">
+      <option value="transit">🚌 Bus / Danfo / Trotro / Matatu / BRT</option>
+      <option value="driving">🚕 Car / Bolt / Uber / Taxi</option>
+      <option value="walking">🛵 Keke / Okada / Bike / Walk</option>
+      <option value="train">🚆 Train / Metro</option>
+    </select>
+
+    <button onclick="showGoRouteWorld()" style="width:100%;padding:14px;background:#111;color:#fff;border:0;border-radius:12px;font-weight:700;font-size:15px">Show Route & Fare →</button>
+
+    <div id="goResult" style="display:none;margin-top:14px;background:#f0f4ff;padding:12px;border-radius:12px">
+      <b id="goTitle" style="font-size:16px"></b>
+      <p id="goCurrencyNote" style="font-size:12px;color:#1a73e8;font-weight:700;margin:4px 0"></p>
+      <p id="goFare" style="font-size:14px;margin:8px 0;line-height:1.6"></p>
+      <p id="goSteps" style="font-size:13px;color:#333;line-height:1.6"></p>
+      <p style="font-size:12px;color:#777">Fare is estimate from members + official transport fares. Always confirm before you board. Fares change with traffic / fuel / rain.</p>
+      <a id="goMapLink" target="_blank" style="display:block;text-align:center;background:#1a73e8;color:#fff;padding:12px;border-radius:10px;text-decoration:none;font-weight:700;margin:8px 0">📍 Open Live Turn-by-Turn in Google Maps</a>
+      <iframe id="goMap" style="width:100%;height:300px;border:0;border-radius:12px"></iframe>
+    </div>
+  </div>
+
+  <h3 style="margin:18px 0 8px">🔥 Popular Routes - Tap One</h3>
+  <div id="goPopular" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+
+  <div style="background:#fff7e6;padding:14px;border-radius:16px;margin-top:18px">
+    <b>💡 Know fare today in YOUR city? Help others</b>
+    <p style="font-size:13px;color:#555">Post in News: "Ikeja to Lekki = ₦1,200 Danfo today" or "Accra to Madina = GH₵8 Trotro". You save someone from overcharge.</p>
+  </div>
+</div>
+
+<script>
+const GO_DATA = {
+  "Nigeria": { currency:"₦ Naira (NGN)", symbol:"₦", cities:["Lagos","Abuja","Kano","Port Harcourt","Ibadan","Enugu","Benin City","Kaduna"],
+    popular:[["Ikeja","Lekki Phase 1"],["Oshodi","Ajah"],["Ketu","Obalende"],["Wuse 2","Garki"],["Ikeja","Obalende"]],
+    fares:{
+      "ikeja-lekkiphase1":"Danfo: ₦1,200 - ₦1,700 | BRT: ₦1,320 | Bolt: ₦8,000 - ₦12,000",
+      "oshodi-ajah":"Danfo: ₦700 - ₦1,500 | BRT: ₦1,320",
+      "ketu-obalende":"Danfo: ₦600 - ₦900 | BRT: ₦720",
+      "wuse2-garki":"Keke: ₦300 - ₦500 | Bolt: ₦2,500 - ₦4,000",
+      "ikeja-obalende":"BRT: ₦720 | Danfo: ₦600 - ₦900"
+    },
+    generic:"Danfo (short): ₦400 - ₦700 | Danfo (long): ₦800 - ₦1,800 | Keke: ₦200 - ₦500 | Okada: ₦500 - ₦1,500 | Bolt: ₦3,000+"
+  },
+  "Ghana": { currency:"GH₵ Cedi (GHS)", symbol:"GH₵", cities:["Accra","Kumasi","Takoradi","Tamale"],
+    popular:[["Accra","Madina"],["Circle","Kasoa"],["Kumasi","Kejetia"]],
+    fares:{ "accra-madina":"Trotro: GH₵8 - GH₵12 | Bolt: GH₵60 - GH₵90", "circle-kasoa":"Trotro: GH₵10 - GH₵15" },
+    generic:"Trotro (short): GH₵5 - GH₵10 | Trotro (long): GH₵12 - GH₵25 | Taxi: GH₵30+ | Bolt: GH₵40+"
+  },
+  "Kenya": { currency:"KSh Shilling (KES)", symbol:"KSh", cities:["Nairobi","Mombasa","Kisumu"],
+    popular:[["Nairobi CBD","Westlands"],["Nairobi CBD","Karen"]],
+    fares:{ "nairobicbd-westlands":"Matatu: KSh 50 - 100 | Bolt: KSh 400 - 700" },
+    generic:"Matatu (short): KSh 50 - 100 | Matatu (long): KSh 100 - 250 | Boda: KSh 150 - 400 | Bolt: KSh 400+"
+  },
+  "South Africa": { currency:"R Rand (ZAR)", symbol:"R", cities:["Johannesburg","Cape Town","Durban","Pretoria"],
+    popular:[["Johannesburg CBD","Sandton"],["Cape Town CBD","Khayelitsha"]],
+    fares:{ "johannesburgcbd-sandton":"Taxi: R25 - R35 | Uber: R120 - R180" },
+    generic:"Minibus Taxi: R15 - R35 | Bus: R20 - R40 | Uber: R100+ | Train: R15 - R30"
+  },
+  "United Kingdom": { currency:"£ Pound (GBP)", symbol:"£", cities:["London","Manchester","Birmingham","Leeds"],
+    popular:[["London","Manchester"]],
+    fares:{},
+    generic:"Bus: £1.75 - £2.50 | Tube: £2.80 - £3.50 | Train: £15 - £60 | Uber: £15+"
+  },
+  "United States": { currency:"$ Dollar (USD)", symbol:"$", cities:["New York","Los Angeles","Houston","Atlanta","Chicago"],
+    popular:[["Manhattan","Brooklyn"]],
+    fares:{},
+    generic:"Bus / Subway: $2.90 | Uber: $15 - $35 | Taxi: $20+"
+  },
+  "Canada": { currency:"$ Dollar (CAD)", symbol:"C$", cities:["Toronto","Vancouver","Montreal"],
+    popular:[], fares:{}, generic:"Bus / Subway: C$3.35 | Uber: C$15 - C$30"
+  },
+  "India": { currency:"₹ Rupee (INR)", symbol:"₹", cities:["Mumbai","Delhi","Bangalore","Lagos"],
+    popular:[], fares:{}, generic:"Bus: ₹20 - ₹50 | Auto: ₹50 - ₹150 | Metro: ₹20 - ₹60 | Ola/Uber: ₹150+"
+  },
+  "United Arab Emirates": { currency:"AED Dirham", symbol:"AED", cities:["Dubai","Abu Dhabi","Sharjah"],
+    popular:[], fares:{}, generic:"Bus: AED 5 - 7.50 | Metro: AED 3 - 7.50 | Taxi: AED 25+ | Careem: AED 30+"
+  },
+  "Philippines": { currency:"₱ Peso (PHP)", symbol:"₱", cities:["Manila","Cebu","Davao"],
+    popular:[], fares:{}, generic:"Jeepney: ₱13 - ₱25 | Tricycle: ₱30 - ₱80 | Grab: ₱150+"
+  },
+  "Brazil": { currency:"R$ Real (BRL)", symbol:"R$", cities:["Sao Paulo","Rio de Janeiro"],
+    popular:[], fares:{}, generic:"Bus / Metro: R$4.40 - R$5.00 | Uber: R$20+"
+  },
+  "Other": { currency:"Local Currency", symbol:"", cities:["Other City"],
+    popular:[], fares:{}, generic:"Local bus fare varies by city. Check Google Maps for route, and ask locals / members for current fare."
+  }
+};
+
+function updateGoCities(){
+  let c = document.getElementById('goCountry').value;
+  let citySel = document.getElementById('goCity');
+  let data = GO_DATA[c] || GO_DATA["Other"];
+  citySel.innerHTML = '';
+  data.cities.forEach(city=>{
+    let o=document.createElement('option'); o.value=city; o.textContent=city; citySel.appendChild(o);
+  });
+  document.getElementById('goCityCustom').style.display = (c==='Other') ? 'block' : 'none';
+  // Popular routes
+  let pop = document.getElementById('goPopular');
+  pop.innerHTML = '';
+  data.popular.forEach(r=>{
+    let b=document.createElement('button');
+    b.textContent = r[0]+' → '+r[1];
+    b.style.cssText='padding:9px 12px;border-radius:999px;border:1px solid #ddd;background:#fff';
+    b.onclick=()=>{ document.getElementById('fromPlace').value=r[0]; document.getElementById('toPlace').value=r[1]; showGoRouteWorld(); };
+    pop.appendChild(b);
+  });
+  if(data.popular.length===0) pop.innerHTML='<span style="font-size:13px;color:#777">No popular routes yet for this country — be the first to add one in News.</span>';
+}
+function quickGo(f,t){ document.getElementById('fromPlace').value=f; document.getElementById('toPlace').value=t; showGoRouteWorld(); }
+
+function showGoRouteWorld(){
+  let country = document.getElementById('goCountry').value;
+  let city = document.getElementById('goCity').value;
+  if(country==='Other') city = document.getElementById('goCityCustom').value.trim() || 'Your City';
+  let from = document.getElementById('fromPlace').value.trim();
+  let to = document.getElementById('toPlace').value.trim();
+  if(!from || !to){ alert('Please type From and To'); return; }
+  let data = GO_DATA[country] || GO_DATA["Other"];
+  let key = (from.toLowerCase()+'-'+to.toLowerCase()).replace(/[\s\.]+/g,'');
+  let fareText = data.fares[key] || data.generic;
+
+  document.getElementById('goResult').style.display='block';
+  document.getElementById('goTitle').innerText = from + ' → ' + to + ' • ' + city + ', ' + country;
+  document.getElementById('goCurrencyNote').innerText = '💱 Fare shown in: ' + data.currency;
+  document.getElementById('goFare').innerText = '💰 Estimated Fare: ' + fareText;
+  document.getElementById('goSteps').innerText = 'Step 1: Go to ' + from + ' bus stop / park in ' + city + '. Step 2: Enter bus shouting "' + to + '". Step 3: Drop at ' + to + ' landmark. Ask conductor "Is this ' + to + '?" before you drop.';
+  document.getElementById('goMap').src = 'https://www.google.com/maps?q=' + encodeURIComponent(from + ' to ' + to + ', ' + city + ', ' + country) + '&output=embed';
+  document.getElementById('goMapLink').href = 'https://www.google.com/maps/dir/' + encodeURIComponent(from + ', ' + city + ', ' + country) + '/' + encodeURIComponent(to + ', ' + city + ', ' + country);
+  document.getElementById('goResult').scrollIntoView({behavior:'smooth'});
+}
+updateGoCities();
+</script>
+</body>
 </html>

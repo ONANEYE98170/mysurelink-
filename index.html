@@ -1291,5 +1291,75 @@ updateUI();show('feed');
   document.addEventListener('click', ()=> setTimeout(run, 500));
 })();
 </script>
+  <!-- ===== FIX 3 CORRECT: FIND LOVE = ADDENDUM ONLY + CHANGE BUTTON ON PICTURE ===== -->
+<script>
+(function(){
+  // 1. STOP the wrong replacement - delete the fake overlay if it appears
+  setInterval(()=>{
+    let ov = document.getElementById('findlove-overlay');
+    if(ov) ov.remove();
+  }, 500);
+
+  // 2. FIND LOVE: ADDENDUM - Add 3 fields INTO your ORIGINAL form, do NOT replace it
+  function addFindLoveAddendum(){
+    // Find your original Find Love form - it has "Who Are You Willing To Date"
+    let all = [...document.querySelectorAll('div')];
+    let form = all.find(d => d.innerText && d.innerText.includes('Who Are You Willing To Date'));
+    if(!form) return;
+    if(document.getElementById('fl-addendum')) return; // already added, don't add twice
+
+    let box = document.createElement('div');
+    box.id = 'fl-addendum';
+    box.style.cssText = 'background:#FFF0F5;border:2px solid #FF3B7A;border-radius:16px;padding:14px;margin:12px 0';
+    box.innerHTML = `
+      <b style="font-size:14px">💖 NEW: Please Also Tell Us</b>
+      <label style="display:block;font-weight:700;font-size:13px;margin-top:12px">💍 YOUR MARITAL STATUS *</label>
+      <select id="flMyMarital2" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px">
+        <option value="">Select your marital status</option>
+        <option>Single - Never Married</option><option>Single Parent</option><option>Divorced</option><option>Widowed / Widower</option><option>Separated</option>
+      </select>
+      <label style="display:block;font-weight:700;font-size:13px;margin-top:12px">❤️ WHAT KIND OF RELATIONSHIP DO YOU WANT? *</label>
+      <select id="flWant2" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px">
+        <option value="">Select what you want</option>
+        <option>💬 Friendship</option><option>💌 Chatmate / Pen Pal</option><option>💑 Dating / Serious Relationship</option><option>💍 Marriage</option><option>🤝 Business Partner / Networking</option><option>🙏 Prayer Partner</option>
+      </select>
+      <label style="display:block;font-weight:700;font-size:13px;margin-top:12px">👤 PARTNER MARITAL STATUS YOU PREFER</label>
+      <select id="flPartner2" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px">
+        <option value="">Any - I don't mind</option>
+        <option>Single - Never Married</option><option>Single Parent</option><option>Divorced</option><option>Widowed / Widower</option>
+      </select>
+      <p style="font-size:11px;color:#888;margin:8px 0 0">Your original form above is still there - Name, Age, Who You Want To Date, etc. These 3 are just added.</p>
+    `;
+    // Insert addendum BEFORE the Submit / Show Matches button in your original form
+    let btn = form.querySelector('button');
+    if(btn && btn.parentElement) btn.parentElement.insertBefore(box, btn);
+    else form.appendChild(box);
+  }
+
+  // 3. CIRCLES: CHANGE BUTTON ON THE PICTURE - NOT BELOW
+  function moveButtonOntoPicture(){
+    let btns = [...document.querySelectorAll('button')].filter(b => (b.innerText||'').includes('Change Circle Picture'));
+    btns.forEach(btn=>{
+      // Find the circle image above this button
+      let card = btn.parentElement;
+      let img = card ? card.querySelector('img') : null;
+      if(!img) return;
+      // Make image wrapper relative
+      let wrap = img.parentElement;
+      if(wrap) wrap.style.position = 'relative';
+      // Move button ONTO the picture - bottom right corner of image
+      btn.style.cssText = 'position:absolute !important;bottom:10px !important;right:10px !important;top:auto !important;left:auto !important;width:auto !important;display:inline-block !important;background:linear-gradient(135deg,#FF8A00,#FFC107,#A100F2) !important;color:#fff !important;border:0 !important;padding:8px 14px !important;border-radius:999px !important;font-size:12px !important;font-weight:800 !important;cursor:pointer !important;box-shadow:0 4px 12px rgba(0,0,0,0.4) !important;z-index:50 !important;margin:0 !important';
+      // Physically move button inside image wrapper so it sits on picture
+      if(wrap && btn.parentElement !== wrap){
+        wrap.appendChild(btn);
+      }
+    });
+  }
+
+  function run(){ addFindLoveAddendum(); moveButtonOntoPicture(); }
+  setTimeout(run, 800); setTimeout(run, 2000); setInterval(run, 2000);
+  document.addEventListener('click', ()=> setTimeout(run, 600));
+})();
+</script>
 </body>
 </html>

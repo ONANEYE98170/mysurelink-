@@ -956,5 +956,43 @@ updateUI();show('feed');
   setInterval(fixTab, 2000);
 })();
 </script>
+  <!-- ===== FIX: FORCE HOW TO GO TAB TO SHOW ===== -->
+<script>
+setTimeout(function(){
+  // Remove any hidden duplicate tabs
+  document.querySelectorAll('#btn-howtogo').forEach((b,i)=>{ if(i>0) b.remove(); });
+
+  let tab = document.getElementById('btn-howtogo');
+  if(!tab){
+    tab = document.createElement('button');
+    tab.id = 'btn-howtogo';
+    tab.textContent = '🚌 How To Go?';
+  }
+  tab.style.cssText = 'padding:10px 14px;border-radius:999px;border:1px solid #ddd;background:#fff;font-weight:700;cursor:pointer;white-space:nowrap;display:inline-block !important;visibility:visible !important';
+  tab.onclick = function(e){ e.preventDefault(); e.stopPropagation(); openHowToGo(); };
+
+  // Find menu by looking for ANY element that contains "News" + "Circles" + "Dating"
+  let menu = null;
+  let all = document.querySelectorAll('div, nav, header');
+  for(let el of all){
+    let t = el.innerText || '';
+    if(t.includes('News') && t.includes('Circles') && t.includes('Dating')){
+      // Take the smallest such container
+      if(!menu || el.innerText.length < menu.innerText.length) menu = el;
+    }
+  }
+  if(menu){
+    // If menu already has our tab, don't add twice
+    if(!menu.querySelector('#btn-howtogo')){
+      menu.appendChild(tab);
+    }
+  } else {
+    // Fallback: floating button you can ALWAYS see
+    tab.style.cssText = 'position:fixed;bottom:90px;right:12px;z-index:999999;background:#111;color:#fff;padding:14px 18px;border-radius:999px;border:0;font-weight:700;box-shadow:0 4px 15px rgba(0,0,0,0.3)';
+    document.body.appendChild(tab);
+  }
+  console.log('HowToGo tab fixed, menu found:', !!menu);
+}, 800);
+</script>
 </body>
 </html>

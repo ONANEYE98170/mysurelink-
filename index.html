@@ -833,61 +833,37 @@ updateUI();show('feed');
   setInterval(ensureButton, 700);
 })();
 </script>
-  <!-- ===== HOW TO GO? FINAL - IN HEADER + CORRECT FARE + VEHICLE COUNT ===== -->
+<!-- ===== HOW TO GO? - FINAL ONE CODE - DELETE ALL OLD HOW TO GO CODES ===== -->
 <script>
 (function(){
-  // Remove old floating button if any
+  // Clean old duplicates
   document.querySelectorAll('#btn-howtogo').forEach(b=>b.remove());
   let oldOv = document.getElementById('howtogo-overlay'); if(oldOv) oldOv.remove();
 
-  // --- REAL ROUTES WITH VEHICLE COUNT + PER-LEG FARE ---
   window.GO_ROUTES = {
-    // key = from-to cleaned
-    "ikeja-lekkiphase1": { country:"Nigeria", city:"Lagos", currency:"₦ Naira",
-      legs:[
-        {vehicle:"🚌 Danfo / BRT - Bus 1", from:"Ikeja", to:"Obalende", fare:"₦600 - ₦900"},
-        {vehicle:"🚌 Danfo - Bus 2", from:"Obalende", to:"Lekki Phase 1", fare:"₦600 - ₦800"}
-      ], total:"₦1,200 - ₦1,700", alt:"Bolt direct (no change): ₦8,000 - ₦12,000", note:"You MUST change at Obalende. Don't stay in first bus." },
-    "oshodi-ajah": { country:"Nigeria", city:"Lagos", currency:"₦ Naira",
-      legs:[
-        {vehicle:"🚌 Danfo - Bus 1", from:"Oshodi", to:"Obalende / CMS", fare:"₦500 - ₦700"},
-        {vehicle:"🚌 Danfo - Bus 2", from:"Obalende / CMS", to:"Ajah", fare:"₦500 - ₦800"}
-      ], total:"₦1,000 - ₦1,500", alt:"BRT Oshodi → Ajah (if available): ₦1,320", note:"2 buses. Or take BRT if queue is short." },
-    "yaba-lekkiphase1": { country:"Nigeria", city:"Lagos", currency:"₦ Naira",
-      legs:[
-        {vehicle:"🚌 Danfo - Bus 1", from:"Yaba", to:"Obalende", fare:"₦400 - ₦600"},
-        {vehicle:"🚌 Danfo - Bus 2", from:"Obalende", to:"Lekki Phase 1", fare:"₦600 - ₦800"}
-      ], total:"₦1,000 - ₦1,400", alt:"Bolt: ₦6,000 - ₦9,000", note:"2 buses, change at Obalende." },
-    "ketu-obalende": { country:"Nigeria", city:"Lagos", currency:"₦ Naira",
-      legs:[ {vehicle:"🚌 Danfo / BRT - Direct, 1 Bus", from:"Ketu", to:"Obalende", fare:"₦600 - ₦900"} ],
-      total:"₦600 - ₦900", alt:"BRT: ₦720", note:"Direct, no change. 1 bus." },
-    "ojota-cms": { country:"Nigeria", city:"Lagos", currency:"₦ Naira",
-      legs:[ {vehicle:"🚌 Danfo / BRT - Direct, 1 Bus", from:"Ojota", to:"CMS", fare:"₦500 - ₦800"} ],
-      total:"₦500 - ₦800", alt:"BRT: ₦680", note:"Direct, no change." },
-    "berger-ajah": { country:"Nigeria", city:"Lagos", currency:"₦ Naira",
-      legs:[
-        {vehicle:"🚌 BRT / Danfo - Bus 1", from:"Berger", to:"Obalende", fare:"₦800 - ₦1,000"},
-        {vehicle:"🚌 Danfo - Bus 2", from:"Obalende", to:"Ajah", fare:"₦700 - ₦1,000"}
-      ], total:"₦1,500 - ₦2,000", alt:"BRT Berger → Ajah: ₦1,710", note:"2 buses. BRT is faster if no traffic at Berger." },
-    "ikeja-obalende": { country:"Nigeria", city:"Lagos", currency:"₦ Naira",
-      legs:[ {vehicle:"🚌 BRT / Danfo - Direct, 1 Bus", from:"Ikeja", to:"Obalende", fare:"₦600 - ₦900"} ],
-      total:"₦600 - ₦900", alt:"BRT: ₦720", note:"Direct, no change." }
+    "ikeja-lekkiphase1": { legs:[{vehicle:"🚌 Danfo / BRT - Bus 1", from:"Ikeja", to:"Obalende", fare:"₦600 - ₦900"},{vehicle:"🚌 Danfo - Bus 2", from:"Obalende", to:"Lekki Phase 1", fare:"₦600 - ₦800"}], total:"₦1,200 - ₦1,700", alt:"Bolt direct (no change): ₦8,000 - ₦12,000", note:"You MUST change at Obalende." },
+    "ikoyi-ikeja": { legs:[{vehicle:"🚌 Danfo - Bus 1", from:"Ikoyi", to:"Obalende", fare:"₦400 - ₦600"},{vehicle:"🚌 Danfo / BRT - Bus 2", from:"Obalende", to:"Ikeja", fare:"₦600 - ₦900"}], total:"₦1,000 - ₦1,500", alt:"Bolt direct: ₦7,000 - ₦10,000", note:"2 buses, change at Obalende." },
+    "oshodi-ajah": { legs:[{vehicle:"🚌 Danfo - Bus 1", from:"Oshodi", to:"Obalende / CMS", fare:"₦500 - ₦700"},{vehicle:"🚌 Danfo - Bus 2", from:"Obalende / CMS", to:"Ajah", fare:"₦500 - ₦800"}], total:"₦1,000 - ₦1,500", alt:"BRT Oshodi → Ajah (if available): ₦1,320", note:"2 buses. BRT is faster if queue is short." },
+    "yaba-lekkiphase1": { legs:[{vehicle:"🚌 Danfo - Bus 1", from:"Yaba", to:"Obalende", fare:"₦400 - ₦600"},{vehicle:"🚌 Danfo - Bus 2", from:"Obalende", to:"Lekki Phase 1", fare:"₦600 - ₦800"}], total:"₦1,000 - ₦1,400", alt:"Bolt: ₦6,000 - ₦9,000", note:"2 buses, change at Obalende." },
+    "ketu-obalende": { legs:[{vehicle:"🚌 Danfo / BRT - Direct, 1 Bus", from:"Ketu", to:"Obalende", fare:"₦600 - ₦900"}], total:"₦600 - ₦900", alt:"BRT: ₦720", note:"Direct, no change. 1 bus." },
+    "ojota-cms": { legs:[{vehicle:"🚌 Danfo / BRT - Direct, 1 Bus", from:"Ojota", to:"CMS", fare:"₦500 - ₦800"}], total:"₦500 - ₦800", alt:"BRT: ₦680", note:"Direct, no change." },
+    "berger-ajah": { legs:[{vehicle:"🚌 BRT / Danfo - Bus 1", from:"Berger", to:"Obalende", fare:"₦800 - ₦1,000"},{vehicle:"🚌 Danfo - Bus 2", from:"Obalende", to:"Ajah", fare:"₦700 - ₦1,000"}], total:"₦1,500 - ₦2,000", alt:"BRT Berger → Ajah: ₦1,710", note:"2 buses." },
+    "ikeja-obalende": { legs:[{vehicle:"🚌 BRT / Danfo - Direct, 1 Bus", from:"Ikeja", to:"Obalende", fare:"₦600 - ₦900"}], total:"₦600 - ₦900", alt:"BRT: ₦720", note:"Direct, no change." }
   };
-
   window.GO_COUNTRIES = {
-    "Nigeria":{currency:"₦ Naira (NGN)", cities:["Lagos","Abuja","Kano","Port Harcourt","Ibadan","Enugu"], generic:"Danfo (short): ₦400 - ₦700 | Danfo (long): ₦800 - ₦1,800 | Keke: ₦200 - ₦500 | Bolt: ₦3,000+"},
+    "Nigeria":{currency:"₦ Naira (NGN)", cities:["Lagos","Abuja","Kano","Port Harcourt","Ibadan","Enugu","Benin City","Kaduna"], generic:"Danfo (short): ₦400 - ₦700 | Danfo (long): ₦800 - ₦1,800 | Keke: ₦200 - ₦500 | Bolt: ₦3,000+"},
     "Ghana":{currency:"GH₵ Cedi (GHS)", cities:["Accra","Kumasi","Takoradi"], generic:"Trotro (short): GH₵5 - GH₵10 | Trotro (long): GH₵12 - GH₵25 | Bolt: GH₵40+"},
     "Kenya":{currency:"KSh Shilling (KES)", cities:["Nairobi","Mombasa"], generic:"Matatu (short): KSh 50 - 100 | Matatu (long): KSh 100 - 250 | Bolt: KSh 400+"},
     "South Africa":{currency:"R Rand (ZAR)", cities:["Johannesburg","Cape Town","Durban"], generic:"Minibus Taxi: R15 - R35 | Bus: R20 - R40 | Uber: R100+"},
-    "United Kingdom":{currency:"£ Pound (GBP)", cities:["London","Manchester"], generic:"Bus: £1.75 - £2.50 | Tube: £2.80 - £3.50 | Train: £15 - £60"},
-    "United States":{currency:"$ Dollar (USD)", cities:["New York","Los Angeles"], generic:"Bus / Subway: $2.90 | Uber: $15 - $35"},
-    "Other":{currency:"Local Currency", cities:["Other City"], generic:"Fare varies. Check Google Maps + ask locals for current fare."}
+    "United Kingdom":{currency:"£ Pound (GBP)", cities:["London","Manchester","Birmingham"], generic:"Bus: £1.75 - £2.50 | Tube: £2.80 - £3.50 | Train: £15 - £60"},
+    "United States":{currency:"$ Dollar (USD)", cities:["New York","Los Angeles","Houston"], generic:"Bus / Subway: $2.90 | Uber: $15 - $35"},
+    "Other":{currency:"Local Currency", cities:["Other City"], generic:"Fare varies. Check map below + ask members for current fare."}
   };
 
   window.updateGoCities = function(){
     let c = document.getElementById('goCountry').value;
     let d = window.GO_COUNTRIES[c] || window.GO_COUNTRIES["Other"];
-    let sel = document.getElementById('goCity'); sel.innerHTML='';
+    let sel = document.getElementById('goCity'); if(!sel) return; sel.innerHTML='';
     d.cities.forEach(city=>{ let o=document.createElement('option'); o.value=city; o.textContent=city; sel.appendChild(o); });
   };
 
@@ -902,16 +878,15 @@ updateUI();show('feed');
     let cData = window.GO_COUNTRIES[country] || window.GO_COUNTRIES["Other"];
     document.getElementById('goResult').style.display='block';
     document.getElementById('goTitle').innerText = from + ' → ' + to + ' • ' + city + ', ' + country;
-    document.getElementById('goCurrencyNote').innerText = '💱 Fare in: ' + cData.currency;
+    document.getElementById('goCurrencyNote').innerText = '💱 Fare in: ' + cData.currency + ' • You stay inside MySureLink';
     if(route){
-      let legsHtml = route.legs.map((l,i)=>`<div style="background:#fff;padding:10px;border-radius:10px;margin:6px 0;border-left:4px solid #111"><b>Vehicle ${i+1}: ${l.vehicle}</b><br>${l.from} → ${l.to}<br>💰 Fare: ${l.fare}</div>`).join('');
-      document.getElementById('goFare').innerHTML = `<b>🚌 You will board: ${route.legs.length} vehicle(s)</b><br><br>${legsHtml}<br><b>💰 TOTAL FARE: ${route.total}</b><br><br>🔁 Alternative: ${route.alt}<br>⚠️ ${route.note}`;
+      let legsHtml = route.legs.map((l,i)=>`<div style="background:#fff;padding:12px;border-radius:12px;margin:8px 0;border-left:5px solid #FF8A00"><b>🚌 Vehicle ${i+1}: ${l.vehicle}</b><br><b>📍 Board at:</b> ${l.from} Bus Stop / Park<br><b>🎯 Drop at:</b> ${l.to} Bus Stop<br><b>💰 Fare for this bus:</b> ${l.fare}<br><span style="font-size:12px;color:#555">Tell conductor: "I dey go ${l.to}, how much?"</span></div>`).join('');
+      document.getElementById('goFare').innerHTML = `<b>🚌 You will board: ${route.legs.length} vehicle(s)</b><br><br>${legsHtml}<div style="background:#FFF3CD;padding:10px;border-radius:10px"><b>💰 TOTAL: ${route.total}</b><br>🔁 Alternative: ${route.alt}<br>⚠️ ${route.note}</div><div style="background:#E8F5E9;padding:10px;border-radius:10px;margin-top:8px"><b>📝 Full Journey:</b><br>1. Go to <b>${from} Park</b>.<br>2. Enter bus shouting "<b>${to}</b>".<br>${route.legs.length>1 ? `3. Drop at <b>${route.legs[0].to}</b>, enter next bus to <b>${to}</b>.<br>` : `3. Stay in same bus till <b>${to}</b>.<br>`}4. Shout "Oga, I go drop here!" at <b>${to}</b> landmark.</div>`;
     } else {
-      document.getElementById('goFare').innerHTML = `This exact route is not yet in our database.<br><br><b>Estimated in ${cData.currency}:</b><br>${cData.generic}<br><br>👉 Open Google Maps below — it will show you the exact number of buses / changes for this route today.`;
+      document.getElementById('goFare').innerHTML = `<b>Route: ${from} → ${to}</b><br><br><b>📝 How To Go:</b><br>1. Go to <b>${from} Bus Stop / Park</b> in ${city}.<br>2. Enter bus / Keke shouting "<b>${to}</b>". Confirm fare before you enter.<br>3. If conductor says "2 stops", you will change once — ask "Where I go change?"<br>4. Drop at <b>${to} landmark</b>. Ask "Na here be ${to}?"<br><br><b>Estimated in ${cData.currency}:</b><br>${cData.generic}<br><br><span style="font-size:12px;color:#777">Map below shows road inside MySureLink. Members will add exact fare soon.</span>`;
     }
-    document.getElementById('goSteps').innerText = 'Tip: Always ask conductor before you enter: "You dey go ' + to + '?" and "How much be fare?"';
+    document.getElementById('goSteps').innerText = 'You are still inside MySureLink. No redirect.';
     document.getElementById('goMap').src = 'https://www.google.com/maps?q=' + encodeURIComponent(from + ' to ' + to + ', ' + city + ', ' + country) + '&output=embed';
-    document.getElementById('goMapLink').href = 'https://www.google.com/maps/dir/' + encodeURIComponent(from + ', ' + city + ', ' + country) + '/' + encodeURIComponent(to + ', ' + city + ', ' + country);
   };
 
   window.openHowToGo = function(){
@@ -922,48 +897,38 @@ updateUI();show('feed');
     ov.style.cssText='position:fixed;inset:0;background:#f6f6ff;z-index:999999;overflow-y:auto;padding:14px;padding-bottom:80px';
     ov.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">🚌 How To Go?</h2><button onclick="document.getElementById('howtogo-overlay').style.display='none'" style="background:#111;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:700">✕ Close</button></div>
-      <p style="font-size:13px;color:#555">Worldwide • Shows number of vehicles + fare per vehicle.</p>
+      <p style="font-size:13px;color:#555">Worldwide • Vehicles + Fare per vehicle • Stay inside MySureLink</p>
       <div style="background:#fff;padding:16px;border-radius:16px">
         <select id="goCountry" onchange="updateGoCities()" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0"><option value="Nigeria">🇳🇬 Nigeria</option><option value="Ghana">🇬🇭 Ghana</option><option value="Kenya">🇰🇪 Kenya</option><option value="South Africa">🇿🇦 South Africa</option><option value="United Kingdom">🇬🇧 United Kingdom</option><option value="United States">🇺🇸 United States</option><option value="Other">🌍 Other</option></select>
         <select id="goCity" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0"></select>
-        <input id="fromPlace" placeholder="From: e.g. Ikeja" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0">
-        <input id="toPlace" placeholder="To: e.g. Lekki Phase 1" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0">
+        <input id="fromPlace" placeholder="From: e.g. Ikoyi" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0">
+        <input id="toPlace" placeholder="To: e.g. Ikeja" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0">
         <button onclick="showGoRouteWorld()" style="width:100%;padding:14px;background:#111;color:#fff;border:0;border-radius:12px;font-weight:700">Show Route, Vehicles & Fare →</button>
         <div id="goResult" style="display:none;margin-top:14px;background:#f0f4ff;padding:12px;border-radius:12px">
           <b id="goTitle"></b><p id="goCurrencyNote" style="font-size:12px;color:#1a73e8;font-weight:700"></p><p id="goFare" style="font-size:14px;line-height:1.6"></p><p id="goSteps" style="font-size:13px"></p>
-          <a id="goMapLink" target="_blank" style="display:block;text-align:center;background:#1a73e8;color:#fff;padding:12px;border-radius:10px;text-decoration:none;font-weight:700">📍 Open Live Turn-by-Turn in Google Maps</a>
-          <iframe id="goMap" style="width:100%;height:300px;border:0;border-radius:12px;margin-top:8px"></iframe>
+          <p style="font-size:12px;color:#555">🗺️ Map below stays inside MySureLink - scroll / zoom it here:</p>
+          <iframe id="goMap" style="width:100%;height:300px;border:0;border-radius:12px"></iframe>
         </div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+        <button onclick="document.getElementById('fromPlace').value='Ikoyi';document.getElementById('toPlace').value='Ikeja';showGoRouteWorld()" style="padding:9px 12px;border-radius:999px;border:1px solid #ddd;background:#fff">Ikoyi → Ikeja (2 buses)</button>
         <button onclick="document.getElementById('fromPlace').value='Ikeja';document.getElementById('toPlace').value='Lekki Phase 1';showGoRouteWorld()" style="padding:9px 12px;border-radius:999px;border:1px solid #ddd;background:#fff">Ikeja → Lekki (2 buses)</button>
-        <button onclick="document.getElementById('fromPlace').value='Oshodi';document.getElementById('toPlace').value='Ajah';showGoRouteWorld()" style="padding:9px 12px;border-radius:999px;border:1px solid #ddd;background:#fff">Oshodi → Ajah (2 buses)</button>
-        <button onclick="document.getElementById('fromPlace').value='Ketu';document.getElementById('toPlace').value='Obalende';showGoRouteWorld()" style="padding:9px 12px;border-radius:999px;border:1px solid #ddd;background:#fff">Ketu → Obalende (1 bus)</button>
-      </div>
-    `;
+        <button onclick="document.getElementById('fromPlace').value='Ketu';document.getElementById('toPlace').value='Obalende';showGoRouteWorld()" style="padding:9px 12px;border-radius:999px;border:l1px solid #ddd;background:#fff">Ketu → Obalende (1 bus)</button>
+      </div>`;
     document.body.appendChild(ov);
     updateGoCities();
   };
 
-  // --- PUT TAB IN HEADER, NEXT TO FEED ---
   function addHeaderTab(){
     if(document.getElementById('btn-howtogo')) return;
-    // Find Feed button - your header has Feed, Circles, Chat, Find Love
-    let feedBtn = null;
-    document.querySelectorAll('button, a, div').forEach(el=>{
-      if((el.innerText||'').trim() === 'Feed' && !feedBtn) feedBtn = el;
-    });
-    if(!feedBtn) return;
-    let parent = feedBtn.parentNode;
-    if(!parent) return;
-    // Copy Feed button style by cloning it, then change text
-    let tab = feedBtn.cloneNode(true);
-    tab.id = 'btn-howtogo';
-    tab.textContent = '🚌 How To Go?';
+    let feed = null;
+    document.querySelectorAll('button, a, div').forEach(el=>{ if((el.innerText||'').trim()==='Feed' && !feed) feed = el; });
+    if(!feed || !feed.parentNode) return;
+    let tab = feed.cloneNode(true);
+    tab.id='btn-howtogo'; tab.textContent='🚌 How To Go?';
     tab.removeAttribute('onclick');
     tab.onclick = function(e){ e.preventDefault(); e.stopPropagation(); openHowToGo(); };
-    // Insert after Find Love if possible, else after Feed
-    parent.appendChild(tab);
+    feed.parentNode.appendChild(tab);
   }
   setTimeout(addHeaderTab, 800);
   setTimeout(addHeaderTab, 2000);

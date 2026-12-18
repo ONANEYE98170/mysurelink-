@@ -1107,5 +1107,75 @@ updateUI();show('feed');
   document.addEventListener('click', function(){ setTimeout(runAll, 500); });
 })();
 </script>
+  <!-- ===== FIX ONLY: CHANGE CIRCLE PICTURE - EACH CIRCLE OWNS ITS OWN PICTURE ===== -->
+<script>
+(function(){
+  function getCircleName(card){
+    // Get the big title like "NIGERIA UNION OF TEACHERS (N.U.T.)" - not "Hello, O..."
+    let h = card.querySelector('h1,h2,h3,b,strong');
+    if(h && h.innerText.trim().length > 3) return h.innerText.trim();
+    let lines = (card.innerText||'').split('\n').map(s=>s.trim()).filter(s=>s && s.length>3 && !/join circle|delete|change|members|admin|socialization|learning circle/i.test(s));
+    return lines[0] || 'circle';
+  }
+  function findCircleImage(card){
+    // Find the BIG circle image - not small avatar/logo
+    let imgs = [...card.querySelectorAll('img')];
+    // Prefer the largest image in the card
+    imgs.sort((a,b)=> (b.naturalWidth*b.naturalHeight || b.width*b.height) - (a.naturalWidth*a.naturalHeight || a.width*a.height));
+    // Skip tiny icons
+    let big = imgs.find(i => (i.width>100 || i.naturalWidth>100));
+    return big || imgs[0];
+  }
+  function fixCirclePictures(){
+    let btns = [...document.querySelectorAll('button, div, span, a')].filter(el=>{
+      let t = (el.innerText||'').trim().toLowerCase();
+      // MATCH YOUR REAL BUTTON: "Change Circle Picture"
+      return t.includes('change') && t.includes('picture') && t.length < 60;
+    });
+    btns.forEach(btn=>{
+      // Find the circle card - go up until we find a card that has a big title + image
+      let card = btn;
+      for(let i=0;i<8;i++){
+        if(!card.parentElement) break;
+        card = card.parentElement;
+        if(card.innerText && card.innerText.includes('Join Circle') && card.querySelector('img')) break;
+      }
+      let name = getCircleName(card);
+      let key = 'circle_pic_' + name.toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,80);
+      // Style button so it does NOT cover Delete button
+      btn.style.cssText = 'display:block;width:100%;margin-top:8px;background:#111;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:800;cursor:pointer;position:relative;z-index:5';
+      btn.textContent = '📸 Change Circle Picture';
+      // Restore saved picture for THIS circle only
+      let saved = localStorage.getItem(key);
+      if(saved){
+        let img = findCircleImage(card);
+        if(img && img.src !== saved) img.src = saved;
+      }
+      if(btn.dataset.circleFixed) return;
+      btn.dataset.circleFixed = '1';
+      btn.onclick = function(e){
+        e.preventDefault(); e.stopPropagation();
+        let input = document.createElement('input'); input.type='file'; input.accept='image/*';
+        input.onchange = function(){
+          let file = input.files[0]; if(!file) return;
+          let reader = new FileReader();
+          reader.onload = function(ev){
+            localStorage.setItem(key, ev.target.result);
+            let img = findCircleImage(card);
+            if(img) img.src = ev.target.result;
+            alert('✅ Picture updated for: ' + name + ' ONLY.\nOther circles will NOT change.');
+          };
+          reader.readAsDataURL(file);
+        };
+        input.click();
+      };
+    });
+  }
+  setTimeout(fixCirclePictures, 800);
+  setTimeout(fixCirclePictures, 2000);
+  setInterval(fixCirclePictures, 3000);
+  document.addEventListener('click', ()=> setTimeout(fixCirclePictures, 500));
+})();
+</script>
 </body>
 </html>

@@ -934,135 +934,69 @@ updateUI();show('feed');
   setTimeout(addHeaderTab, 2000);
 })();
 </script>
-<!-- ===== ONE CLEAN CODE 2 - PASTE ONCE BELOW CODE 1 - DO NOT PASTE ANY OTHER FIX ===== -->
+  <!-- ===== ONE CLEAN CODE 2 v2 - REPLACES PREVIOUS CLEAN CODE ===== -->
 <script>
 (function(){
-  // ---------- HELPER: Find circle card ----------
-  function getCircleCards(){
-    let divs = [...document.querySelectorAll('div')];
-    let cards = divs.filter(d=>{
-      let t = d.innerText||'';
-      return (t.includes('Join Circle') || t.includes('Delete This Circle')) && d.querySelector('img') && t.length < 2000;
-    });
-    // Keep only smallest card (not parent container)
-    return cards.filter(c => !cards.some(o => o!==c && o.contains(c)));
-  }
-  function getCircleName(card){
-    let h = card.querySelector('h1,h2,h3');
-    if(h && h.innerText.trim().length>3) return h.innerText.trim();
-    let lines = (card.innerText||'').split('\n').map(s=>s.trim()).filter(s=>s && s.length>3 && !/join circle|delete|change|members|admin|hello/i.test(s));
-    return lines[0] || 'circle';
-  }
-
-  // ---------- 1. CIRCLES: ONE BUTTON ON PICTURE, PER CIRCLE ----------
-  function fixCircles(){
-    getCircleCards().forEach(card=>{
-      if(card.dataset.circleDone) return;
-      let name = getCircleName(card);
-      let key = 'mysurelink_circle_' + name.toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,80);
-      let img = [...card.querySelectorAll('img')].sort((a,b)=>(b.width*b.height)-(a.width*a.height))[0];
-      if(!img) return;
-      // Restore this circle's own picture only
-      let saved = localStorage.getItem(key);
-      if(saved && img.src!==saved) img.src = saved;
-
-      // Find existing button, or create ONE if missing
-      let btn = [...card.querySelectorAll('button')].find(b=> (b.innerText||'').toLowerCase().includes('change') && (b.innerText||'').toLowerCase().includes('picture'));
+  function runOnce(){
+    // 1. Find every circle image on page
+    let imgs = [...document.querySelectorAll('img')].filter(i=> i.width>150);
+    // 2. Find ALL Change Picture buttons on page - old + new
+    let allBtns = [...document.querySelectorAll('button')].filter(b=> (b.innerText||'').toLowerCase().includes('change') && (b.innerText||'').toLowerCase().includes('picture'));
+    // 3. Hide ALL of them first - to kill duplicates
+    allBtns.forEach(b=> b.style.display='none');
+    // 4. For each big circle image, show ONLY ONE button ON that image
+    imgs.forEach((img, idx)=>{
+      let wrap = img.parentElement;
+      if(!wrap) return;
+      wrap.style.position='relative';
+      // Re-use first hidden button for this image, or create one if none left
+      let btn = allBtns[idx];
       if(!btn){
         btn = document.createElement('button');
-        btn.textContent = '📸 Change Circle Picture';
-        card.appendChild(btn);
+        btn.textContent='📸 Change Circle Picture';
+        document.body.appendChild(btn);
+        allBtns.push(btn);
       }
-      // Move button ONTO picture - only once
-      let wrap = img.parentElement;
-      if(wrap) wrap.style.position = 'relative';
-      btn.textContent = '📸 Change Circle Picture';
-      btn.style.cssText = 'position:absolute;bottom:10px;right:10px;z-index:50;background:linear-gradient(135deg,#FF8A00,#FFC107,#A100F2);color:#fff;border:0;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.4);white-space:nowrap';
-      if(wrap && btn.parentElement!==wrap) wrap.appendChild(btn);
-
-      if(btn.dataset.wired) { card.dataset.circleDone='1'; return; }
-      btn.dataset.wired='1';
-      btn.onclick = function(e){
+      // Get circle name from nearby text
+      let card = wrap; for(let i=0;i<4;i++){ if(card.parentElement) card=card.parentElement; }
+      let title = (card.innerText||'').split('\n').find(s=> s.trim().length>5 && !/join|delete|change|members/i.test(s)) || ('circle_'+idx);
+      let key = 'mysurelink_final_' + title.toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,60);
+      let saved = localStorage.getItem(key);
+      if(saved && img.src!==saved) img.src = saved;
+      btn.style.display='block';
+      btn.textContent='📸 Change Circle Picture';
+      btn.style.cssText='position:absolute;bottom:10px;right:10px;z-index:50;background:linear-gradient(135deg,#FF8A00,#FFC107,#A100F2);color:#fff;border:0;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.4);white-space:nowrap;display:block';
+      if(btn.parentElement!==wrap) wrap.appendChild(btn);
+      if(btn.dataset.wired2) return;
+      btn.dataset.wired2='1';
+      btn.onclick=function(e){
         e.preventDefault(); e.stopPropagation();
-        let inp = document.createElement('input'); inp.type='file'; inp.accept='image/*';
-        inp.onchange = function(){
-          let f = inp.files[0]; if(!f) return;
-          let r = new FileReader();
-          r.onload = function(ev){
-            localStorage.setItem(key, ev.target.result);
-            img.src = ev.target.result;
-            alert('✅ Saved for: ' + name + ' ONLY');
-          };
+        let inp=document.createElement('input'); inp.type='file'; inp.accept='image/*';
+        inp.onchange=function(){
+          let f=inp.files[0]; if(!f) return;
+          let r=new FileReader();
+          r.onload=function(ev){ localStorage.setItem(key, ev.target.result); img.src=ev.target.result; alert('✅ Saved for: '+title+' ONLY'); };
           r.readAsDataURL(f);
         };
         inp.click();
       };
-      card.dataset.circleDone='1';
     });
   }
-
-  // ---------- 2. FIND LOVE: ADDENDUM ONLY - NEVER REPLACE ----------
-  function fixFindLove(){
+  // FIND LOVE ADDENDUM ONLY - keep original, add 3 fields once
+  function addLove(){
     if(document.getElementById('fl-addendum-clean')) return;
-    let form = [...document.querySelectorAll('div')].find(d=> d.innerText && d.innerText.includes('Who Are You Willing To Date'));
+    let form=[...document.querySelectorAll('div')].find(d=> d.innerText && d.innerText.includes('Who Are You Willing To Date'));
     if(!form) return;
-    let box = document.createElement('div');
-    box.id = 'fl-addendum-clean';
-    box.style.cssText = 'background:#FFF0F5;border:2px solid #FF3B7A;border-radius:16px;padding:14px;margin:12px 0';
-    box.innerHTML = `
-      <b>💖 NEW: Please Also Tell Us</b>
-      <label style="display:block;font-weight:700;font-size:13px;margin-top:12px">💍 YOUR MARITAL STATUS</label>
-      <select style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px"><option value="">Select</option><option>Single - Never Married</option><option>Single Parent</option><option>Divorced</option><option>Widowed / Widower</option><option>Separated</option></select>
-      <label style="display:block;font-weight:700;font-size:13px;margin-top:12px">❤️ WHAT KIND OF RELATIONSHIP DO YOU WANT?</label>
-      <select style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px"><option value="">Select</option><option>💬 Friendship</option><option>💌 Chatmate / Pen Pal</option><option>💑 Dating / Serious Relationship</option><option>💍 Marriage</option><option>🤝 Business Partner</option><option>🙏 Prayer Partner</option></select>
-      <label style="display:block;font-weight:700;font-size:13px;margin-top:12px">👤 PARTNER MARITAL STATUS YOU PREFER</label>
-      <select style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px"><option value="">Any - I don't mind</option><option>Single - Never Married</option><option>Single Parent</option><option>Divorced</option><option>Widowed / Widower</option></select>`;
-    let btn = form.querySelector('button');
-    if(btn && btn.parentElement) btn.parentElement.insertBefore(box, btn);
-    else form.appendChild(box);
+    let box=document.createElement('div'); box.id='fl-addendum-clean';
+    box.style.cssText='background:#FFF0F5;border:2px solid #FF3B7A;border-radius:16px;padding:14px;margin:12px 0';
+    box.innerHTML=`<b>💖 NEW: Please Also Tell Us</b>
+    <label style="display:block;font-weight:700;font-size:13px;margin-top:12px">💍 YOUR MARITAL STATUS</label><select style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px"><option>Select</option><option>Single - Never Married</option><option>Single Parent</option><option>Divorced</option><option>Widowed / Widower</option><option>Separated</option></select>
+    <label style="display:block;font-weight:700;font-size:13px;margin-top:12px">❤️ WHAT KIND OF RELATIONSHIP DO YOU WANT?</label><select style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px"><option>Select</option><option>💬 Friendship</option><option>💌 Chatmate</option><option>💑 Dating</option><option>💍 Marriage</option><option>🤝 Business Partner</option><option>🙏 Prayer Partner</option></select>
+    <label style="display:block;font-weight:700;font-size:13px;margin-top:12px">👤 PARTNER MARITAL STATUS YOU PREFER</label><select style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px"><option>Any</option><option>Single - Never Married</option><option>Single Parent</option><option>Divorced</option><option>Widowed</option></select>`;
+    let b=form.querySelector('button'); if(b&&b.parentElement) b.parentElement.insertBefore(box,b); else form.appendChild(box);
   }
-
-  // ---------- 3. ADVERT: ONLY ADD VIDEO 7-10s CHECK, DON'T REPLACE FORM ----------
-  function fixAdvert(){
-    let videoInput = document.querySelector('input[type="file"][accept*="video"]');
-    if(videoInput && !videoInput.dataset.checked){
-      videoInput.dataset.checked='1';
-      videoInput.addEventListener('change', function(){
-        let f = this.files[0]; if(!f) return;
-        let url = URL.createObjectURL(f); let v = document.createElement('video'); v.preload='metadata'; v.src=url;
-        v.onloadedmetadata = function(){
-          let d = Math.round(v.duration);
-          if(d>10){ alert('❌ Video is '+d+'s - too long. Please trim to 7-10 seconds.'); videoInput.value=''; }
-          else { alert('✅ Video is '+d+'s - perfect! It will auto-play 7-10s.'); }
-        };
-      });
-    }
-    // Make live adverts small + auto-play, but NEVER hide them or remove close on Feed
-    document.querySelectorAll('video').forEach(v=>{
-      if(v.dataset.adFixed) return; v.dataset.adFixed='1';
-      v.muted=true; v.loop=true; v.autoplay=true; v.removeAttribute('controls');
-    });
-  }
-
-  // ---------- 4. LIKE / FOLLOW - SIMPLE, NO DUPLICATE ----------
-  function fixLikeFollow(){
-    document.querySelectorAll('button').forEach(btn=>{
-      let t = (btn.innerText||'').trim().toLowerCase();
-      if(t==='like' && !btn.dataset.lf){
-        btn.dataset.lf='1';
-        btn.onclick = function(e){ e.preventDefault(); e.stopPropagation(); btn.textContent = btn.textContent.includes('Unlike') ? '🤍 Like' : '❤️ Unlike'; };
-      }
-      if(t==='follow' && !btn.dataset.lf){
-        btn.dataset.lf='1';
-        btn.onclick = function(e){ e.preventDefault(); e.stopPropagation(); btn.textContent = btn.textContent.includes('Unfollow') ? '+ Follow' : '✓ Unfollow'; };
-      }
-    });
-  }
-
-  // ONE timer only - runs every 3 seconds, skips if already done
-  function runAll(){ fixCircles(); fixFindLove(); fixAdvert(); fixLikeFollow(); }
-  setTimeout(runAll, 1000);
-  setInterval(runAll, 3000);
+  function run(){ runOnce(); addLove(); }
+  setTimeout(run,1000); setInterval(run,4000);
 })();
 </script>
 </body>

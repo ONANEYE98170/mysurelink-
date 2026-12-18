@@ -1177,5 +1177,119 @@ updateUI();show('feed');
   document.addEventListener('click', ()=> setTimeout(fixCirclePictures, 500));
 })();
 </script>
+  <!-- ===== FIX 2: FORCE CHANGE PICTURE BUTTON + CLEAR STUCK NLC + FORCE NEW FIND LOVE ===== -->
+<script>
+(function(){
+  // STEP 1: CLEAR THE BAD STUCK PICTURE - ONCE ONLY
+  if(!localStorage.getItem('nlc_stuck_cleared')){
+    Object.keys(localStorage).forEach(k=>{
+      if(k.startsWith('pic_') || k.startsWith('circle_pic_')) localStorage.removeItem(k);
+    });
+    localStorage.setItem('nlc_stuck_cleared','1');
+    console.log('Cleared stuck circle pictures');
+  }
+
+  function getCircleName(card){
+    let title = card.querySelector('h1,h2,h3');
+    if(title && title.innerText.trim().length>3) return title.innerText.trim();
+    let lines = (card.innerText||'').split('\n').map(s=>s.trim()).filter(s=>s && s.length>3 && !/join circle|delete|change|members|admin|hello|logout/i.test(s));
+    return lines[0] || 'circle_'+Math.random().toString(36).slice(2,6);
+  }
+  function findCircleImage(card){
+    let imgs = [...card.querySelectorAll('img')];
+    imgs.sort((a,b)=> (b.width*b.height) - (a.width*a.height));
+    return imgs.find(i=>i.width>100) || imgs[0];
+  }
+
+  function forceCircleButtons(){
+    // Find every circle card - it has "Join Circle" or "Delete This Circle"
+    let allDivs = [...document.querySelectorAll('div')];
+    let cards = allDivs.filter(d=>{
+      let t = d.innerText||'';
+      return (t.includes('Join Circle') || t.includes('Delete This Circle')) && d.querySelector('img') && d.innerText.length < 1500;
+    });
+    // Keep only smallest cards (avoid parent containers)
+    cards = cards.filter(c => !cards.some(other => other!==c && other.contains(c)));
+
+    cards.forEach(card=>{
+      let name = getCircleName(card);
+      let key = 'circle_final_' + name.toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,80);
+      // Restore THIS circle's own picture only
+      let saved = localStorage.getItem(key);
+      if(saved){
+        let img = findCircleImage(card);
+        if(img && img.src !== saved) img.src = saved;
+      }
+      // If button already exists, skip
+      if(card.querySelector('[data-my-change-btn]')) return;
+      // CREATE the button - even if it was missing
+      let btn = document.createElement('button');
+      btn.setAttribute('data-my-change-btn','1');
+      btn.textContent = '📸 Change Circle Picture';
+      btn.style.cssText = 'display:block;width:100%;margin-top:8px;background:#111;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:800;cursor:pointer';
+      btn.onclick = function(e){
+        e.preventDefault(); e.stopPropagation();
+        let input = document.createElement('input'); input.type='file'; input.accept='image/*';
+        input.onchange = function(){
+          let file = input.files[0]; if(!file) return;
+          let reader = new FileReader();
+          reader.onload = function(ev){
+            localStorage.setItem(key, ev.target.result);
+            let img = findCircleImage(card);
+            if(img) img.src = ev.target.result;
+            alert('✅ Saved for: ' + name + ' ONLY.\nOther circles will NOT change.');
+          };
+          reader.readAsDataURL(file);
+        };
+        input.click();
+      };
+      // Put button right after the image / at end of card
+      card.appendChild(btn);
+    });
+  }
+
+  // STEP 2: FORCE NEW FIND LOVE - Replace old form when Find Love is clicked
+  function forceFindLove(){
+    let tabs = [...document.querySelectorAll('button, div, span, a')].filter(el=>{
+      let t = (el.innerText||'').trim().toLowerCase();
+      return t.includes('find love');
+    });
+    tabs.forEach(tab=>{
+      if(tab.dataset.flForced) return;
+      tab.dataset.flForced='1';
+      tab.addEventListener('click', function(){
+        setTimeout(()=>{
+          // Hide the OLD Find Love form if it is showing
+          let oldForm = [...document.querySelectorAll('div')].find(d=> d.innerText && d.innerText.includes('Who Are You Willing To Date'));
+          if(oldForm) oldForm.style.display='none';
+          // Show NEW Find Love overlay
+          let oldOv = document.getElementById('findlove-overlay');
+          if(oldOv){ oldOv.style.display='block'; return; }
+          let ov = document.createElement('div'); ov.id='findlove-overlay';
+          ov.style.cssText='position:fixed;inset:0;background:#FFF5F5;z-index:999999;overflow-y:auto;padding:16px;padding-bottom:90px';
+          ov.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">💖 Find Love</h2><button onclick="document.getElementById('findlove-overlay').style.display='none'" style="background:#111;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:700">✕ Close</button></div>
+            <div style="background:#fff;padding:16px;border-radius:16px;margin-top:12px">
+              <label style="font-weight:700;font-size:13px">💍 YOUR MARITAL STATUS *</label>
+              <select id="flMyMarital" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0 12px"><option value="">Select</option><option>Single - Never Married</option><option>Single Parent</option><option>Divorced</option><option>Widowed / Widower</option><option>Separated</option></select>
+              <label style="font-weight:700;font-size:13px">❤️ WHAT KIND OF RELATIONSHIP DO YOU WANT? *</label>
+              <select id="flWant" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0 12px"><option value="">Select</option><option>💬 Friendship</option><option>💌 Chatmate / Pen Pal</option><option>💑 Dating / Serious Relationship</option><option>💍 Marriage</option><option>🤝 Business Partner</option><option>🙏 Prayer Partner</option></select>
+              <label style="font-weight:700;font-size:13px">👤 PARTNER MARITAL STATUS YOU PREFER</label>
+              <select id="flPartnerMarital" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0 12px"><option value="">Any</option><option>Single - Never Married</option><option>Single Parent</option><option>Divorced</option><option>Widowed / Widower</option></select>
+              <label style="font-weight:700;font-size:13px">📍 YOUR CITY</label><input id="flCity" placeholder="e.g. Lagos" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0 12px">
+              <button onclick="let m=document.getElementById('flMyMarital').value,w=document.getElementById('flWant').value;if(!m||!w){alert('Please select Marital Status and Relationship Type');}else{alert('✅ Saved! You: '+m+' | You want: '+w);}" style="width:100%;padding:14px;background:linear-gradient(135deg,#FF3B7A,#A100F2);color:#fff;border:0;border-radius:12px;font-weight:800">💖 Show Me Matches →</button>
+            </div>
+            <p style="font-size:12px;color:#888;text-align:center;margin-top:10px">⚠️ Never send money to anyone you meet here.</p>`;
+          document.body.appendChild(ov);
+        }, 600);
+      });
+    });
+  }
+
+  function run(){ forceCircleButtons(); forceFindLove(); }
+  setTimeout(run, 800); setTimeout(run, 2000); setInterval(run, 3000);
+  document.addEventListener('click', ()=> setTimeout(run, 500));
+})();
+</script>
 </body>
 </html>

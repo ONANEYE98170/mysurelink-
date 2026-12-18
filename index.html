@@ -934,5 +934,178 @@ updateUI();show('feed');
   setTimeout(addHeaderTab, 2000);
 })();
 </script>
+  <!-- ===== CODE 2 FINAL: FEED + CIRCLES + FIND LOVE + ADVERT - PASTE BELOW CODE 1 ===== -->
+<script>
+(function(){
+  // ============ PART 1: CHANGE PICTURE - EACH OWNS ITS PICTURE ============
+  function getName(card){ let l=(card.innerText||'').split('\n').map(s=>s.trim()).filter(Boolean); return l[0]||'circle'; }
+  function fixPictures(){
+    let btns=[...document.querySelectorAll('button, div, span, a')].filter(el=>{ let t=(el.innerText||'').trim().toLowerCase(); return t==='change picture'||t==='📸 change picture'; });
+    btns.forEach(btn=>{
+      let card=btn.closest('div'); for(let i=0;i<3;i++){ if(card&&card.parentElement) card=card.parentElement; } if(!card) card=btn.parentElement;
+      let name=getName(card); let key='pic_'+name.toLowerCase().replace(/[^a-z0-9]+/g,'_');
+      btn.style.cssText='position:absolute;bottom:8px;right:8px;z-index:10;background:linear-gradient(135deg,#FF8A00,#FFC107,#A100F2);color:#fff;border:0;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.35);white-space:nowrap';
+      btn.textContent='📸 Change Picture'; if(card) card.style.position='relative'; if(btn.parentElement) btn.parentElement.style.position='relative';
+      let saved=localStorage.getItem(key); if(saved){ let img=card.querySelector('img'); if(img&&img.src!==saved) img.src=saved; }
+      if(btn.dataset.fixed) return; btn.dataset.fixed='1';
+      btn.onclick=function(e){ e.preventDefault(); e.stopPropagation(); let inp=document.createElement('input'); inp.type='file'; inp.accept='image/*';
+        inp.onchange=function(){ let f=inp.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(ev){ localStorage.setItem(key,ev.target.result); let img=card.querySelector('img'); if(img) img.src=ev.target.result; alert('✅ Picture updated for: '+name+' only.'); }; r.readAsDataURL(f); }; inp.click(); };
+    });
+  }
+
+  // ============ PART 2: LIKE -> UNLIKE - FEED + CIRCLES ============
+  function fixLikes(){
+    let btns=[...document.querySelectorAll('button, div, span, a')].filter(el=>{ let t=(el.innerText||'').trim().toLowerCase(); return ['like','unlike','❤️ like','🤍 like','👍 like','♥ like','❤️ unlike','♡ like','❤ like'].includes(t); });
+    btns.forEach(btn=>{
+      let card=btn.closest('div'); for(let i=0;i<5;i++){ if(card&&card.parentElement) card=card.parentElement; } if(!card) card=btn.parentElement;
+      let postText=(card.innerText||'').replace(/Like|Unlike|Follow|Unfollow/g,'').trim().slice(0,100);
+      let postId='post_'+postText.toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,70); if(postId==='post_') return;
+      let liked=localStorage.getItem('liked_'+postId)==='1';
+      let base=parseInt(localStorage.getItem('baseCount_'+postId)||'0',10);
+      if(!localStorage.getItem('baseCount_'+postId)){ let m=(card.innerText||'').match(/(\d+)\s*likes?/i); if(m) base=parseInt(m[1],10); localStorage.setItem('baseCount_'+postId,base); }
+      function render(){ if(liked){ btn.textContent='❤️ Unlike'; btn.style.cssText='background:#FF3B30;color:#fff;border:0;padding:8px 16px;border-radius:999px;font-weight:800;cursor:pointer'; } else { btn.textContent='🤍 Like'; btn.style.cssText='background:#f0f0f0;color:#111;border:1px solid #ddd;padding:8px 16px;border-radius:999px;font-weight:700;cursor:pointer'; } }
+      render(); if(btn.dataset.likeFixed) return; btn.dataset.likeFixed='1';
+      btn.onclick=function(e){ e.preventDefault(); e.stopPropagation(); liked=!liked; localStorage.setItem('liked_'+postId,liked?'1':'0'); render(); };
+    });
+  }
+
+  // ============ PART 3: FOLLOW -> UNFOLLOW - FEED + CIRCLES ============
+  function fixFollows(){
+    let btns=[...document.querySelectorAll('button, div, span, a')].filter(el=>{ let t=(el.innerText||'').trim().toLowerCase(); return ['follow','unfollow','+ follow','➕ follow','✓ following','following','✅ unfollow','unfollow ✓','+follow'].includes(t); });
+    btns.forEach(btn=>{
+      let card=btn.closest('div'); for(let i=0;i<5;i++){ if(card&&card.parentElement) card=card.parentElement; } if(!card) card=btn.parentElement;
+      let lines=(card.innerText||'').split('\n').map(s=>s.trim()).filter(s=>s&&!/^(follow|unfollow|like|unlike|message|chat)$/i.test(s));
+      let person=lines[0]||'user'; let fid='follow_'+person.toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,70); if(fid==='follow_') return;
+      let following=localStorage.getItem(fid)==='1';
+      function renderF(){ if(following){ btn.textContent='✓ Unfollow'; btn.style.cssText='background:#fff;color:#111;border:1px solid #111;padding:8px 18px;border-radius:999px;font-weight:800;cursor:pointer'; } else { btn.textContent='+ Follow'; btn.style.cssText='background:#111;color:#fff;border:0;padding:8px 18px;border-radius:999px;font-weight:800;cursor:pointer'; } }
+      renderF(); if(btn.dataset.followFixed) return; btn.dataset.followFixed='1';
+      btn.onclick=function(e){ e.preventDefault(); e.stopPropagation(); following=!following; localStorage.setItem(fid,following?'1':'0'); renderF(); if(following) alert('✅ You now follow '+person); };
+    });
+  }
+
+  // ============ PART 4: FIND LOVE - MARITAL STATUS + RELATIONSHIP TYPE ============
+  function openFindLove(){
+    let old=document.getElementById('findlove-overlay'); if(old){ old.style.display='block'; return; }
+    let ov=document.createElement('div'); ov.id='findlove-overlay';
+    ov.style.cssText='position:fixed;inset:0;background:#FFF5F5;z-index:999999;overflow-y:auto;padding:16px;padding-bottom:90px';
+    ov.innerHTML=`
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">💖 Find Love</h2><button onclick="document.getElementById('findlove-overlay').style.display='none'" style="background:#111;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:700">✕ Close</button></div>
+      <p style="font-size:13px;color:#666">Find friendship, chatmate, or marriage partner. Be honest, be safe.</p>
+      <div style="background:#fff;padding:16px;border-radius:16px">
+        <label style="font-weight:700;font-size:13px">💍 YOUR MARITAL STATUS</label>
+        <select id="flMyMarital" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0 12px"><option value="">Select your marital status</option><option>Single - Never Married</option><option>Single Parent</option><option>Divorced</option><option>Widowed / Widower</option><option>Separated</option></select>
+        <label style="font-weight:700;font-size:13px">❤️ WHAT KIND OF RELATIONSHIP DO YOU WANT?</label>
+        <select id="flWant" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0 12px"><option value="">Select what you want</option><option>💬 Friendship</option><option>💌 Chatmate / Pen Pal</option><option>💑 Dating / Serious Relationship</option><option>💍 Marriage</option><option>🤝 Business Partner / Networking</option><option>🙏 Prayer Partner</option><option>🎓 Study / Mentor Partner</option></select>
+        <label style="font-weight:700;font-size:13px">👤 PARTNER MARITAL STATUS YOU PREFER</label>
+        <select id="flPartnerMarital" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0 12px"><option value="">Any - I don't mind</option><option>Single - Never Married</option><option>Single Parent</option><option>Divorced</option><option>Widowed / Widower</option></select>
+        <label style="font-weight:700;font-size:13px">📍 YOUR LOCATION / CITY</label>
+        <input id="flCity" placeholder="e.g. Lagos, Abuja, Accra" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0 12px">
+        <label style="font-weight:700;font-size:13px">📝 ABOUT YOU</label>
+        <textarea id="flAbout" placeholder="e.g. I am kind, God-fearing, I love music..." style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0;min-height:80px"></textarea>
+        <button onclick="submitFindLove()" style="width:100%;padding:14px;background:linear-gradient(135deg,#FF3B7A,#A100F2);color:#fff;border:0;border-radius:12px;font-weight:800;margin-top:8px">💖 Show Me Matches →</button>
+        <div id="flResult" style="display:none;margin-top:14px;background:#FFF0F5;padding:12px;border-radius:12px"></div>
+      </div>
+      <p style="font-size:12px;color:#888;text-align:center;margin-top:10px">⚠️ Safety: Never send money to anyone you meet here. Meet in public first.</p>`;
+    document.body.appendChild(ov);
+  }
+  window.submitFindLove=function(){
+    let my=document.getElementById('flMyMarital').value, want=document.getElementById('flWant').value, partner=document.getElementById('flPartnerMarital').value, city=document.getElementById('flCity').value.trim();
+    if(!my||!want){ alert('Please select your Marital Status and What Kind of Relationship you want'); return; }
+    let res=document.getElementById('flResult'); res.style.display='block';
+    res.innerHTML='<b>✅ Your Find Love Profile Saved!</b><br><br><b>You are:</b> '+my+'<br><b>You want:</b> '+want+'<br><b>Partner marital status:</b> '+(partner||'Any')+'<br><b>City:</b> '+(city||'Not set')+'<br><br>We will show you members who match <b>'+want+'</b>.';
+    localStorage.setItem('findLoveProfile', JSON.stringify({my,want,partner,city}));
+  };
+
+  // ============ PART 4B: FIND LOVE STICKY ADVERT - CANNOT SCROLL OFF UNTIL FINISHES ============
+  function showStickyFindLoveAd(){
+    let fl=document.getElementById('findlove-overlay'); if(!fl) return;
+    if(document.getElementById('fl-sticky-ad')) return;
+    let sticky=document.createElement('div'); sticky.id='fl-sticky-ad';
+    sticky.style.cssText='position:sticky;top:0;left:0;right:0;z-index:1000000;background:#000;color:#fff;padding:10px;border-radius:0 0 14px 14px;box-shadow:0 4px 20px rgba(0,0,0,0.5)';
+    sticky.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:12px">📢 ADVERT • <span id="flAdTimer">10</span>s left</b><span style="font-size:11px;background:#FF8A00;padding:4px 10px;border-radius:999px;font-weight:700">Please watch - it will go off by itself</span></div><div style="display:flex;gap:8px;align-items:center;margin-top:8px"><div style="width:60px;height:60px;background:#FFD700;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px">📢</div><div style="flex:1"><b style="font-size:13px">Your Advertiser Name Here</b><p style="font-size:12px;margin:2px 0">Short advert - 7-10s video or picture. It will go off by itself.</p></div></div>';
+    fl.insertBefore(sticky, fl.firstChild);
+    fl.style.overflow='hidden'; document.body.style.overflow='hidden';
+    let seconds=10; let timer=document.getElementById('flAdTimer');
+    let interval=setInterval(function(){ seconds--; if(timer) timer.textContent=seconds; if(seconds<=0){ clearInterval(interval); sticky.remove(); fl.style.overflowY='auto'; document.body.style.overflow=''; localStorage.setItem('flAdLastShown', Date.now()); } },1000);
+  }
+
+  // ============ PART 5: ADVERT - FULL SCREEN FORM + SMALL ADVERT + 7-10s VIDEO + AUTO PLAY NO CLOSE ============
+  function openAdvertForm(){
+    let old=document.getElementById('advert-overlay'); if(old){ old.style.display='block'; return; }
+    let ov=document.createElement('div'); ov.id='advert-overlay';
+    ov.style.cssText='position:fixed;inset:0;background:#FFF9E6;z-index:999999;overflow-y:auto;padding:16px;padding-bottom:90px';
+    ov.innerHTML=`
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">📢 Advertise on MySureLink</h2><button onclick="document.getElementById('advert-overlay').style.display='none'" style="background:#111;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:700">✕ Close</button></div>
+      <p style="font-size:13px;color:#666">Full form - fill everything here. Your advert itself (when live) will be SMALL - less than half screen - to save users data.</p>
+      <div style="background:#fff;padding:16px;border-radius:16px">
+        <label style="font-weight:700;font-size:13px">🏢 BUSINESS / BRAND NAME</label><input id="adName" placeholder="e.g. Mama Nkechi Food" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0 12px">
+        <label style="font-weight:700;font-size:13px">📦 WHAT ARE YOU ADVERTISING?</label><select id="adType" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0 12px"><option>Product for Sale</option><option>Service</option><option>Event / Program</option><option>Job / Vacancy</option><option>Shop / Business Promo</option></select>
+        <label style="font-weight:700;font-size:13px">✍️ ADVERT TEXT (Short - max 2 lines)</label><textarea id="adText" placeholder="e.g. Fresh Ofada Rice - ₦5,000 per pack. Delivery in Lagos." style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0;min-height:70px"></textarea>
+        <label style="font-weight:700;font-size:13px">💰 YOUR BUDGET / DURATION</label><select id="adBudget" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0 12px"><option>1 Day - Small Promo</option><option>7 Days - ₦5,000</option><option>30 Days - ₦15,000</option><option>Contact Me For Price</option></select>
+        <label style="font-weight:700;font-size:13px">📞 WHATSAPP / PHONE</label><input id="adPhone" placeholder="e.g. 0803..." style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0 12px">
+        <label style="font-weight:700;font-size:13px">🖼️ ADVERT PICTURE OR 🎥 SHORT VIDEO (Choose One)</label>
+        <select id="adMediaType" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0"><option value="picture">🖼️ Picture Advert</option><option value="video">🎥 Video Advert - 7 to 10 Seconds Only</option></select>
+        <input type="file" id="adPic" accept="image/*" style="width:100%;padding:10px;border:1px dashed #ddd;border-radius:10px;margin:6px 0 12px">
+        <input type="file" id="adVideo" accept="video/*" style="width:100%;padding:10px;border:1px dashed #FF8A00;border-radius:10px;margin:6px 0 12px;display:none">
+        <p id="adVideoNote" style="font-size:12px;color:#E65100;display:none">⚠️ Video must be <b>7 - 10 seconds max</b>. Longer video will be rejected to save users data.</p>
+        <div id="adPreview" style="display:none;margin:8px 0"></div>
+        <button onclick="submitAdvert()" style="width:100%;padding:14px;background:#FF8A00;color:#fff;border:0;border-radius:12px;font-weight:800">📢 Submit Advert For Review →</button>
+        <div id="adResult" style="display:none;margin-top:14px;background:#FFF3CD;padding:12px;border-radius:12px"></div>
+        <div style="background:#F0F0F0;padding:10px;border-radius:10px;margin-top:14px"><b>👀 How Your Advert Will Look (SMALL - less than half screen):</b><div style="background:#fff;border:1px solid #eee;border-radius:12px;padding:10px;margin-top:8px;max-height:180px;overflow:hidden;display:flex;gap:10px;align-items:center"><div style="width:90px;height:90px;background:#000;border-radius:10px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;text-align:center">🎥 7-10s<br>Video<br>or 🖼️ Pic</div><div style="flex:1"><b style="font-size:13px">Your Business Name</b><p style="font-size:12px;margin:4px 0;line-height:1.4">Your short advert text here - 2 lines only.</p><span style="background:#111;color:#fff;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700">View →</span></div></div><p style="font-size:11px;color:#777;margin-top:6px">Video auto-plays, no close, no stop. On Feed/Circles you can scroll past it like Facebook. On Find Love it sticks until it finishes.</p></div>
+      </div>`;
+    document.body.appendChild(ov);
+    // Video / Picture toggle + 10 sec check
+    document.getElementById('adMediaType').onchange=function(){
+      let isVideo=this.value==='video';
+      document.getElementById('adPic').style.display=isVideo?'none':'block';
+      document.getElementById('adVideo').style.display=isVideo?'block':'none';
+      document.getElementById('adVideoNote').style.display=isVideo?'block':'none';
+    };
+    document.getElementById('adVideo').onchange=function(){
+      let file=this.files[0]; if(!file) return;
+      let url=URL.createObjectURL(file); let v=document.createElement('video'); v.preload='metadata'; v.src=url;
+      v.onloadedmetadata=function(){
+        let dur=Math.round(v.duration); let prev=document.getElementById('adPreview'); prev.style.display='block';
+        if(dur>10){ prev.innerHTML='<p style="color:red;font-weight:700">❌ Video is '+dur+' seconds - TOO LONG. Please trim to 7-10 seconds.</p>'; document.getElementById('adVideo').value=''; }
+        else { prev.innerHTML='<p style="color:green;font-weight:700">✅ Perfect! Video is '+dur+' seconds - accepted. It will auto-play, no close.</p><video src="'+url+'" autoplay muted loop playsinline style="width:100%;max-height:180px;border-radius:10px;pointer-events:none"></video>'; }
+      };
+    };
+  }
+  window.submitAdvert=function(){
+    let name=document.getElementById('adName').value.trim(), text=document.getElementById('adText').value.trim(), phone=document.getElementById('adPhone').value.trim();
+    if(!name||!text){ alert('Please fill Business Name and Advert Text'); return; }
+    let res=document.getElementById('adResult'); res.style.display='block';
+    res.innerHTML='<b>✅ Advert Received!</b><br><br><b>'+name+'</b><br>'+text+'<br><b>Phone:</b> '+(phone||'Not set')+'<br><br>We will review and show it as a SMALL advert (less than half screen) in Feed. You will be contacted on WhatsApp.';
+  };
+
+  // Force live adverts: auto-play, no close, no stop - but Feed/Circles still scrollable
+  function forceAdverts(){
+    document.querySelectorAll('[class*="advert"], [id*="advert"], [class*="ad-"]').forEach(function(ad){
+      if(ad.id==='advert-overlay'||ad.id==='fl-sticky-ad') return;
+      ad.querySelectorAll('button').forEach(function(b){ let t=(b.innerText||'').trim().toLowerCase(); if(['x','✕','✖','close','skip','skip ad'].includes(t)) b.remove(); });
+      ad.querySelectorAll('video').forEach(function(v){ v.removeAttribute('controls'); v.muted=true; v.loop=true; v.autoplay=true; v.style.pointerEvents='none'; if(v.paused) v.play().catch(function(){}); v.onpause=function(){ v.play().catch(function(){}); }; });
+      if(ad.innerText && ad.innerText.length>5 && ad.innerText.length<500){ ad.style.maxHeight='180px'; ad.style.overflow='hidden'; }
+    });
+  }
+
+  function hookHeaders(){
+    document.querySelectorAll('button, a, div').forEach(el=>{
+      let t=(el.innerText||'').trim().toLowerCase();
+      if((t==='find love'||t==='💖 find love') && !el.dataset.hookedLove){
+        el.dataset.hookedLove='1'; el.onclick=function(e){ e.preventDefault(); e.stopPropagation(); openFindLove();
+          setTimeout(function(){ let last=parseInt(localStorage.getItem('flAdLastShown')||'0',10); if(Date.now()-last>5*60*1000) showStickyFindLoveAd(); },500);
+        };
+      }
+      if((t==='advert'||t==='📢 advert'||t==='advertise'||t==='📢 advertise') && !el.dataset.hookedAd){
+        el.dataset.hookedAd='1'; el.onclick=function(e){ e.preventDefault(); e.stopPropagation(); openAdvertForm(); };
+      }
+    });
+  }
+
+  function runAll(){ fixPictures(); fixLikes(); fixFollows(); hookHeaders(); forceAdverts(); }
+  setTimeout(runAll, 800); setTimeout(runAll, 2000); setInterval(runAll, 3000);
+  document.addEventListener('click', function(){ setTimeout(runAll, 500); });
+})();
+</script>
 </body>
 </html>

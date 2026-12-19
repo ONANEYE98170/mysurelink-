@@ -1323,5 +1323,77 @@ updateUI();show('feed');
   document.addEventListener('click', ()=> setTimeout(run,800));
 })();
 </script>
+  <!-- ===== v9.5 - FIX LIKE -> UNLIKE TOGGLE - PASTE AFTER v9.4 ===== -->
+<script>
+(function(){
+  function getPostKey(btn){
+    // Find the post text near this button to remember this post only
+    let el=btn;
+    for(let i=0;i<6;i++){ if(!el.parentElement) break; el=el.parentElement;
+      let t=el.innerText||''; if(t.includes('Welcome to MySureLink')||t.includes('Looking for')) return 'like_'+t.slice(0,80).replace(/[^A-Z0-9]+/gi,'_');
+    }
+    return 'like_'+btn.innerText;
+  }
+  function setBtn(btn, liked, count){
+    if(liked){
+      btn.textContent='💔 Unlike ('+count+')';
+      btn.style.background='#333'; btn.style.color='#fff';
+    } else {
+      btn.textContent='❤️ Like ('+count+')';
+      btn.style.background=''; btn.style.color='';
+    }
+    btn.dataset.mslLiked = liked ? '1' : '0';
+    btn.dataset.mslCount = count;
+  }
+  function applySaved(){
+    [...document.querySelectorAll('button')].forEach(btn=>{
+      let txt=btn.innerText||'';
+      if(!txt.includes('Like') && !txt.includes('Unlike')) return;
+      if(btn.dataset.mslFixed) return;
+      // Read count from text like "Like (15)"
+      let m=txt.match(/\((\d+)\)/); let count=m?parseInt(m[1]):0;
+      let key=getPostKey(btn);
+      let saved=localStorage.getItem(key);
+      if(saved!==null){
+        let liked = saved==='1';
+        // If saved liked but button still shows Like, fix it
+        if(liked && txt.includes('Like') && !txt.includes('Unlike')){
+          setBtn(btn, true, count); // count already includes your like from server
+        } else if(!liked && txt.includes('Unlike')){
+          setBtn(btn, false, count);
+        }
+      }
+      btn.dataset.mslFixed='1';
+    });
+  }
+
+  // Catch tap BEFORE app does, flip instantly
+  document.addEventListener('click', function(e){
+    let btn=e.target.closest && e.target.closest('button');
+    if(!btn) return;
+    let txt=btn.innerText||'';
+    if(!txt.includes('Like') && !txt.includes('Unlike')) return;
+
+    let m=txt.match(/\((\d+)\)/); let count=m?parseInt(m[1]):0;
+    let isLiked = txt.includes('Unlike') || btn.dataset.mslLiked==='1';
+    let key=getPostKey(btn);
+
+    if(isLiked){
+      // Unlike now: count -1
+      localStorage.setItem(key,'0');
+      setBtn(btn, false, Math.max(0, count-1));
+    } else {
+      // Like now: count +1
+      localStorage.setItem(key,'1');
+      setBtn(btn, true, count+1);
+    }
+    // Let app also do its own server like in background - don't block it
+    setTimeout(applySaved, 800);
+  }, true);
+
+  setTimeout(applySaved, 1000);
+  document.addEventListener('click', ()=> setTimeout(applySaved, 800));
+})();
+</script>
 </body>
 </html>

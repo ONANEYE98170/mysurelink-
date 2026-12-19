@@ -934,56 +934,105 @@ updateUI();show('feed');
   setTimeout(addHeaderTab, 2000);
 })();
 </script>
-<!-- ===== ONE CLEAN CODE 2 v3 - BUTTON BELOW PICTURE, NO OVERLAP ===== -->
+  <!-- ===== ONE CLEAN CODE 2 v4 - SCOPED, NO MIXING - REPLACES v3 ===== -->
 <script>
 (function(){
+  // --- FIX 1: CIRCLES ONLY - only if page has Join Circle ---
   function fixCircles(){
-    // Hide ALL old Change buttons first
-    let all = [...document.querySelectorAll('button')].filter(b=> (b.innerText||'').toLowerCase().includes('change') && (b.innerText||'').toLowerCase().includes('picture'));
-    all.forEach(b=>{ if(!b.dataset.ourBtn) b.style.display='none'; });
-    // For each big circle image, put ONE button DIRECTLY BELOW it
-    let imgs = [...document.querySelectorAll('img')].filter(i=> i.width>150);
-    imgs.forEach((img, idx)=>{
-      // Skip if this image already has our button below it
-      let next = img.nextElementSibling;
-      if(next && next.dataset && next.dataset.ourBtn) return;
-      // Find circle name from nearby text
-      let card = img; for(let k=0;k<5;k++){ if(card.parentElement) card=card.parentElement; }
-      let title = (card.innerText||'').split('\n').find(s=> s.trim().length>5 && !/join|delete|change|members|back/i.test(s)) || ('circle_'+idx);
-      let key = 'mysurelink_final_' + title.toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,60);
+    if(!document.body.innerText.includes('Join Circle') && !document.body.innerText.includes('Delete This Circle')) return;
+    // Hide old duplicate buttons
+    [...document.querySelectorAll('button')].forEach(b=>{
+      let t=(b.innerText||'').toLowerCase();
+      if(t.includes('change') && t.includes('picture') && !b.dataset.ourCircleBtn) b.style.display='none';
+    });
+    // Only images inside a card that has Join/Delete Circle
+    [...document.querySelectorAll('img')].forEach(img=>{
+      if(img.width<150) return;
+      let card = img; for(let i=0;i<6;i++){ if(card.parentElement) card=card.parentElement; if((card.innerText||'').includes('Join Circle')||(card.innerText||'').includes('Delete This Circle')) break; }
+      if(!(card.innerText||'').includes('Join Circle') && !(card.innerText||'').includes('Delete This Circle')) return;
+      // Circle name = the ALL-CAPS line like NIGERIA LABOUR CONGRESS / NIGERIA UNION OF TEACHERS
+      let lines = (card.innerText||'').split('\n').map(s=>s.trim()).filter(s=> s.length>8 && s===s.toUpperCase() && !/JOIN|DELETE|CHANGE|BACK|MEMBERS/i.test(s));
+      let title = lines[0] || 'circle_'+img.src.slice(-20);
+      let key = 'circle_ONLY_' + title.replace(/[^A-Z0-9]+/g,'_').slice(0,60);
       let saved = localStorage.getItem(key);
       if(saved && img.src!==saved) img.src = saved;
-      let btn = document.createElement('button');
-      btn.dataset.ourBtn='1';
-      btn.textContent='📸 Change Circle Picture';
-      btn.style.cssText='display:block;width:100%;margin:8px 0 12px 0;background:linear-gradient(135deg,#FF8A00,#FFC107,#A100F2);color:#fff;border:0;padding:12px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer';
-      // Put button right after image, not floating
-      if(img.parentElement) img.parentElement.insertBefore(btn, img.nextSibling);
-      btn.onclick=function(e){
-        e.preventDefault(); e.stopPropagation();
+      // ONE button directly BELOW this image only
+      if(img.nextElementSibling && img.nextElementSibling.dataset && img.nextElementSibling.dataset.ourCircleBtn) return;
+      let btn=document.createElement('button'); btn.dataset.ourCircleBtn='1'; btn.textContent='📸 Change Circle Picture';
+      btn.style.cssText='display:block;width:100%;margin:8px 0;background:linear-gradient(135deg,#FF8A00,#FFC107,#A100F2);color:#fff;border:0;padding:12px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer';
+      img.parentElement.insertBefore(btn, img.nextSibling);
+      btn.onclick=function(e){ e.preventDefault(); e.stopPropagation();
         let inp=document.createElement('input'); inp.type='file'; inp.accept='image/*';
-        inp.onchange=function(){
-          let f=inp.files[0]; if(!f) return;
-          let r=new FileReader();
-          r.onload=function(ev){ localStorage.setItem(key, ev.target.result); img.src=ev.target.result; alert('✅ Saved for: '+title+' ONLY'); };
-          r.readAsDataURL(f);
-        };
+        inp.onchange=function(){ let f=inp.files[0]; if(!f) return; let r=new FileReader();
+          r.onload=function(ev){ localStorage.setItem(key, ev.target.result); img.src=ev.target.result; alert('✅ Saved for '+title+' ONLY'); };
+          r.readAsDataURL(f); };
         inp.click();
       };
     });
   }
-  function addLove(){
-    if(document.getElementById('fl-addendum-clean')) return;
-    let form=[...document.querySelectorAll('div')].find(d=> d.innerText && d.innerText.includes('Who Are You Willing To Date'));
-    if(!form) return;
-    let box=document.createElement('div'); box.id='fl-addendum-clean';
-    box.style.cssText='background:#FFF0F5;border:2px solid #FF3B7A;border-radius:16px;padding:14px;margin:12px 0';
-    box.innerHTML=`<b>💖 NEW: Please Also Tell Us</b>
-    <label style="display:block;font-weight:700;font-size:13px;margin-top:12px">💍 YOUR MARITAL STATUS</label><select style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px"><option>Select</option><option>Single - Never Married</option><option>Single Parent</option><option>Divorced</option><option>Widowed / Widower</option><option>Separated</option></select>
-    <label style="display:block;font-weight:700;font-size:13px;margin-top:12px">❤️ WHAT KIND OF RELATIONSHIP DO YOU WANT?</label><select style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px"><option>Select</option><option>💬 Friendship</option><option>💌 Chatmate</option><option>💑 Dating</option><option>💍 Marriage</option><option>🤝 Business Partner</option><option>🙏 Prayer Partner</option></select>`;
-    let b=form.querySelector('button'); if(b&&b.parentElement) b.parentElement.insertBefore(box,b); else form.appendChild(box);
+
+  // --- FIX 2: UNIVERSAL CLOSE X ON EVERY POPUP / PAGE ---
+  function fixClose(){
+    // If we are inside a popup/overlay that has no Close, add one at top-right
+    document.querySelectorAll('div').forEach(d=>{
+      if(d.dataset.closeAdded) return;
+      let t = d.innerText||'';
+      // Detect popups: Invite Friends, Find Love form, Profile, Chat, Circles detail, etc. that are fixed/overlay
+      let st = getComputedStyle(d);
+      if((st.position==='fixed' || st.position==='absolute') && d.offsetWidth>280 && (t.includes('Invite Friends')||t.includes('Find Love')||t.includes('Welcome Back')||t.includes('Post in this Circle'))){
+        d.dataset.closeAdded='1'; d.style.position='relative';
+        let x=document.createElement('button'); x.textContent='✕ Close';
+        x.style.cssText='position:absolute;top:10px;right:10px;z-index:9999;background:#000;color:#fff;border:0;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer';
+        x.onclick=function(){ d.style.display='none'; history.back(); };
+        d.appendChild(x);
+      }
+    });
+    // Add a floating Back button on every page (bottom-left) so you never get stuck
+    if(!document.getElementById('mysurelink-back-btn')){
+      let b=document.createElement('button'); b.id='mysurelink-back-btn'; b.textContent='← Back';
+      b.style.cssText='position:fixed;left:12px;bottom:80px;z-index:99999;background:#000;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,0.4);cursor:pointer';
+      b.onclick=function(){ if(window.history.length>1) history.back(); else window.location.href='/'; };
+      document.body.appendChild(b);
+    }
   }
-  function run(){ fixCircles(); addLove(); }
+
+  // --- FIX 3: FIND LOVE - Online dot + Job + Relationship ON TOP of picture ---
+  function fixFindLove(){
+    // Addendum fields once (your original form stays)
+    if(!document.getElementById('fl-addendum-clean')){
+      let form=[...document.querySelectorAll('div')].find(d=> d.innerText && d.innerText.includes('Who Are You Willing To Date'));
+      if(form){
+        let box=document.createElement('div'); box.id='fl-addendum-clean';
+        box.style.cssText='background:#FFF0F5;border:2px solid #FF3B7A;border-radius:16px;padding:14px;margin:12px 0';
+        box.innerHTML=`<b>💖 NEW: Please Also Tell Us</b>
+        <label style="display:block;font-weight:700;font-size:13px;margin-top:12px">💼 YOUR JOB / OCCUPATION *</label><input placeholder="e.g. Teacher, Nurse, Driver, Trader" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px">
+        <label style="display:block;font-weight:700;font-size:13px;margin-top:12px">💍 YOUR MARITAL STATUS</label><select style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px"><option>Select</option><option>Single - Never Married</option><option>Single Parent</option><option>Divorced</option><option>Widowed</option><option>Separated</option></select>
+        <label style="display:block;font-weight:700;font-size:13px;margin-top:12px">❤️ WHAT KIND OF RELATIONSHIP DO YOU WANT? *</label><select style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px"><option>Select</option><option>💬 Friendship</option><option>💌 Chatmate</option><option>💑 Dating</option><option>💍 Marriage</option><option>🤝 Business Partner</option><option>🙏 Prayer Partner</option></select>`;
+        let btn=form.querySelector('button'); if(btn&&btn.parentElement) btn.parentElement.insertBefore(box,btn); else form.appendChild(box);
+      }
+    }
+    // Badge ON TOP of each Find Love card: Online + Job + Relationship
+    [...document.querySelectorAll('div')].forEach(card=>{
+      let txt = card.innerText||'';
+      if(!txt.includes('Looking for') || !card.querySelector('img')) return;
+      if(card.dataset.loveBadge) return;
+      // Only smallest card, not parent
+      if([...card.querySelectorAll('div')].some(c=> (c.innerText||'').includes('Looking for') && c!==card && card.contains(c))) return;
+      card.dataset.loveBadge='1';
+      // Try to read Job + Relationship from card text, else show example format
+      let jobMatch = txt.match(/Teacher|Nurse|Doctor|Driver|Trader|Engineer|Student|Business|Farmer|Lawyer/i);
+      let relMatch = txt.match(/Marriage|Dating|Friendship|Chatmate|Business Partner|Prayer Partner/i);
+      let job = jobMatch ? jobMatch[0] : 'Job: Not yet added';
+      let rel = relMatch ? relMatch[0] : 'Looking for: Marriage';
+      let badge=document.createElement('div');
+      badge.style.cssText='background:#000;color:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:13px;line-height:1.5';
+      badge.innerHTML=`<span style="color:#00E676;font-size:16px">●</span> <b>Online Now</b> &nbsp;•&nbsp; 🟢 Available to chat<br><b>💼 I am a ${job}</b><br><b>❤️ Looking for: ${rel}</b>`;
+      let img = card.querySelector('img');
+      if(img && img.parentElement) img.parentElement.insertBefore(badge, img.nextSibling);
+    });
+  }
+
+  function run(){ fixCircles(); fixClose(); fixFindLove(); }
   setTimeout(run,1000); setInterval(run,4000);
 })();
 </script>

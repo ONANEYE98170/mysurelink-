@@ -934,41 +934,31 @@ updateUI();show('feed');
   setTimeout(addHeaderTab, 2000);
 })();
 </script>
-  <!-- ===== ONE CLEAN CODE 2 v2 - REPLACES PREVIOUS CLEAN CODE ===== -->
+<!-- ===== ONE CLEAN CODE 2 v3 - BUTTON BELOW PICTURE, NO OVERLAP ===== -->
 <script>
 (function(){
-  function runOnce(){
-    // 1. Find every circle image on page
+  function fixCircles(){
+    // Hide ALL old Change buttons first
+    let all = [...document.querySelectorAll('button')].filter(b=> (b.innerText||'').toLowerCase().includes('change') && (b.innerText||'').toLowerCase().includes('picture'));
+    all.forEach(b=>{ if(!b.dataset.ourBtn) b.style.display='none'; });
+    // For each big circle image, put ONE button DIRECTLY BELOW it
     let imgs = [...document.querySelectorAll('img')].filter(i=> i.width>150);
-    // 2. Find ALL Change Picture buttons on page - old + new
-    let allBtns = [...document.querySelectorAll('button')].filter(b=> (b.innerText||'').toLowerCase().includes('change') && (b.innerText||'').toLowerCase().includes('picture'));
-    // 3. Hide ALL of them first - to kill duplicates
-    allBtns.forEach(b=> b.style.display='none');
-    // 4. For each big circle image, show ONLY ONE button ON that image
     imgs.forEach((img, idx)=>{
-      let wrap = img.parentElement;
-      if(!wrap) return;
-      wrap.style.position='relative';
-      // Re-use first hidden button for this image, or create one if none left
-      let btn = allBtns[idx];
-      if(!btn){
-        btn = document.createElement('button');
-        btn.textContent='📸 Change Circle Picture';
-        document.body.appendChild(btn);
-        allBtns.push(btn);
-      }
-      // Get circle name from nearby text
-      let card = wrap; for(let i=0;i<4;i++){ if(card.parentElement) card=card.parentElement; }
-      let title = (card.innerText||'').split('\n').find(s=> s.trim().length>5 && !/join|delete|change|members/i.test(s)) || ('circle_'+idx);
+      // Skip if this image already has our button below it
+      let next = img.nextElementSibling;
+      if(next && next.dataset && next.dataset.ourBtn) return;
+      // Find circle name from nearby text
+      let card = img; for(let k=0;k<5;k++){ if(card.parentElement) card=card.parentElement; }
+      let title = (card.innerText||'').split('\n').find(s=> s.trim().length>5 && !/join|delete|change|members|back/i.test(s)) || ('circle_'+idx);
       let key = 'mysurelink_final_' + title.toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,60);
       let saved = localStorage.getItem(key);
       if(saved && img.src!==saved) img.src = saved;
-      btn.style.display='block';
+      let btn = document.createElement('button');
+      btn.dataset.ourBtn='1';
       btn.textContent='📸 Change Circle Picture';
-      btn.style.cssText='position:absolute;bottom:10px;right:10px;z-index:50;background:linear-gradient(135deg,#FF8A00,#FFC107,#A100F2);color:#fff;border:0;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.4);white-space:nowrap;display:block';
-      if(btn.parentElement!==wrap) wrap.appendChild(btn);
-      if(btn.dataset.wired2) return;
-      btn.dataset.wired2='1';
+      btn.style.cssText='display:block;width:100%;margin:8px 0 12px 0;background:linear-gradient(135deg,#FF8A00,#FFC107,#A100F2);color:#fff;border:0;padding:12px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer';
+      // Put button right after image, not floating
+      if(img.parentElement) img.parentElement.insertBefore(btn, img.nextSibling);
       btn.onclick=function(e){
         e.preventDefault(); e.stopPropagation();
         let inp=document.createElement('input'); inp.type='file'; inp.accept='image/*';
@@ -982,7 +972,6 @@ updateUI();show('feed');
       };
     });
   }
-  // FIND LOVE ADDENDUM ONLY - keep original, add 3 fields once
   function addLove(){
     if(document.getElementById('fl-addendum-clean')) return;
     let form=[...document.querySelectorAll('div')].find(d=> d.innerText && d.innerText.includes('Who Are You Willing To Date'));
@@ -991,11 +980,10 @@ updateUI();show('feed');
     box.style.cssText='background:#FFF0F5;border:2px solid #FF3B7A;border-radius:16px;padding:14px;margin:12px 0';
     box.innerHTML=`<b>💖 NEW: Please Also Tell Us</b>
     <label style="display:block;font-weight:700;font-size:13px;margin-top:12px">💍 YOUR MARITAL STATUS</label><select style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px"><option>Select</option><option>Single - Never Married</option><option>Single Parent</option><option>Divorced</option><option>Widowed / Widower</option><option>Separated</option></select>
-    <label style="display:block;font-weight:700;font-size:13px;margin-top:12px">❤️ WHAT KIND OF RELATIONSHIP DO YOU WANT?</label><select style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px"><option>Select</option><option>💬 Friendship</option><option>💌 Chatmate</option><option>💑 Dating</option><option>💍 Marriage</option><option>🤝 Business Partner</option><option>🙏 Prayer Partner</option></select>
-    <label style="display:block;font-weight:700;font-size:13px;margin-top:12px">👤 PARTNER MARITAL STATUS YOU PREFER</label><select style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px"><option>Any</option><option>Single - Never Married</option><option>Single Parent</option><option>Divorced</option><option>Widowed</option></select>`;
+    <label style="display:block;font-weight:700;font-size:13px;margin-top:12px">❤️ WHAT KIND OF RELATIONSHIP DO YOU WANT?</label><select style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px"><option>Select</option><option>💬 Friendship</option><option>💌 Chatmate</option><option>💑 Dating</option><option>💍 Marriage</option><option>🤝 Business Partner</option><option>🙏 Prayer Partner</option></select>`;
     let b=form.querySelector('button'); if(b&&b.parentElement) b.parentElement.insertBefore(box,b); else form.appendChild(box);
   }
-  function run(){ runOnce(); addLove(); }
+  function run(){ fixCircles(); addLove(); }
   setTimeout(run,1000); setInterval(run,4000);
 })();
 </script>

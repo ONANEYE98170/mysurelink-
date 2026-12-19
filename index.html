@@ -1181,5 +1181,147 @@ updateUI();show('feed');
   document.addEventListener('click', ()=> setTimeout(run,800));
 })();
 </script>
+  <!-- ===== ONE CLEAN CODE 2 v9.4 - MAKE CHANGE BUTTON ACTUALLY OPEN GALLERY - REPLACES v9.3 ===== -->
+<script>
+(function(){
+  function isFindLoveView(){ let t=document.body.innerText||''; return t.includes('Find Love') && (t.includes('Looking for a')||t.includes('Looking for:')) && !t.includes('Welcome Back!'); }
+  function isProfileView(){ return (document.body.innerText||'').includes('Welcome Back!'); }
+  function isCirclesView(){ return (document.body.innerText||'').includes('Search Circles') || (document.body.innerText||'').includes('Back to All Circles'); }
+
+  function getCircleTitle(img){
+    let el=img;
+    for(let i=0;i<5;i++){ if(!el.parentElement) break; el=el.parentElement;
+      let h=el.querySelector('h1,h2'); if(h && h.innerText && h.innerText.length>5) return h.innerText.trim();
+    }
+    let parent=img.parentElement;
+    if(parent){ let sib=parent.nextElementSibling; if(sib && sib.innerText && sib.innerText.length>5) return sib.innerText.split('\n')[0].trim(); }
+    if(img.alt && img.alt.length>5) return img.alt.trim();
+    return 'CIRCLE_'+img.src.split('/').pop().split('?')[0];
+  }
+
+  // NEW: The picker that ALWAYS works - input is attached to body, not inside card
+  function openPicker(onPick){
+    let old=document.getElementById('msl-picker'); if(old) old.remove();
+    let inp=document.createElement('input');
+    inp.id='msl-picker'; inp.type='file'; inp.accept='image/*';
+    inp.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0';
+    document.body.appendChild(inp);
+    inp.onchange=function(){
+      let f=inp.files && inp.files[0]; if(!f) { inp.remove(); return; }
+      let r=new FileReader();
+      r.onload=function(ev){ onPick(ev.target.result); inp.remove(); };
+      r.readAsDataURL(f);
+    };
+    // Must be called directly from tap - use setTimeout 0 so mobile allows it
+    setTimeout(()=> inp.click(), 10);
+  }
+
+  function cleanup(){
+    if(isFindLoveView()){
+      [...document.querySelectorAll('button')].forEach(b=>{ let t=b.innerText||''; if(t.includes('Change Circle Picture')||t.includes('Change My Profile Picture')) b.remove(); });
+    }
+    let p=[...document.querySelectorAll('button')].filter(b=> (b.innerText||'').includes('Change My Profile Picture'));
+    p.slice(1).forEach(b=> b.remove());
+    let bad=document.getElementById('mysurelink-back-btn'); if(bad) bad.remove();
+  }
+
+  function fixAdvertise(){
+    let sheets=[...document.querySelectorAll('div')].filter(d=> (d.innerText||'').startsWith('Advertise') && (d.innerText||'').includes('STEP 1'));
+    sheets.forEach(s=>{
+      if(s.dataset.adFixed) return; s.dataset.adFixed='1';
+      s.style.maxHeight='92vh'; s.style.height='92vh'; s.style.overflowY='auto';
+      let xs=[...s.querySelectorAll('button')].filter(b=> (b.innerText||'').trim()==='X' || (b.innerText||'').includes('Close'));
+      xs.forEach(x=>{ if(x.dataset.adClose) return; x.dataset.adClose='1';
+        x.onclick=function(e){ e.preventDefault(); e.stopPropagation(); s.style.display='none'; s.dataset.adClosed='1'; }; });
+    });
+    sheets.forEach(s=>{ if(s.dataset.adClosed==='1') s.style.display='none'; });
+  }
+
+  function fixCircles(){
+    if(isFindLoveView()) return;
+    if(isProfileView()) return;
+    if(!isCirclesView()) return;
+    [...document.querySelectorAll('img')].forEach(img=>{
+      if(img.dataset.circleChecked) return; img.dataset.circleChecked='1';
+      if(img.width<150) return;
+      let card=img.parentElement; if(card && card.parentElement) card=card.parentElement;
+      if(!card) return;
+      let hasJoin=[...card.querySelectorAll('button')].some(b=> (b.innerText||'').includes('Join Circle'));
+      let isDetail=(document.body.innerText||'').includes('Back to All Circles');
+      if(!hasJoin && !isDetail) return;
+      if(card.querySelector('[data-ourCircleBtn]')) return;
+      let title=getCircleTitle(img);
+      let key='circle_V93_'+title.toUpperCase().replace(/[^A-Z0-9]+/g,'_').slice(0,80);
+      let saved=localStorage.getItem(key); if(saved && img.src!==saved) img.src=saved;
+
+      let btn=document.createElement('button');
+      btn.type='button'; btn.dataset.ourCircleBtn='1'; btn.textContent='📸 Change Circle Picture';
+      btn.style.cssText='display:block;width:100%;margin:8px 0;background:linear-gradient(135deg,#FF8A00,#FFC107,#A100F2);color:#fff;border:0;padding:12px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;position:relative;z-index:999;pointer-events:auto';
+      img.parentElement.insertBefore(btn, img.nextSibling);
+
+      let reset=document.createElement('button'); reset.type='button'; reset.textContent='↩ Reset This Circle Picture';
+      reset.style.cssText='display:block;width:100%;margin:4px 0;background:#fff;color:#333;border:1px solid #ddd;padding:10px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;position:relative;z-index:999';
+      img.parentElement.insertBefore(reset, btn.nextSibling);
+      reset.onclick=function(e){ e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+        localStorage.removeItem(key); alert('✅ Reset for '+title+'. Reloading...'); location.reload(); return false;
+      };
+
+      // FIXED CLICK - stops card from stealing tap, opens gallery directly
+      btn.addEventListener('click', function(e){
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+        openPicker(function(dataUrl){
+          try{ localStorage.setItem(key, dataUrl); }catch(err){ alert('Picture too big, choose a smaller photo'); return; }
+          img.src=dataUrl;
+          alert('✅ Saved for '+title+' ONLY');
+        });
+        return false;
+      }, true); // capture = true, wins over card
+    });
+  }
+
+  function fixProfile(){
+    if(isFindLoveView()) return;
+    if(!isProfileView()) return;
+    if(document.querySelector('[data-ourProfileBtn]')) return;
+    let imgs=[...document.querySelectorAll('img')].filter(i=> i.width>100 && i.width<300);
+    let img=null; for(let im of imgs){ let r=im.getBoundingClientRect(); if(r.top>150 && r.top<600){ img=im; break; } }
+    if(!img) return;
+    let btn=document.createElement('button'); btn.type='button'; btn.dataset.ourProfileBtn='1'; btn.textContent='📸 Change My Profile Picture';
+    btn.style.cssText='display:block;width:100%;margin:8px 0;background:#000;color:#fff;border:0;padding:12px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;position:relative;z-index:999';
+    img.parentElement.insertBefore(btn, img.nextSibling);
+    btn.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+      openPicker(function(dataUrl){
+        try{ localStorage.setItem('mysurelink_MY_PROFILE_PIC', dataUrl); }catch(err){ alert('Picture too big, choose a smaller photo'); return; }
+        img.src=dataUrl;
+        alert('✅ Your Profile Picture Saved');
+      });
+      return false;
+    }, true);
+  }
+
+  function fixFindLoveBadge(){
+    if(!isFindLoveView()) return;
+    [...document.querySelectorAll('img')].forEach(img=>{
+      if(img.dataset.loveDone) return;
+      if(img.width<120 || img.width>600) return;
+      if(img.getBoundingClientRect().top < 120) return;
+      let card=img.parentElement; if(card && card.parentElement) card=card.parentElement;
+      let txt=(card?card.innerText:'')||'';
+      if(!txt.includes('Looking for')) return;
+      if(txt.includes('Join Circle')) return;
+      img.dataset.loveDone='1';
+      let badge=document.createElement('div');
+      badge.style.cssText='background:#000;color:#fff;border-radius:10px;padding:8px 10px;margin:6px 0;font-size:13px;line-height:1.5';
+      badge.innerHTML=`<span style="color:#00E676">●</span> <b>Online Now</b> • Available to chat`;
+      img.parentElement.insertBefore(badge, img);
+    });
+  }
+
+  function run(){ cleanup(); fixAdvertise(); fixCircles(); fixProfile(); fixFindLoveBadge(); }
+  setTimeout(run,1200);
+  document.addEventListener('click', ()=> setTimeout(run,800));
+})();
+</script>
 </body>
 </html>

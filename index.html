@@ -1057,5 +1057,70 @@ updateUI();show('feed');
   document.addEventListener('click', function(){ setTimeout(run,800); });
 })();
 </script>
+  <!-- ===== ADD-ON v7 - COLOURFUL TYPING FOR FEED / NEWS - PASTE AFTER v6 ===== -->
+<script>
+(function(){
+  function addToolbar(){
+    // Find typing boxes on Feed / News
+    let boxes = [...document.querySelectorAll('textarea, [contenteditable="true"]')].filter(b=> b.offsetWidth>200);
+    boxes.forEach(box=>{
+      if(box.dataset.colorToolbar) return;
+      box.dataset.colorToolbar='1';
+
+      // Make box support rich text if it is a textarea -> wrap it
+      // We keep it simple: toolbar controls the box via style
+      let bar=document.createElement('div');
+      bar.style.cssText='display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#fff;border:1px solid #ddd;border-radius:12px;padding:8px;margin-bottom:8px;position:relative;z-index:10';
+
+      function mkBtn(label, title, fn){
+        let b=document.createElement('button'); b.type='button'; b.textContent=label; b.title=title;
+        b.style.cssText='min-width:36px;height:36px;padding:0 8px;border:1px solid #ddd;border-radius:10px;background:#f8f8f8;font-weight:800;font-size:15px;cursor:pointer';
+        b.onclick=function(e){ e.preventDefault(); e.stopPropagation(); fn(b); };
+        return b;
+      }
+
+      // Bold / Italic / Underline
+      let isBold=false, isItalic=false, isUnder=false, isCaps=false, size=16;
+      bar.appendChild(mkBtn('B','Bold', (b)=>{ isBold=!isBold; box.style.fontWeight=isBold?'800':'400'; b.style.background=isBold?'#000':'#f8f8f8'; b.style.color=isBold?'#fff':'#000'; }));
+      bar.appendChild(mkBtn('I','Italic', (b)=>{ isItalic=!isItalic; box.style.fontStyle=isItalic?'italic':'normal'; b.style.background=isItalic?'#000':'#f8f8f8'; b.style.color=isItalic?'#fff':'#000'; }));
+      bar.appendChild(mkBtn('U','Underline', (b)=>{ isUnder=!isUnder; box.style.textDecoration=isUnder?'underline':'none'; b.style.background=isUnder?'#000':'#f8f8f8'; b.style.color=isUnder?'#fff':'#000'; }));
+      bar.appendChild(mkBtn('Aa','CAPS / small', (b)=>{ isCaps=!isCaps; box.style.textTransform=isCaps?'uppercase':'none'; b.style.background=isCaps?'#000':'#f8f8f8'; b.style.color=isCaps?'#fff':'#000'; }));
+      bar.appendChild(mkBtn('A-','Smaller', ()=>{ size=Math.max(12,size-2); box.style.fontSize=size+'px'; }));
+      bar.appendChild(mkBtn('A+','Bigger', ()=>{ size=Math.min(32,size+2); box.style.fontSize=size+'px'; }));
+
+      // Font Style - Calligraphy etc.
+      let sel=document.createElement('select');
+      sel.style.cssText='height:36px;border:1px solid #ddd;border-radius:10px;padding:0 6px;font-size:13px';
+      sel.innerHTML=`<option value="">✍️ Font Style</option>
+      <option value="Arial">Normal</option>
+      <option value="'Comic Sans MS',cursive">Fun / Comic</option>
+      <option value="'Brush Script MT',cursive">Calligraphy</option>
+      <option value="Georgia,serif">Elegant Serif</option>
+      <option value="'Courier New',monospace">Typewriter</option>
+      <option value="'Trebuchet MS',sans-serif">Modern</option>`;
+      sel.onchange=function(){ box.style.fontFamily=sel.value||''; };
+      bar.appendChild(sel);
+
+      // Letter Colours
+      let colors=['#000000','#FF0000','#FF6B00','#FFC107','#00A651','#0066FF','#A100F2','#FF3B7A','#8B4513','#00BCD4'];
+      colors.forEach(c=>{
+        let dot=document.createElement('button'); dot.type='button'; dot.title='Letter colour '+c;
+        dot.style.cssText=`width:30px;height:30px;border-radius:50%;background:${c};border:2px solid #fff;box-shadow:0 0 0 1px #ddd;cursor:pointer`;
+        dot.onclick=function(e){ e.preventDefault(); e.stopPropagation(); box.style.color=c; box.focus(); };
+        bar.appendChild(dot);
+      });
+
+      // Label
+      let lbl=document.createElement('span'); lbl.textContent='🎨 Make your words colourful:'; lbl.style.cssText='width:100%;font-size:12px;font-weight:700;color:#666';
+      bar.prepend(lbl);
+
+      box.parentElement.insertBefore(bar, box);
+      box.style.fontSize=size+'px';
+    });
+  }
+  setTimeout(addToolbar,1200);
+  document.addEventListener('click', function(){ setTimeout(addToolbar,800); });
+})();
+</script>
 </body>
 </html>

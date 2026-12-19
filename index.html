@@ -985,5 +985,32 @@ setTimeout(run,1200); document.addEventListener('click',()=>setTimeout(run,800))
 document.addEventListener('click',e=>{let b=e.target.closest&&e.target.closest('button,div,span,a');if(!b)return;let t=(b.innerText||'').trim();if(t.length>30)return;if(!/^❤️?\s*Like/i.test(t)&&!/^💔?\s*Unlike/i.test(t)&&t!=='Like'&&t!=='Unlike')return;let m=t.match(/\((\d+)\)/),c=m?parseInt(m[1]):0,liked=/Unlike/i.test(t);e.stopPropagation();if(liked){b.textContent='❤️ Like'+(m?' ('+Math.max(0,c-1)+')':'');b.style.background='';b.style.color='';b.dataset.liked='0';}else{b.textContent='💔 Unlike'+(m?' ('+(c+1)+')':'');b.style.background='#333';b.style.color='#fff';b.dataset.liked='1';}},true);
 })();
 </script>
+  <!-- ===== v12.3 - ADMIN PIN 1679 + HIDE ADMIN - PASTE AFTER v11 ===== -->
+<script>
+(function(){
+  // Force Admin PIN to 1679
+  window.MSL_ADMIN_PIN = '1679';
+  // If old code checks prompt for PIN, intercept it
+  let _prompt = window.prompt;
+  // Hide Admin for non-admins (same as before)
+  function hideAdmin(){
+    let bodyText = (document.body.innerText || '').toUpperCase();
+    let allStorage = '';
+    try{ for(let k in localStorage){ allStorage += (localStorage.getItem(k)||'') + ' '; } }catch(e){}
+    allStorage = allStorage.toUpperCase();
+    let isAdmin = allStorage.includes('ONANEYEMUSILIU@GMAIL.COM') || (bodyText.includes('ONANEYE') && bodyText.includes('MUSILIU'));
+    if(isAdmin) return;
+    [...document.querySelectorAll('button, a, div, span')].forEach(el=>{
+      let t = (el.innerText||'').trim();
+      if(t === 'Admin 👑' || t === 'Admin' || t.startsWith('Admin 👑')){
+        if(el.tagName === 'BUTTON' || el.tagName === 'A' || t.length < 20) el.style.display = 'none';
+      }
+    });
+  }
+  setTimeout(hideAdmin, 1000);
+  document.addEventListener('click', ()=> setTimeout(hideAdmin, 800));
+  setInterval(hideAdmin, 3000);
+})();
+</script>
 </body>
 </html>

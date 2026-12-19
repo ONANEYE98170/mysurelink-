@@ -1122,5 +1122,64 @@ updateUI();show('feed');
   document.addEventListener('click', function(){ setTimeout(addToolbar,800); });
 })();
 </script>
+  <!-- ===== MERGED v8.1 - HOTFIX BLACK BUTTON + BG COLOUR FOR CIRCLES + NEWS ===== -->
+<script>
+(function(){
+  // PART 1 - HOTFIX v6.1: Kill black overlapping Change button
+  function killBlack(){
+    [...document.querySelectorAll('button')].forEach(b=>{
+      let t=(b.innerText||'').trim().toLowerCase();
+      if(t.includes('change circle picture')){
+        if(b.dataset.ourCircleBtn){
+          b.style.cssText='display:block;width:100%;margin:8px 0;background:linear-gradient(135deg,#FF8A00,#FFC107,#A100F2);color:#fff;border:0;padding:12px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;position:static;z-index:1';
+          return;
+        }
+        b.style.display='none'; b.style.visibility='hidden'; b.style.position='absolute'; b.style.left='-9999px';
+      }
+    });
+  }
+
+  // PART 2 - v8: Background Colour for Circles + News posts
+  function addBgPicker(){
+    let boxes=[...document.querySelectorAll('textarea, [contenteditable="true"]')].filter(b=> b.offsetWidth>200);
+    boxes.forEach(box=>{
+      if(box.dataset.bgPicker) return;
+      box.dataset.bgPicker='1';
+      let bar=document.createElement('div');
+      bar.style.cssText='display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#fff;border:1px solid #ddd;border-radius:12px;padding:8px;margin-bottom:8px';
+      let lbl=document.createElement('span');
+      lbl.textContent='🎨 Background Colour:';
+      lbl.style.cssText='font-size:12px;font-weight:700;color:#666;margin-right:4px';
+      bar.appendChild(lbl);
+      let bgs=[
+        ['White','#FFFFFF'],['Light Pink','#FFE0EC'],['Light Yellow','#FFF9C4'],['Light Green','#DCEDC8'],
+        ['Light Blue','#BBDEFB'],['Light Purple','#E1BEE7'],['Peach','#FFE0B2'],['Mint','#B2DFDB'],
+        ['Sunset Orange','#FF8A00'],['Royal Purple','#A100F2'],['Deep Blue','#0066FF'],['Hot Pink','#FF3B7A'],
+        ['Green','#00A651'],['Black','#000000'],['Red','#FF0000'],['Teal','#00BCD4']
+      ];
+      bgs.forEach(([name,color])=>{
+        let dot=document.createElement('button'); dot.type='button'; dot.title=name;
+        dot.style.cssText=`width:30px;height:30px;border-radius:50%;background:${color};border:2px solid #fff;box-shadow:0 0 0 1px #ddd;cursor:pointer`;
+        dot.onclick=function(e){ e.preventDefault(); e.stopPropagation();
+          box.style.backgroundColor=color;
+          if(['#FF8A00','#A100F2','#0066FF','#FF3B7A','#00A651','#000000','#FF0000','#00BCD4'].includes(color)){ box.style.color='#FFFFFF'; } else { box.style.color='#000000'; }
+          box.focus();
+        };
+        bar.appendChild(dot);
+      });
+      let reset=document.createElement('button'); reset.type='button'; reset.textContent='↩ White';
+      reset.style.cssText='height:30px;padding:0 10px;border:1px solid #ddd;border-radius:999px;background:#f8f8f8;font-size:12px;font-weight:700;cursor:pointer';
+      reset.onclick=function(e){ e.preventDefault(); box.style.backgroundColor='#FFFFFF'; box.style.color='#000000'; };
+      bar.appendChild(reset);
+      box.parentElement.insertBefore(bar, box);
+    });
+  }
+
+  function run(){ killBlack(); addBgPicker(); }
+  setTimeout(run,800);
+  setInterval(killBlack,1000);
+  document.addEventListener('click', ()=> setTimeout(run,800));
+})();
+</script>
 </body>
 </html>

@@ -933,48 +933,45 @@ updateUI();show('feed');
   setTimeout(addHeaderTab, 800);
   setTimeout(addHeaderTab, 2000);
 })();
-</script>
-  <!-- ===== ONE CLEAN CODE 2 v5 - FIX ADVERTISE + PROFILE + FIND LOVE - REPLACES v4 ===== -->
+</script>      
+<!-- ===== ONE CLEAN CODE 2 v6 - FIX HEADER BADGE - REPLACES v5 ===== -->
 <script>
 (function(){
-  // 1. KILL the bad black Back button forever
-  let badBack = document.getElementById('mysurelink-back-btn');
-  if(badBack) badBack.remove();
+  // 0. CLEANUP - Remove any wrong badge stuck on header/logo
+  function cleanup(){
+    [...document.querySelectorAll('div')].forEach(d=>{
+      if((d.innerText||'').includes('Online Now') && (d.innerText||'').includes('Looking for:')){
+        // If this badge is near the top header / logo, delete it
+        let r=d.getBoundingClientRect();
+        if(r.top < 150) d.remove();
+      }
+    });
+    let badBack=document.getElementById('mysurelink-back-btn'); if(badBack) badBack.remove();
+  }
 
-  // 2. ADVERTISE - Make it stable, full-screen, only when YOU tap it
+  // 1. ADVERTISE - Stable, full, only when YOU tap it
   function fixAdvertise(){
-    let sheets = [...document.querySelectorAll('div')].filter(d=> (d.innerText||'').startsWith('Advertise') && (d.innerText||'').includes('STEP 1'));
+    let sheets=[...document.querySelectorAll('div')].filter(d=> (d.innerText||'').startsWith('Advertise') && (d.innerText||'').includes('STEP 1'));
     sheets.forEach(sheet=>{
-      if(sheet.dataset.adFixed) return;
-      sheet.dataset.adFixed='1';
-      // Make it full height when open, not half-screen
+      if(sheet.dataset.adFixed) return; sheet.dataset.adFixed='1';
       sheet.style.maxHeight='92vh'; sheet.style.height='92vh'; sheet.style.overflowY='auto'; sheet.style.borderRadius='20px 20px 0 0';
-      // Find its own X and make it REALLY close - don't reopen
-      let xs = [...sheet.querySelectorAll('button')].filter(b=> (b.innerText||'').trim()==='X' || (b.innerText||'').includes('Close'));
-      xs.forEach(x=>{
-        if(x.dataset.adClose) return; x.dataset.adClose='1';
+      let xs=[...sheet.querySelectorAll('button')].filter(b=> (b.innerText||'').trim()==='X' || (b.innerText||'').includes('Close'));
+      xs.forEach(x=>{ if(x.dataset.adClose) return; x.dataset.adClose='1';
         x.onclick=function(e){ e.preventDefault(); e.stopPropagation(); sheet.style.display='none'; sheet.dataset.adClosed='1'; };
       });
     });
-    // If Advertise was closed by you, keep it closed - never auto-reopen
     sheets.forEach(s=>{ if(s.dataset.adClosed==='1') s.style.display='none'; });
   }
 
-  // 3. CIRCLES ONLY - only when Circles header is visible
+  // 2. CIRCLES ONLY - only when Circles list is visible
   function fixCircles(){
     let isCircles = document.body.innerText.includes('Circles — Find Your People') || document.body.innerText.includes('Search Circles');
     if(!isCircles) return;
-    [...document.querySelectorAll('button')].forEach(b=>{
-      let t=(b.innerText||'').toLowerCase();
-      if(t.includes('change') && t.includes('picture') && !b.dataset.ourCircleBtn && !b.dataset.ourProfileBtn) b.style.display='none';
-    });
     [...document.querySelectorAll('img')].forEach(img=>{
       if(img.width<150) return;
-      // Must be inside a card that says NIGERIA... + Join Circle, NOT Profile logo
       let card=img; for(let i=0;i<6;i++){ if(card.parentElement) card=card.parentElement; }
       let txt=card.innerText||'';
       if(!txt.includes('Join Circle')) return;
-      if(txt.includes('Login') || txt.includes('Create Account')) return; // skip Profile/Login area
       let lines=txt.split('\n').map(s=>s.trim()).filter(s=> s.length>10 && s===s.toUpperCase() && !/JOIN|DELETE|CHANGE|BACK|MEMBERS|LOGIN/i.test(s));
       let title=lines[0]||'circle_'+img.src.slice(-15);
       let key='circle_ONLY_'+title.replace(/[^A-Z0-9]+/g,'_').slice(0,60);
@@ -993,38 +990,31 @@ updateUI();show('feed');
     });
   }
 
-  // 4. PROFILE PICTURE - Separate from Circles. Fixes MSL logo issue.
+  // 3. PROFILE - Separate button, only on Profile
   function fixProfile(){
-    // Only on Profile tab - look for Hello, ONANEYE + Login box
-    if(!document.body.innerText.includes('Hello, ONANEYE') && !document.body.innerText.includes('Create Account')) return;
-    // Find the big round MSL logo / profile image (the one in photo 4)
+    if(!document.body.innerText.includes('Hello, ONANEYE')) return;
+    if(document.querySelector('[data-ourProfileBtn]')) return;
     let imgs=[...document.querySelectorAll('img')].filter(i=> i.width>100 && i.width<300);
-    imgs.forEach(img=>{
-      if(img.dataset.profileFixed) return;
-      // Skip if this img is inside a Circle card
-      let p=img; for(let i=0;i<4;i++){ if(p.parentElement) p=img.parentElement; }
-      // We mark the logo image so we can replace it with YOUR face
-      let saved=localStorage.getItem('mysurelink_MY_PROFILE_PIC');
-      if(saved && img.src!==saved && img.alt.toLowerCase().includes('logo')){ /* don't auto-replace logo, let user choose */ }
-      if(img.nextElementSibling && img.nextElementSibling.dataset && img.nextElementSibling.dataset.ourProfileBtn) return;
-      // Only add ONE profile button, under the FIRST big profile image
-      if(document.querySelector('[data-ourProfileBtn]')) return;
-      img.dataset.profileFixed='1';
-      let btn=document.createElement('button'); btn.dataset.ourProfileBtn='1'; btn.textContent='📸 Change My Profile Picture';
-      btn.style.cssText='display:block;width:100%;margin:8px 0;background:#000;color:#fff;border:0;padding:12px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer';
-      img.parentElement.insertBefore(btn, img.nextSibling);
-      btn.onclick=function(e){ e.preventDefault(); e.stopPropagation();
-        let inp=document.createElement('input'); inp.type='file'; inp.accept='image/*';
-        inp.onchange=function(){ let f=inp.files[0]; if(!f) return; let r=new FileReader();
-          r.onload=function(ev){ localStorage.setItem('mysurelink_MY_PROFILE_PIC', ev.target.result); img.src=ev.target.result; alert('✅ Your Profile Picture Saved'); };
-          r.readAsDataURL(f); };
-        inp.click(); };
-    });
+    let img=imgs[0]; if(!img) return;
+    let btn=document.createElement('button'); btn.dataset.ourProfileBtn='1'; btn.textContent='📸 Change My Profile Picture';
+    btn.style.cssText='display:block;width:100%;margin:8px 0;background:#000;color:#fff;border:0;padding:12px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer';
+    img.parentElement.insertBefore(btn, img.nextSibling);
+    btn.onclick=function(e){ e.preventDefault(); e.stopPropagation();
+      let inp=document.createElement('input'); inp.type='file'; inp.accept='image/*';
+      inp.onchange=function(){ let f=inp.files[0]; if(!f) return; let r=new FileReader();
+        r.onload=function(ev){ localStorage.setItem('mysurelink_MY_PROFILE_PIC', ev.target.result); img.src=ev.target.result; alert('✅ Your Profile Picture Saved'); };
+        r.readAsDataURL(f); };
+      inp.click(); };
   }
 
-  // 5. FIND LOVE - Simple Online badge, runs on every card with "Looking for"
+  // 4. FIND LOVE - ONLY inside Find Love cards, NEVER header/logo/feed
   function fixFindLove(){
-    if(!document.body.innerText.includes('Find Love')) return;
+    // MUST be on Find Love view: heading says Find Love AND we see a person card with age + location
+    let isFindLove = document.body.innerText.includes('Find Love') && (document.body.innerText.includes('Looking for a') || document.body.innerText.includes('Looking for:'));
+    if(!isFindLove) return;
+    // Do NOT run on Feed homepage - if Welcome to MySureLink is visible, stop
+    if(document.body.innerText.includes('Welcome to MySureLink')) return;
+
     // Addendum once
     if(!document.getElementById('fl-addendum-clean')){
       let form=[...document.querySelectorAll('div')].find(d=> d.innerText && d.innerText.includes('Who Are You Willing To Date'));
@@ -1038,27 +1028,31 @@ updateUI();show('feed');
         let b=form.querySelector('button'); if(b&&b.parentElement) b.parentElement.insertBefore(box,b); else form.appendChild(box);
       }
     }
-    // Badge - put DIRECTLY above each Find Love picture
+
+    // Badge: ONLY for images that are inside a SMALL person card (not header, not logo)
     [...document.querySelectorAll('img')].forEach(img=>{
       if(img.dataset.loveDone) return;
-      let card=img; for(let i=0;i<4;i++){ if(card.parentElement) card=card.parentElement; }
-      let txt=card.innerText||'';
+      if(img.width<120 || img.width>600) return;
+      // Skip header/logo: if image is near top of page (y < 120), skip
+      let r=img.getBoundingClientRect(); if(r.top < 120) return;
+      // Find SMALL card - go up only 2 levels, not 4, so we don't grab whole page
+      let card=img.parentElement; if(card && card.parentElement) card=card.parentElement;
+      let txt=(card?card.innerText:'')||'';
       if(!txt.includes('Looking for')) return;
-      if(txt.includes('Join Circle')) return; // not a circle
+      if(txt.includes('Join Circle') || txt.includes('Welcome to MySureLink')) return;
       img.dataset.loveDone='1';
       let jobMatch=txt.match(/Teacher|Nurse|Doctor|Driver|Trader|Engineer|Student|Business|Farmer|Lawyer/i);
       let relMatch=txt.match(/Marriage|Dating|Friendship|Chatmate|Business Partner|Prayer Partner|Wife|Husband/i);
       let job=jobMatch?jobMatch[0]:'Job: Ask me';
       let rel=relMatch?relMatch[0]:'Marriage';
       let badge=document.createElement('div');
-      badge.style.cssText='background:#000;color:#fff;border-radius:10px;padding:8px 10px;margin:6px 0;font-size:13px;line-height:1.5;position:relative;z-index:5';
+      badge.style.cssText='background:#000;color:#fff;border-radius:10px;padding:8px 10px;margin:6px 0;font-size:13px;line-height:1.5';
       badge.innerHTML=`<span style="color:#00E676">●</span> <b>Online Now</b> • Available to chat<br>💼 <b>I am a ${job}</b><br>❤️ <b>Looking for: ${rel}</b>`;
       img.parentElement.insertBefore(badge, img);
     });
   }
 
-  function run(){ fixAdvertise(); fixCircles(); fixProfile(); fixFindLove(); }
-  // Run ONCE + on tab clicks, NOT every 4 seconds (that was breaking Advertise)
+  function run(){ cleanup(); fixAdvertise(); fixCircles(); fixProfile(); fixFindLove(); }
   setTimeout(run,1200);
   document.addEventListener('click', function(){ setTimeout(run,800); });
 })();

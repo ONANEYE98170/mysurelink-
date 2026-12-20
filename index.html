@@ -1013,58 +1013,50 @@ document.addEventListener('click',e=>{let b=e.target.closest&&e.target.closest('
 })();
 </script>
   <script>
-// === MYSURELINK: ADMIN + EYE V4 - FIXED ===
-window.mslWarn=function(n){
-  alert('⚠️ '+n+' WARNED'); location.reload();
-}
-window.mslBan=function(n){
-  if(!confirm('Ban '+n+'?')) return;
-  alert('🚫 '+n+' BANNED'); location.reload();
-}
+// === MYSURELINK V6 - HEADING METHOD ===
+window.mslWarn=function(n){ alert('⚠️ '+n+' WARNED'); };
+window.mslBan=function(n){ if(!confirm('Ban '+n+'?')) return; alert('🚫 '+n+' BANNED'); };
 function mslAddButtons(){
-  document.querySelectorAll('div').forEach(d=>{
-    if(d.dataset.mslDone) return;
-    let t=(d.innerText||'').trim();
-    // Must look like a chat: has -> and a date like 12/17/2026
-    if(!t.includes('->') || !t.includes('/2026') || t.length>600) return;
-    // Skip big containers: if a CHILD div also looks like a chat, let the child handle it
-    let childIsChat=false;
-    d.querySelectorAll('div').forEach(c=>{
-      let ct=(c.innerText||'').trim();
-      if(c!==d && ct.includes('->') && ct.includes('/2026')) childIsChat=true;
-    });
-    if(childIsChat) return;
-    if(d.querySelector('.msl-btn')) return;
-    d.dataset.mslDone='1';
-    let firstLine=t.split('\n')[0]||'';
-    let name=firstLine.split('->')[0].trim().replace(/[^A-Za-z ]/g,'').trim().split(' ').slice(0,2).join(' ');
-    if(!name) name='User';
+  let heading=null;
+  document.querySelectorAll('h3,h2,h4,div,b,strong').forEach(e=>{
+    if((e.innerText||'').trim()==='Find Love Chat Log') heading=e;
+  });
+  if(!heading) return;
+  let container=heading.parentElement;
+  if(!container) return;
+  Array.from(container.children).forEach(child=>{
+    if(child===heading) return;
+    if(child.dataset && child.dataset.mslDone) return;
+    let t=(child.innerText||'').trim();
+    if(!t.includes('->')) return;
+    if(child.dataset) child.dataset.mslDone='1';
+    let firstLine=t.split('\n')[0];
+    let name=firstLine.split('->')[0].trim().replace(/[^A-Za-z ]/g,'').trim().split(' ').slice(0,2).join(' ')||'User';
+    if(child.querySelector('.msl-btn')) return;
     let wrap=document.createElement('div');
-    wrap.style.cssText='margin-top:6px;display:flex;gap:6px';
+    wrap.style.cssText='margin-top:6px;display:flex;gap:6px;flex-wrap:wrap';
     wrap.innerHTML='<button class="msl-btn" onclick="mslWarn(\''+name+'\')" style="background:#ffcc00;border:none;padding:6px 12px;border-radius:8px;font-weight:bold">⚠️ Warn</button><button class="msl-btn" onclick="mslBan(\''+name+'\')" style="background:#ff4444;color:white;border:none;padding:6px 12px;border-radius:8px;font-weight:bold">🚫 Ban</button>';
-    d.appendChild(wrap);
+    child.appendChild(wrap);
   });
 }
 function mslAddEye(){
   document.querySelectorAll('input').forEach(inp=>{
     if(inp.dataset.eyeDone) return;
-    let type=(inp.type||'').toLowerCase(), name=(inp.name||'').toLowerCase(), id=(inp.id||'').toLowerCase(), ph=(inp.placeholder||'').toLowerCase();
-    if(!(type==='password' || name.includes('pass') || name.includes('pin') || id.includes('pass') || id.includes('pin') || ph.includes('pass') || ph.includes('pin') || ph.includes('code'))) return;
+    let type=(inp.type||'').toLowerCase(), ph=(inp.placeholder||'').toLowerCase(), id=(inp.id||'').toLowerCase(), nm=(inp.name||'').toLowerCase();
+    if(!(type==='password' || ph.includes('pass') || ph.includes('pin') || ph.includes('code') || id.includes('pin') || nm.includes('pin'))) return;
     inp.dataset.eyeDone='1';
     let wrap=document.createElement('div');
     wrap.style.cssText='position:relative;display:block;width:100%';
-    inp.parentNode.insertBefore(wrap, inp);
-    wrap.appendChild(inp);
-    inp.style.paddingRight='42px'; inp.style.width='100%'; inp.style.boxSizing='border-box';
+    inp.parentNode.insertBefore(wrap, inp); wrap.appendChild(inp);
+    inp.style.paddingRight='42px';
     let eye=document.createElement('button');
     eye.type='button'; eye.textContent='👁️';
     eye.style.cssText='position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:18px;cursor:pointer;z-index:10';
-    eye.onclick=function(e){ e.preventDefault(); if(inp.type==='password'){ inp.type='text'; eye.textContent='🙈'; } else { inp.type='password'; eye.textContent='👁️'; } inp.focus(); };
+    eye.onclick=function(e){ e.preventDefault(); if(inp.type==='password'){ inp.type='text'; eye.textContent='🙈'; } else { inp.type='password'; eye.textContent='👁️'; } };
     wrap.appendChild(eye);
   });
 }
 setInterval(()=>{ mslAddButtons(); mslAddEye(); }, 800);
-console.log('MSL V4 loaded');
 </script>
 </body>
 </html>

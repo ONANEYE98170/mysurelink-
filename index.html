@@ -1013,32 +1013,35 @@ document.addEventListener('click',e=>{let b=e.target.closest&&e.target.closest('
 })();
 </script>
   <script>
-// === MYSURELINK: ADMIN + EYE TOGGLE (MERGED) ===
+// === MYSURELINK: ADMIN + EYE V4 - FIXED ===
 window.mslWarn=function(n){
-  let w=[]; try{w=JSON.parse(localStorage.getItem('msl_warned')||'[]')}catch(e){}
-  if(!w.includes(n)) w.push(n);
-  localStorage.setItem('msl_warned',JSON.stringify(w));
   alert('⚠️ '+n+' WARNED'); location.reload();
 }
 window.mslBan=function(n){
   if(!confirm('Ban '+n+'?')) return;
-  let b=[]; try{b=JSON.parse(localStorage.getItem('msl_banned')||'[]')}catch(e){}
-  if(!b.includes(n)) b.push(n);
-  localStorage.setItem('msl_banned',JSON.stringify(b));
   alert('🚫 '+n+' BANNED'); location.reload();
 }
 function mslAddButtons(){
-  document.querySelectorAll('div,p,li').forEach(d=>{
+  document.querySelectorAll('div').forEach(d=>{
     if(d.dataset.mslDone) return;
-    let t=d.innerText||'';
-    if(!t.includes('->') || t.length>500 || t.includes('Find Love Chat Log')) return;
-    if(d.querySelector('div')) return;
+    let t=(d.innerText||'').trim();
+    // Must look like a chat: has -> and a date like 12/17/2026
+    if(!t.includes('->') || !t.includes('/2026') || t.length>600) return;
+    // Skip big containers: if a CHILD div also looks like a chat, let the child handle it
+    let childIsChat=false;
+    d.querySelectorAll('div').forEach(c=>{
+      let ct=(c.innerText||'').trim();
+      if(c!==d && ct.includes('->') && ct.includes('/2026')) childIsChat=true;
+    });
+    if(childIsChat) return;
+    if(d.querySelector('.msl-btn')) return;
     d.dataset.mslDone='1';
-    let name=t.split('->')[0].trim().split('\n').pop().trim().replace(/[^A-Za-z ]/g,'').trim().split(' ').slice(0,2).join(' ');
-    if(!name) return;
+    let firstLine=t.split('\n')[0]||'';
+    let name=firstLine.split('->')[0].trim().replace(/[^A-Za-z ]/g,'').trim().split(' ').slice(0,2).join(' ');
+    if(!name) name='User';
     let wrap=document.createElement('div');
-    wrap.style.marginTop='4px';
-    wrap.innerHTML='<button onclick="mslWarn(\''+name+'\')" style="background:#ffcc00;border:none;padding:5px 10px;border-radius:6px;margin-right:5px">⚠️ Warn</button><button onclick="mslBan(\''+name+'\')" style="background:#ff4444;color:white;border:none;padding:5px 10px;border-radius:6px">🚫 Ban</button>';
+    wrap.style.cssText='margin-top:6px;display:flex;gap:6px';
+    wrap.innerHTML='<button class="msl-btn" onclick="mslWarn(\''+name+'\')" style="background:#ffcc00;border:none;padding:6px 12px;border-radius:8px;font-weight:bold">⚠️ Warn</button><button class="msl-btn" onclick="mslBan(\''+name+'\')" style="background:#ff4444;color:white;border:none;padding:6px 12px;border-radius:8px;font-weight:bold">🚫 Ban</button>';
     d.appendChild(wrap);
   });
 }
@@ -1060,8 +1063,8 @@ function mslAddEye(){
     wrap.appendChild(eye);
   });
 }
-// One timer runs both - keeps file light
 setInterval(()=>{ mslAddButtons(); mslAddEye(); }, 800);
+console.log('MSL V4 loaded');
 </script>
 </body>
 </html>

@@ -1195,5 +1195,33 @@ setInterval(()=>{ mslAddAll(); mslAddEye(); }, 800);
   setInterval(fix, 500);
 })();
 </script>
+  <script>
+// === FIX V14 - Hide Admin Tab for non-site-admins ===
+(function(){
+  // 👇 PUT YOUR OWN NAME HERE - only this person sees Admin button
+  // Use your full name exactly as it shows in "Hello, ..."
+  var SITE_ADMINS = ['onaneye musiliu oluwakemi'];
+
+  function clean(s){ return (s||'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim(); }
+
+  function fixAdminBtn(){
+    var m = document.body.innerText.match(/Hello,\s*([A-Z ]+)/i);
+    var me = m ? clean(m[1]) : 'guest';
+    var isSiteAdmin = SITE_ADMINS.includes(me);
+
+    document.querySelectorAll('button, a, div, span').forEach(function(el){
+      var txt = (el.innerText||'').trim();
+      if(txt === 'Admin 👑' || txt === 'Admin' || txt.startsWith('Admin 👑')){
+        if(!isSiteAdmin){
+          el.style.display = 'none';
+        } else {
+          el.style.display = '';
+        }
+      }
+    });
+  }
+  setInterval(fixAdminBtn, 500);
+})();
+</script>
 </body>
 </html>

@@ -1134,5 +1134,22 @@ function mslAddEye(){
 }
 setInterval(()=>{ mslAddAll(); mslAddEye(); }, 800);
 </script>
+  <script>
+// === FIX V11 - Correct key is msl_accounts ===
+(function(){
+  try{
+    var keys = ['msl_accounts','mysurelink_users','mysurelink_accounts','msl_users'];
+    var found = null; var foundKey = '';
+    for(var i=0;i<keys.length;i++){
+      var v = localStorage.getItem(keys[i]);
+      if(v && v.length > 10){ found = v; foundKey = keys[i]; break; }
+    }
+    if(found){
+      localStorage.setItem('msl_accounts', found);
+    }
+  }catch(e){}
+})();
+</script>
+</body>
 </body>
 </html>

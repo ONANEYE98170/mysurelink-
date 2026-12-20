@@ -1012,14 +1012,13 @@ document.addEventListener('click',e=>{let b=e.target.closest&&e.target.closest('
   setInterval(hideAdmin, 3000);
 })();
 </script>
-  <script>
-// === MYSURELINK V8 - FULL ADMIN CONTROLS + EYE ===
+<script>
+// === MYSURELINK V9 - FIXED PLACEMENT + EYE ===
 window.mslWarn=function(n){ let w=[]; try{w=JSON.parse(localStorage.getItem('msl_warned')||'[]')}catch(e){} if(!w.includes(n)) w.push(n); localStorage.setItem('msl_warned',JSON.stringify(w)); alert('⚠️ '+n+' WARNED'); };
 window.mslBan=function(n){ if(!confirm('Ban '+n+'?')) return; let b=[]; try{b=JSON.parse(localStorage.getItem('msl_banned')||'[]')}catch(e){} if(!b.includes(n)) b.push(n); localStorage.setItem('msl_banned',JSON.stringify(b)); alert('🚫 '+n+' BANNED'); };
 window.mslDelete=function(el,n){ if(!confirm('Delete this?')) return; try{ el.remove(); }catch(e){} alert('🗑️ Deleted: '+n); };
 window.mslMute=function(n){ let m=[]; try{m=JSON.parse(localStorage.getItem('msl_muted')||'[]')}catch(e){} if(!m.includes(n)) m.push(n); localStorage.setItem('msl_muted',JSON.stringify(m)); alert('🔇 '+n+' MUTED - cannot post/comment'); };
 window.mslSuspend=function(n){ let s=[]; try{s=JSON.parse(localStorage.getItem('msl_suspended')||'[]')}catch(e){} if(!s.includes(n)) s.push(n); localStorage.setItem('msl_suspended',JSON.stringify(s)); alert('⏸️ '+n+' SUSPENDED'); };
-
 function mslBtn(label, color, fn, name, el){
   let b=document.createElement('button');
   b.className='msl-btn'; b.textContent=label;
@@ -1031,25 +1030,27 @@ function mslNameFrom(t){
   let line=(t.split('\n')[0]||'').trim();
   if(line.includes('→')) line=line.split('→')[0];
   else if(line.includes('->')) line=line.split('->')[0];
-  else if(line.includes(' by ')) line=line.split(' by ')[1]||line;
   let n=line.replace(/[^A-Za-z ]/g,'').trim().split(' ').slice(0,3).join(' ');
   return n||'User';
 }
 function mslProcessHeading(headingText, buttons){
+  // FIX: Only h2/h3/h4 - NEVER buttons or menu tiles
   let heading=null;
-  document.querySelectorAll('h3,h2,h4,div,b,strong').forEach(e=>{
+  document.querySelectorAll('h2,h3,h4').forEach(e=>{
     if((e.innerText||'').includes(headingText)) heading=e;
   });
   if(!heading) return;
   let container=heading.parentElement; if(!container) return;
   Array.from(container.children).forEach(child=>{
     if(child===heading) return;
+    if(child.tagName==='BUTTON') return;
     if(child.dataset && child.dataset.mslDone) return;
     let t=(child.innerText||'').trim();
     if(t.length<3 || t.length>1500) return;
+    // Skip the admin menu grid itself
+    if(t.includes('Log Out Admin') && t.includes('Overview')) return;
     if(child.dataset) child.dataset.mslDone='1';
     let name=mslNameFrom(t);
-    // Scam / WhatsApp auto-warning for Find Love Chat
     if(headingText.includes('Chat Log')){
       let low=t.toLowerCase();
       let hasWhats = low.includes('whatsapp') || /\d{10,}/.test(t) || low.includes('send money') || low.includes('otp') || low.includes('investment');
@@ -1057,7 +1058,7 @@ function mslProcessHeading(headingText, buttons){
         let w=document.createElement('div');
         w.className='msl-scam';
         w.style.cssText='background:#fff3cd;border:1px solid #ffcc00;padding:8px;border-radius:8px;margin:6px 0;font-size:13px';
-        w.innerHTML='⚠️ <b>Admin Warning:</b> WhatsApp number / scam detected in this chat. Do not send money or OTP. User reported for review.';
+        w.innerHTML='⚠️ <b>Admin Warning:</b> WhatsApp number / scam detected in this chat. Do not send money or OTP.';
         child.appendChild(w);
       }
     }

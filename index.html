@@ -1012,5 +1012,70 @@ document.addEventListener('click',e=>{let b=e.target.closest&&e.target.closest('
   setInterval(hideAdmin, 3000);
 })();
 </script>
+  <script>
+// === MYSURELINK ADMIN ACTIONS ===
+function getBanned(){ try{return JSON.parse(localStorage.getItem('msl_banned')||'[]')}catch(e){return[]} }
+function saveBanned(l){ localStorage.setItem('msl_banned', JSON.stringify(l)) }
+function getWarned(){ try{return JSON.parse(localStorage.getItem('msl_warned')||'[]')}catch(e){return[]} }
+function saveWarned(l){ localStorage.setItem('msl_warned', JSON.stringify(l)) }
+
+window.adminWarnUser = function(name){
+  let w=getWarned(); if(!w.includes(name)) w.push(name); saveWarned(w);
+  alert('⚠️ '+name+' has been WARNED. They will see a warning.');
+  location.reload();
+}
+window.adminBanUser = function(name){
+  if(!confirm('Ban '+name+'? They will not be able to chat/post again.')) return;
+  let b=getBanned(); if(!b.includes(name)) b.push(name); saveBanned(b);
+  // Remove their chats
+  try{
+    let logs=JSON.parse(localStorage.getItem('datingChatLog')||'[]');
+    logs=logs.filter(c=> !(JSON.stringify(c).includes(name)));
+    localStorage.setItem('datingChatLog', JSON.stringify(logs));
+  }catch(e){}
+  alert('🚫 '+name+' BANNED and chats deleted.');
+  location.reload();
+}
+window.adminDeleteChat = function(idx){
+  if(!confirm('Delete this chat?')) return;
+  try{
+    let logs=JSON.parse(localStorage.getItem('datingChatLog')||'[]');
+    logs.splice(idx,1);
+    localStorage.setItem('datingChatLog', JSON.stringify(logs));
+  }catch(e){}
+  location.reload();
+}
+// Auto-insert warning when WhatsApp number / scam words appear
+window.checkScamMessage = function(text, chatBox){
+  let t=(text||'').toLowerCase();
+  let hasNumber = /\d{10,}/.test(text||'');
+  let hasScam = t.includes('whatsapp')||t.includes('send money')||t.includes('investment')||t.includes('otp')||t.includes('urgent');
+  if(hasNumber||hasScam){
+    let warn=document.createElement('div');
+    warn.style.cssText='background:#fff3cd;border:1px solid #ffcc00;padding:8px;border-radius:8px;margin:6px 0;font-size:13px';
+    warn.innerHTML='⚠️ <b>Warning from MySureLink Admin:</b> Never send money, share OTP or move to WhatsApp. Report this user if they ask for money.';
+    if(chatBox) chatBox.appendChild(warn);
+    return true;
+  }
+  return false;
+}
+// Add buttons to Admin Find Love Log automatically
+setInterval(()=>{
+  let admin=document.getElementById('adminPanel');
+  if(!admin||admin.style.display==='none') return;
+  document.querySelectorAll('#adminPanel [data-chat-idx]').forEach(()=>{});
+  // Inject buttons next to each log line if not already there
+  let logs=document.querySelectorAll('#adminPanel div');
+  logs.forEach((d)=>{
+    if(d.innerText && d.innerText.includes('->') && !d.querySelector('.admin-act')){
+      let name=d.innerText.split('->')[0].trim();
+      let span=document.createElement('span');
+      span.className='admin-act';
+      span.innerHTML=` <button onclick="adminWarnUser('${name}')">⚠️ Warn</button> <button onclick="adminBanUser('${name}')">🚫 Ban</button>`;
+      d.appendChild(span);
+    }
+  });
+},1500);
+</script>
 </body>
 </html>

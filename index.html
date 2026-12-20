@@ -1151,56 +1151,49 @@ setInterval(()=>{ mslAddAll(); mslAddEye(); }, 800);
 })();
 </script>
   <script>
-// === FIX V12 - Only Circle Creator + Admin can Change Picture ===
+// === FIX V13 - Exact Creator Match Only ===
 (function(){
-  function getCurrentUser(){
-    try{
-      var keys = ['msl_current','msl_session','msl_user','currentUser','msl_currentUser'];
-      for(var i=0;i<keys.length;i++){
-        var v = localStorage.getItem(keys[i]);
-        if(v){
-          var o = JSON.parse(v);
-          return (o.username || o.name || o.phone || o.email || o.id || o).toString().toLowerCase();
-        }
-      }
-      // Fallback: read "Hello, NAME" from top bar
-      var hello = document.body.innerText.match(/Hello,\s*([A-Za-z0-9_ ]+)/);
-      if(hello) return hello[1].trim().toLowerCase();
-    }catch(e){}
+  function cleanName(s){
+    return (s||'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
+  }
+  function getMe(){
+    // Read "Hello, KUNLE ONANEYE" from top bar - most reliable
+    var m = document.body.innerText.match(/Hello,\s*([A-Z ]+)/i);
+    if(m) return cleanName(m[1]);
     return 'guest';
   }
-
   function isAdmin(){
-    return localStorage.getItem('msl_isAdmin') === '1' || localStorage.getItem('isAdmin') === 'true' || getCurrentUser() === 'admin';
+    return localStorage.getItem('msl_isAdmin')==='1' || getMe()==='admin';
   }
-
-  function fixButtons(){
-    var me = getCurrentUser();
-    if(isAdmin()) return; // Admin sees everything
-
-    document.querySelectorAll('button, label, div, span').forEach(function(el){
-      var txt = (el.innerText || '').trim();
-      if(txt === '📷 Change Circle Picture' || txt === 'Change Circle Picture' || txt === '↩ Reset This Circle Picture' || txt === 'Reset This Circle Picture'){
-        // Find the circle card this button belongs to
-        var card = el.closest('div');
-        // Walk up to find a card that has creator name
-        var cardText = card ? card.parentElement.innerText || '' : '';
-        // If card does NOT contain "You" or your name, hide it
-        // Creator's card usually shows creator name - if your name is NOT in that card, hide
-        var isMyCircle = cardText.toLowerCase().includes(me) && me !== 'guest';
-        if(!isMyCircle){
-          el.style.display = 'none';
-        }
+  function fix(){
+    if(isAdmin()) return;
+    var me = getMe();
+    if(me==='guest') {
+      // Guest = hide ALL Change buttons, no exception
+      document.querySelectorAll('button').forEach(function(b){
+        if(b.innerText.includes('Change Circle Picture')) b.style.display='none';
+        if(b.innerText.includes('Reset This Circle Picture')) b.style.display='none';
+      });
+      return;
+    }
+    document.querySelectorAll('button').forEach(function(b){
+      if(!b.innerText.includes('Change Circle Picture') && !b.innerText.includes('Reset This Circle Picture')) return;
+      // Find "Admin: ONANEYE MUSILIU..." in this page
+      var pageText = document.body.innerText;
+      var adminMatch = pageText.match(/Admin:\s*([A-Z ]+)/i);
+      var adminName = adminMatch ? cleanName(adminMatch[1]) : '';
+      // EXACT match only - not "contains"
+      if(adminName !== me){
+        b.style.display='none';
+        b.style.visibility='hidden';
+      } else {
+        b.style.display='';
+        b.style.visibility='visible';
       }
     });
   }
-
-  // Run on load + every time circles re-render
-  setInterval(fixButtons, 800);
-  new MutationObserver(fixButtons).observe(document.body, {childList:true, subtree:true});
+  setInterval(fix, 500);
 })();
 </script>
-</body>
-</body>
 </body>
 </html>

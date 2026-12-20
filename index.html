@@ -1012,70 +1012,45 @@ document.addEventListener('click',e=>{let b=e.target.closest&&e.target.closest('
   setInterval(hideAdmin, 3000);
 })();
 </script>
-  <script>
-// === MYSURELINK ADMIN ACTIONS ===
-function getBanned(){ try{return JSON.parse(localStorage.getItem('msl_banned')||'[]')}catch(e){return[]} }
-function saveBanned(l){ localStorage.setItem('msl_banned', JSON.stringify(l)) }
-function getWarned(){ try{return JSON.parse(localStorage.getItem('msl_warned')||'[]')}catch(e){return[]} }
-function saveWarned(l){ localStorage.setItem('msl_warned', JSON.stringify(l)) }
-
-window.adminWarnUser = function(name){
-  let w=getWarned(); if(!w.includes(name)) w.push(name); saveWarned(w);
-  alert('⚠️ '+name+' has been WARNED. They will see a warning.');
-  location.reload();
+<script>
+// === MYSURELINK ADMIN ACTIONS V2 ===
+function mslGet(k){ try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]} }
+function mslSet(k,v){ localStorage.setItem(k, JSON.stringify(v)) }
+window.mslWarn=function(n){
+  let w=mslGet('msl_warned'); if(!w.includes(n)) w.push(n); mslSet('msl_warned',w);
+  alert('⚠️ '+n+' WARNED'); location.reload();
 }
-window.adminBanUser = function(name){
-  if(!confirm('Ban '+name+'? They will not be able to chat/post again.')) return;
-  let b=getBanned(); if(!b.includes(name)) b.push(name); saveBanned(b);
-  // Remove their chats
+window.mslBan=function(n){
+  if(!confirm('Ban '+n+'?')) return;
+  let b=mslGet('msl_banned'); if(!b.includes(n)) b.push(n); mslSet('msl_banned',b);
   try{
-    let logs=JSON.parse(localStorage.getItem('datingChatLog')||'[]');
-    logs=logs.filter(c=> !(JSON.stringify(c).includes(name)));
-    localStorage.setItem('datingChatLog', JSON.stringify(logs));
+    let logs=mslGet('datingChatLog');
+    logs=logs.filter(c=> !JSON.stringify(c).includes(n));
+    mslSet('datingChatLog',logs);
   }catch(e){}
-  alert('🚫 '+name+' BANNED and chats deleted.');
-  location.reload();
+  alert('🚫 '+n+' BANNED'); location.reload();
 }
-window.adminDeleteChat = function(idx){
-  if(!confirm('Delete this chat?')) return;
-  try{
-    let logs=JSON.parse(localStorage.getItem('datingChatLog')||'[]');
-    logs.splice(idx,1);
-    localStorage.setItem('datingChatLog', JSON.stringify(logs));
-  }catch(e){}
-  location.reload();
-}
-// Auto-insert warning when WhatsApp number / scam words appear
-window.checkScamMessage = function(text, chatBox){
-  let t=(text||'').toLowerCase();
-  let hasNumber = /\d{10,}/.test(text||'');
-  let hasScam = t.includes('whatsapp')||t.includes('send money')||t.includes('investment')||t.includes('otp')||t.includes('urgent');
-  if(hasNumber||hasScam){
-    let warn=document.createElement('div');
-    warn.style.cssText='background:#fff3cd;border:1px solid #ffcc00;padding:8px;border-radius:8px;margin:6px 0;font-size:13px';
-    warn.innerHTML='⚠️ <b>Warning from MySureLink Admin:</b> Never send money, share OTP or move to WhatsApp. Report this user if they ask for money.';
-    if(chatBox) chatBox.appendChild(warn);
-    return true;
-  }
-  return false;
-}
-// Add buttons to Admin Find Love Log automatically
 setInterval(()=>{
-  let admin=document.getElementById('adminPanel');
-  if(!admin||admin.style.display==='none') return;
-  document.querySelectorAll('#adminPanel [data-chat-idx]').forEach(()=>{});
-  // Inject buttons next to each log line if not already there
-  let logs=document.querySelectorAll('#adminPanel div');
-  logs.forEach((d)=>{
-    if(d.innerText && d.innerText.includes('->') && !d.querySelector('.admin-act')){
-      let name=d.innerText.split('->')[0].trim();
-      let span=document.createElement('span');
-      span.className='admin-act';
-      span.innerHTML=` <button onclick="adminWarnUser('${name}')">⚠️ Warn</button> <button onclick="adminBanUser('${name}')">🚫 Ban</button>`;
-      d.appendChild(span);
+  // Find every chat line with "->" on the page
+  document.querySelectorAll('div').forEach(d=>{
+    if(d.children.length>0) return;
+    if(d.innerText && d.innerText.includes('->') && d.innerText.includes('2026') && !d.querySelector('.msl-btn')){
+      let name=d.innerText.split('->')[0].trim().split('\n')[0];
+      // Clean name - take first 2 words only to avoid date
+      name=name.replace(/[^A-Za-z ]/g,'').trim();
+      let b1=document.createElement('button');
+      b1.className='msl-btn'; b1.textContent='⚠️ Warn';
+      b1.style.cssText='background:#ffcc00;border:none;padding:4px 8px;border-radius:6px;margin:2px';
+      b1.onclick=()=>mslWarn(name);
+      let b2=document.createElement('button');
+      b2.className='msl-btn'; b2.textContent='🚫 Ban';
+      b2.style.cssText='background:#ff4444;color:white;border:none;padding:4px 8px;border-radius:6px;margin:2px';
+      b2.onclick=()=>mslBan(name);
+      d.appendChild(document.createElement('br'));
+      d.appendChild(b1); d.appendChild(b2);
     }
   });
-},1500);
+},1000);
 </script>
 </body>
 </html>

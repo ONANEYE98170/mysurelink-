@@ -1012,45 +1012,56 @@ document.addEventListener('click',e=>{let b=e.target.closest&&e.target.closest('
   setInterval(hideAdmin, 3000);
 })();
 </script>
-<script>
-// === MYSURELINK ADMIN ACTIONS V2 ===
-function mslGet(k){ try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]} }
-function mslSet(k,v){ localStorage.setItem(k, JSON.stringify(v)) }
+  <script>
+// === MYSURELINK: ADMIN + EYE TOGGLE (MERGED) ===
 window.mslWarn=function(n){
-  let w=mslGet('msl_warned'); if(!w.includes(n)) w.push(n); mslSet('msl_warned',w);
+  let w=[]; try{w=JSON.parse(localStorage.getItem('msl_warned')||'[]')}catch(e){}
+  if(!w.includes(n)) w.push(n);
+  localStorage.setItem('msl_warned',JSON.stringify(w));
   alert('⚠️ '+n+' WARNED'); location.reload();
 }
 window.mslBan=function(n){
   if(!confirm('Ban '+n+'?')) return;
-  let b=mslGet('msl_banned'); if(!b.includes(n)) b.push(n); mslSet('msl_banned',b);
-  try{
-    let logs=mslGet('datingChatLog');
-    logs=logs.filter(c=> !JSON.stringify(c).includes(n));
-    mslSet('datingChatLog',logs);
-  }catch(e){}
+  let b=[]; try{b=JSON.parse(localStorage.getItem('msl_banned')||'[]')}catch(e){}
+  if(!b.includes(n)) b.push(n);
+  localStorage.setItem('msl_banned',JSON.stringify(b));
   alert('🚫 '+n+' BANNED'); location.reload();
 }
-setInterval(()=>{
-  // Find every chat line with "->" on the page
-  document.querySelectorAll('div').forEach(d=>{
-    if(d.children.length>0) return;
-    if(d.innerText && d.innerText.includes('->') && d.innerText.includes('2026') && !d.querySelector('.msl-btn')){
-      let name=d.innerText.split('->')[0].trim().split('\n')[0];
-      // Clean name - take first 2 words only to avoid date
-      name=name.replace(/[^A-Za-z ]/g,'').trim();
-      let b1=document.createElement('button');
-      b1.className='msl-btn'; b1.textContent='⚠️ Warn';
-      b1.style.cssText='background:#ffcc00;border:none;padding:4px 8px;border-radius:6px;margin:2px';
-      b1.onclick=()=>mslWarn(name);
-      let b2=document.createElement('button');
-      b2.className='msl-btn'; b2.textContent='🚫 Ban';
-      b2.style.cssText='background:#ff4444;color:white;border:none;padding:4px 8px;border-radius:6px;margin:2px';
-      b2.onclick=()=>mslBan(name);
-      d.appendChild(document.createElement('br'));
-      d.appendChild(b1); d.appendChild(b2);
-    }
+function mslAddButtons(){
+  document.querySelectorAll('div,p,li').forEach(d=>{
+    if(d.dataset.mslDone) return;
+    let t=d.innerText||'';
+    if(!t.includes('->') || t.length>500 || t.includes('Find Love Chat Log')) return;
+    if(d.querySelector('div')) return;
+    d.dataset.mslDone='1';
+    let name=t.split('->')[0].trim().split('\n').pop().trim().replace(/[^A-Za-z ]/g,'').trim().split(' ').slice(0,2).join(' ');
+    if(!name) return;
+    let wrap=document.createElement('div');
+    wrap.style.marginTop='4px';
+    wrap.innerHTML='<button onclick="mslWarn(\''+name+'\')" style="background:#ffcc00;border:none;padding:5px 10px;border-radius:6px;margin-right:5px">⚠️ Warn</button><button onclick="mslBan(\''+name+'\')" style="background:#ff4444;color:white;border:none;padding:5px 10px;border-radius:6px">🚫 Ban</button>';
+    d.appendChild(wrap);
   });
-},1000);
+}
+function mslAddEye(){
+  document.querySelectorAll('input').forEach(inp=>{
+    if(inp.dataset.eyeDone) return;
+    let type=(inp.type||'').toLowerCase(), name=(inp.name||'').toLowerCase(), id=(inp.id||'').toLowerCase(), ph=(inp.placeholder||'').toLowerCase();
+    if(!(type==='password' || name.includes('pass') || name.includes('pin') || id.includes('pass') || id.includes('pin') || ph.includes('pass') || ph.includes('pin') || ph.includes('code'))) return;
+    inp.dataset.eyeDone='1';
+    let wrap=document.createElement('div');
+    wrap.style.cssText='position:relative;display:block;width:100%';
+    inp.parentNode.insertBefore(wrap, inp);
+    wrap.appendChild(inp);
+    inp.style.paddingRight='42px'; inp.style.width='100%'; inp.style.boxSizing='border-box';
+    let eye=document.createElement('button');
+    eye.type='button'; eye.textContent='👁️';
+    eye.style.cssText='position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:18px;cursor:pointer;z-index:10';
+    eye.onclick=function(e){ e.preventDefault(); if(inp.type==='password'){ inp.type='text'; eye.textContent='🙈'; } else { inp.type='password'; eye.textContent='👁️'; } inp.focus(); };
+    wrap.appendChild(eye);
+  });
+}
+// One timer runs both - keeps file light
+setInterval(()=>{ mslAddButtons(); mslAddEye(); }, 800);
 </script>
 </body>
 </html>

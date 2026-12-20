@@ -1012,8 +1012,8 @@ document.addEventListener('click',e=>{let b=e.target.closest&&e.target.closest('
   setInterval(hideAdmin, 3000);
 })();
 </script>
-<script>
-// === MYSURELINK V9 - FIXED PLACEMENT + EYE ===
+  <script>
+// === MYSURELINK V10 - ADVERTS FIX + EYE ===
 window.mslWarn=function(n){ let w=[]; try{w=JSON.parse(localStorage.getItem('msl_warned')||'[]')}catch(e){} if(!w.includes(n)) w.push(n); localStorage.setItem('msl_warned',JSON.stringify(w)); alert('⚠️ '+n+' WARNED'); };
 window.mslBan=function(n){ if(!confirm('Ban '+n+'?')) return; let b=[]; try{b=JSON.parse(localStorage.getItem('msl_banned')||'[]')}catch(e){} if(!b.includes(n)) b.push(n); localStorage.setItem('msl_banned',JSON.stringify(b)); alert('🚫 '+n+' BANNED'); };
 window.mslDelete=function(el,n){ if(!confirm('Delete this?')) return; try{ el.remove(); }catch(e){} alert('🗑️ Deleted: '+n); };
@@ -1031,14 +1031,11 @@ function mslNameFrom(t){
   if(line.includes('→')) line=line.split('→')[0];
   else if(line.includes('->')) line=line.split('->')[0];
   let n=line.replace(/[^A-Za-z ]/g,'').trim().split(' ').slice(0,3).join(' ');
-  return n||'User';
+  return n||'Advert';
 }
 function mslProcessHeading(headingText, buttons){
-  // FIX: Only h2/h3/h4 - NEVER buttons or menu tiles
   let heading=null;
-  document.querySelectorAll('h2,h3,h4').forEach(e=>{
-    if((e.innerText||'').includes(headingText)) heading=e;
-  });
+  document.querySelectorAll('h2,h3,h4').forEach(e=>{ if((e.innerText||'').includes(headingText)) heading=e; });
   if(!heading) return;
   let container=heading.parentElement; if(!container) return;
   Array.from(container.children).forEach(child=>{
@@ -1047,7 +1044,6 @@ function mslProcessHeading(headingText, buttons){
     if(child.dataset && child.dataset.mslDone) return;
     let t=(child.innerText||'').trim();
     if(t.length<3 || t.length>1500) return;
-    // Skip the admin menu grid itself
     if(t.includes('Log Out Admin') && t.includes('Overview')) return;
     if(child.dataset) child.dataset.mslDone='1';
     let name=mslNameFrom(t);
@@ -1055,8 +1051,7 @@ function mslProcessHeading(headingText, buttons){
       let low=t.toLowerCase();
       let hasWhats = low.includes('whatsapp') || /\d{10,}/.test(t) || low.includes('send money') || low.includes('otp') || low.includes('investment');
       if(hasWhats && !child.querySelector('.msl-scam')){
-        let w=document.createElement('div');
-        w.className='msl-scam';
+        let w=document.createElement('div'); w.className='msl-scam';
         w.style.cssText='background:#fff3cd;border:1px solid #ffcc00;padding:8px;border-radius:8px;margin:6px 0;font-size:13px';
         w.innerHTML='⚠️ <b>Admin Warning:</b> WhatsApp number / scam detected in this chat. Do not send money or OTP.';
         child.appendChild(w);
@@ -1069,12 +1064,54 @@ function mslProcessHeading(headingText, buttons){
     child.appendChild(wrap);
   });
 }
+// FIX FOR ADVERTS: All Adverts is one block, split by "By:"
+function mslProcessAdverts(){
+  let heading=null;
+  document.querySelectorAll('h2,h3,h4').forEach(e=>{ if((e.innerText||'').includes('All Adverts')) heading=e; });
+  if(!heading) return;
+  let container=heading.parentElement; if(!container) return;
+  // Find all elements that look like an advert - contains "By:"
+  let candidates=[];
+  container.querySelectorAll('div,p').forEach(el=>{
+    let t=(el.innerText||'').trim();
+    if(t.includes('By:') && t.length>20 && t.length<600 && !el.querySelector('.msl-btn')){
+      // Only take smallest ones - not parents that contain other adverts
+      if(el.querySelector('div')) return;
+      candidates.push(el);
+    }
+  });
+  // Fallback: if no small blocks, use the whole container children
+  if(candidates.length===0){
+    Array.from(container.children).forEach(ch=>{
+      if(ch!==heading && !ch.querySelector('.msl-btn')){
+        let wrap=document.createElement('div');
+        wrap.style.cssText='margin-top:6px;display:flex;gap:4px;flex-wrap:wrap';
+        wrap.appendChild(mslBtn('🗑️ Delete','#666','del','Advert',ch));
+        wrap.appendChild(mslBtn('⏸️ Suspend','#ff8800','suspend','Advert',ch));
+        ch.appendChild(wrap);
+      }
+    });
+    return;
+  }
+  candidates.forEach(el=>{
+    if(el.dataset.mslDone) return; el.dataset.mslDone='1';
+    let t=el.innerText||'';
+    let byPart=t.split('By:')[1]||'Advert';
+    let name=byPart.replace(/[^A-Za-z ]/g,'').trim().split(' ').slice(0,3).join(' ')||'Advert';
+    let wrap=document.createElement('div');
+    wrap.style.cssText='margin-top:6px;display:flex;gap:4px;flex-wrap:wrap;border-top:1px dashed #666;padding-top:4px';
+    wrap.appendChild(mslBtn('🗑️ Delete','#666','del',name,el));
+    wrap.appendChild(mslBtn('⏸️ Suspend','#ff8800','suspend',name,el));
+    wrap.appendChild(mslBtn('⚠️ Warn','#ffcc00','warn',name,el));
+    el.appendChild(wrap);
+  });
+}
 function mslAddAll(){
   mslProcessHeading('Find Love Chat Log', [{label:'⚠️ Warn',color:'#ffcc00',fn:'warn'},{label:'🚫 Ban',color:'#ff4444',fn:'ban'}]);
   mslProcessHeading('Feed Posts', [{label:'🗑️ Delete',color:'#666',fn:'del'},{label:'⚠️ Warn',color:'#ffcc00',fn:'warn'},{label:'🚫 Ban',color:'#ff4444',fn:'ban'}]);
   mslProcessHeading('Find Love Profiles', [{label:'⚠️ Warn',color:'#ffcc00',fn:'warn'},{label:'🗑️ Delete',color:'#666',fn:'del'},{label:'🚫 Ban',color:'#ff4444',fn:'ban'}]);
   mslProcessHeading('Circles', [{label:'🗑️ Delete Circle',color:'#666',fn:'del'},{label:'🔇 Mute Member',color:'#ff8800',fn:'mute'},{label:'🚫 Ban from Circle',color:'#ff4444',fn:'ban'}]);
-  mslProcessHeading('Adverts', [{label:'🗑️ Delete',color:'#666',fn:'del'},{label:'⏸️ Suspend',color:'#ff8800',fn:'suspend'}]);
+  mslProcessAdverts();
   mslProcessHeading('Ambassador', [{label:'🗑️ Delete',color:'#666',fn:'del'},{label:'⏸️ Suspend',color:'#ff8800',fn:'suspend'}]);
   mslProcessHeading('Reports', [{label:'⚠️ Warn',color:'#ffcc00',fn:'warn'},{label:'🚫 Ban',color:'#ff4444',fn:'ban'}]);
 }

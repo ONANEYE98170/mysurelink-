@@ -1013,13 +1013,13 @@ document.addEventListener('click',e=>{let b=e.target.closest&&e.target.closest('
 })();
 </script>
   <script>
-// === MYSURELINK V6 - HEADING METHOD ===
+// === MYSURELINK V7 - FIXED ARROW ===
 window.mslWarn=function(n){ alert('⚠️ '+n+' WARNED'); };
 window.mslBan=function(n){ if(!confirm('Ban '+n+'?')) return; alert('🚫 '+n+' BANNED'); };
 function mslAddButtons(){
   let heading=null;
   document.querySelectorAll('h3,h2,h4,div,b,strong').forEach(e=>{
-    if((e.innerText||'').trim()==='Find Love Chat Log') heading=e;
+    if((e.innerText||'').includes('Find Love Chat Log')) heading=e;
   });
   if(!heading) return;
   let container=heading.parentElement;
@@ -1028,10 +1028,12 @@ function mslAddButtons(){
     if(child===heading) return;
     if(child.dataset && child.dataset.mslDone) return;
     let t=(child.innerText||'').trim();
-    if(!t.includes('->')) return;
+    // FIX: check for BOTH arrows -> and →
+    if(!(t.includes('->') || t.includes('→'))) return;
     if(child.dataset) child.dataset.mslDone='1';
     let firstLine=t.split('\n')[0];
-    let name=firstLine.split('->')[0].trim().replace(/[^A-Za-z ]/g,'').trim().split(' ').slice(0,2).join(' ')||'User';
+    let parts=firstLine.split('->').length>1 ? firstLine.split('->') : firstLine.split('→');
+    let name=parts[0].trim().replace(/[^A-Za-z ]/g,'').trim().split(' ').slice(0,2).join(' ')||'User';
     if(child.querySelector('.msl-btn')) return;
     let wrap=document.createElement('div');
     wrap.style.cssText='margin-top:6px;display:flex;gap:6px;flex-wrap:wrap';

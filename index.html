@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MySureLink</title>
@@ -61,6 +62,11 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #E9D5FF;border-ra
 </style>
 </head>
 <body>
+  <script>
+const SUPABASE_URL = 'https://ijmczdqgdmhkwgqxgyu.supabase.co';
+const SUPABASE_KEY = 'PASTE_YOUR_sb_publishable_KEY_HERE';
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+</script>
 <header><div class="logo-wrap"><img id="headerPic" src="logo.jpg" alt="Logo"><b>MySureLink</b></div><div style="display:flex;align-items:center;gap:8px"><span id="userLabel" style="font-size:13px">Guest</span><button onclick="logoutUser()" style="background:#fff;color:#DC2626;border:0;padding:7px 11px;border-radius:999px;font-weight:800;cursor:pointer">Logout</button></div></header>
 <nav><button onclick="show('feed')" id="b-feed" class="active">Feed</button><button onclick="show('circles')" id="b-circles">Circles 🟣</button><button onclick="show('chat')" id="b-chat">Chat 🔒</button><button onclick="show('dating')" id="b-dating">Find Love ❤️ FREE</button><button onclick="show('saved')" id="b-saved">Saved 🔖</button><button onclick="show('ambassador')" id="b-ambassador">Ambassadors 🏆</button><button onclick="show('advertise')" id="b-advertise">Advertise 📢</button><button onclick="show('invite')" id="b-invite">Invite Friends</button><button onclick="show('profile')" id="b-profile">Profile</button><button onclick="show('admin')" id="b-admin">Admin 👑</button></nav>
 <main>

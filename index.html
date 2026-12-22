@@ -1263,8 +1263,8 @@ setInterval(()=>{ mslAddAll(); mslAddEye(); }, 800);
     var b=(document.getElementById('adBiz')||{}).value||''; var t=(document.getElementById('adText')||{}).value||''; var ty=(document.getElementById('adType')||{}).value||''; var ph=(document.getElementById('adPhone')||{}).value||'';
     if(!b||!t){ alert('Enter Business Name and what you sell'); return; }
     var ad={title:'📢 '+ty+' - '+b,text:t,biz:b,phone:ph,img:(typeof adPic!=='undefined'?adPic:''),by:(typeof user!=='undefined'?user:'Guest'),byEmail:getEmail(),date:new Date().toLocaleString()};
-    if(isAdmin()){ var live=JSON.parse(localStorage.getItem('msl_ads')||'[]'); live.unshift(ad); localStorage.setItem('msl_ads',JSON.stringify(live)); try{ if(typeof myAds!=='undefined') myAds.unshift(ad); }catch(e){} alert('✅ Advert PUBLISHED! Now LIVE!'); show('feed'); return; }
-    pendingAds.unshift(ad); savePending(); renderPending(); alert('⏳ Submitted for approval! NOT live yet.'); };
+if(isAdmin()){supabase.from('adverts').insert([{title:ad.title,description:ad.text,price:0,phone:ad.phone,image_url:ad.img,status:'approved'}]).then(function(res){if(res.error){alert('Error: '+res.error.message)}else{alert('✅ Advert PUBLISHED! Now LIVE!');show('feed');}});return;}
+supabase.from('adverts').insert([{title:ad.title,description:ad.text,price:0,phone:ad.phone,image_url:ad.img,status:'pending'}]).then(function(res){if(res.error){alert('Error: '+res.error.message)}else{alert('⏳ Submitted for approval! NOT live yet.');savePending();renderPending();}});
   window.publishOld=function(){
     var b=(document.getElementById('adBizOld')||{}).value||''; var w=(document.getElementById('adTextOld')||{}).value||'';
     if(!b||!w){ alert('Fill Business Name and What do you sell'); return; }

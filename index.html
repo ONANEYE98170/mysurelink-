@@ -388,15 +388,11 @@ updateUI();show('feed');
     }
   };
   // Wrap original show() so Guest cannot escape login
-  let oldShow = window.show;
-  window.show = function(id){
-    if(getUser()==='Guest' && id!=='profile'){
-      alert('Please Login or Create Account first 💜');
-      id = 'profile';
-    }
-    if(oldShow) return oldShow(id);
-    enforceAuth();
-  };
+let oldShow = window.show;
+window.show = function(id){
+  if(oldShow) return oldShow(id);
+  enforceAuth();
+};
   // Wrap login() so after login, Logout appears + Feed shows
   let oldLogin = window.login;
   window.login = function(){

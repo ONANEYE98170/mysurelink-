@@ -366,17 +366,12 @@ updateUI();show('feed');
     let nav = document.querySelector('nav');
     if(nav) nav.style.display = isLogged ? 'flex' : 'none';
 
-    // If Guest: force to Profile / Login, hide everything else
-    if(!isLogged){
-      document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
-      let prof = document.getElementById('profile');
-      if(prof) prof.classList.remove('hidden');
-      let loginCard = document.getElementById('loginCard');
-      if(loginCard) loginCard.style.display = 'block';
-      let loggedInCard = document.getElementById('loggedInCard');
-      if(loggedInCard) loggedInCard.style.display = 'none';
-      let joinCard = document.getElementById('joinCard');
-      if(joinCard) joinCard.style.display = 'none';
+// If Guest: allow browsing, don't force to Profile
+if(!isLogged){
+  let prof = document.getElementById('profile');
+  if(prof) prof.classList.remove('active');
+  let feed = document.getElementById('feed');
+  if(feed) feed.classList.add('active');
     } else {
       // Logged in: show Feed, hide login
       let loginCard = document.getElementById('loginCard');

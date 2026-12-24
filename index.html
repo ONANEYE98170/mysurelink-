@@ -1262,5 +1262,26 @@ supabase.from('adverts').insert([{title:ad.title,description:ad.text,price:0,pho
     pendingAds.unshift({title:'📢 '+b,text:w,biz:b,phone:'',img:'',by:(typeof user!=='undefined'?user:'Guest'),byEmail:getEmail(),date:new Date().toLocaleString()}); savePending(); renderPending(); alert('⏳ Submitted for approval! NOT live yet.'); var p2=document.getElementById('advertPopup'); if(p2) p2.remove(); };
 })();
 </script>
+  <script>
+// FINAL NAV FIX - delegation, survives cloning
+document.addEventListener('click', function(e){
+  var b = e.target.closest('button');
+  if(!b) return;
+  var t = (b.textContent || '').toLowerCase();
+  var map = {
+    'feed':'feed','circles':'circles','chat':'chat',
+    'find love':'dating','saved':'saved','ambassador':'ambassador',
+    'advertise':'advertise','advert':'advertise','invite':'invite',
+    'profile':'profile','admin':'admin','news':'news'
+  };
+  for(var k in map){
+    if(t.indexOf(k) !== -1){
+      if(typeof show === 'function') show(map[k]);
+      else if(typeof window.show === 'function') window.show(map[k]);
+      return;
+    }
+  }
+}, true);
+</script>
 </body>  
 </html>

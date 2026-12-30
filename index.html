@@ -1,140 +1,51 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MySureLink - CONNECT • PROTECT • SUCCEED</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f2f2f2}
-header{background:#111;color:#fff;padding:12px;display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:10;flex-wrap:wrap}
-.logo{color:#FFD700;font-weight:900;font-size:22px}
-header a{color:#fff;text-decoration:none;font-size:14px}
-header input{flex:1;min-width:120px;padding:8px;border-radius:20px;border:0}
-.btn{background:#FFD700;border:0;padding:8px 12px;border-radius:20px;font-weight:700;cursor:pointer}
-.card{background:#fff;margin:12px;padding:14px;border-radius:12px}
-.row{display:flex;gap:12px;overflow-x:auto;padding:6px 0}
-.member,.circle{min-width:110px;text-align:center;background:#fff;border-radius:12px;padding:10px}
-.member img,.circle img{width:80px;height:80px;border-radius:50%;object-fit:cover;background:#ddd}
-.member b{display:block;font-size:13px}.member small{color:#666}
-.member button{display:block;width:100%;margin-top:4px;padding:5px;border:0;border-radius:8px;background:#eee;cursor:pointer}
-.pinned{background:#FFD700;text-align:center;font-weight:800;padding:14px;border-radius:12px;margin:12px}
-textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #ddd}
-footer{background:#111;color:#fff;padding:20px;text-align:center;margin-top:20px}
-footer button{margin:6px;padding:10px 14px;border-radius:20px;border:0;background:#FFD700;font-weight:700;cursor:pointer}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:16px}
-.modal>div{background:#fff;width:100%;max-width:420px;padding:16px;border-radius:12px}
-.modal input{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
-.eye{position:relative}.eye span{position:absolute;right:10px;top:14px;cursor:pointer}
-</style></head>
-<body>
-<header>
-<div class="logo">MySureLink</div>
-<a href="index.html">Home</a><a href="#" onclick="goProfile()">Profile</a>
-<a href="find-love.html">Find Love</a><a href="advertise.html">Advertise</a>
-<a href="news.html">News</a><a href="admin.html">Admin</a>
-<input id="search" placeholder="Search Feed & Circles, Chat, News...">
-<span id="userLabel">Guest</span>
-<button class="btn" onclick="openModal('authModal')">Login / Create Account</button>
-<button class="btn" onclick="logout()">Logout</button>
-</header>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>MySureLink</title>
+<style>body{margin:0;font-family:Arial;background:#f5f0ff}header{background:#6a0dad;color:#fff;padding:12px;display:flex;align-items:center;gap:10px}.logo-img{width:52px;height:52px;border-radius:50%;object-fit:cover}nav{background:#fff;padding:10px;text-align:center;position:sticky;top:0}nav button{border:0;background:none;color:#6a0dad;font-weight:bold;margin:0 6px;padding:8px;cursor:pointer}nav button.active{background:#6a0dad;color:#fff;border-radius:20px}.page{display:none}.page.active{display:block}.box{margin:12px;background:#fff;padding:14px;border-radius:12px}.warn{background:#fff3cd;border:2px solid #ff9800}.scam{background:#ffe0e0;border:2px solid red}input,textarea,select{width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #ccc;box-sizing:border-box}button.btn{background:#6a0dad;color:#fff;border:0;padding:11px;border-radius:8px;width:100%;margin-top:5px}.cat{padding:5px 10px;background:#eee;border-radius:20px;display:inline-block;margin:3px;cursor:pointer}.cat.active{background:#6a0dad;color:#fff}.ad{border:1px solid #ddd;padding:10px;border-radius:10px;margin:6px 0}</style></head>
+<body><header><img class="logo-img" src="logo.png"><div><b>MySureLink</b><br><small>CONNECT • PROTECT • SUCCEED</small></div></header>
+<nav><button onclick="show('home',this)" class="active">HOME</button><button onclick="show('love',this)">FIND LOVE</button><button onclick="show('news',this)">NEWS</button><button onclick="show('adv',this)">ADVERTISE</button><button onclick="show('admin',this)">ADMIN</button></nav>
 
-<div class="card"><b>Members — Socially Related</b><div class="row" id="membersRow"></div></div>
-<div class="card"><b>Circles & Pages</b><div class="row" id="circlesRow"></div></div>
-<div class="pinned">📌 PINNED ADVERT — Your Advert Here • Advertise on MySureLink</div>
+<!-- HOME -->
+<div id="home" class="page active"><div class="box"><h2>Welcome to MySureLink</h2><p>Connect safely. Verify people. Stay informed.</p></div><div class="box"><h3>🔥 Live Adverts</h3><div id="homeAds"></div></div><div class="box"><h3>📰 Latest News</h3><div id="homeNews"></div></div></div>
 
-<div class="card">
-<h3>Create Post</h3>
-<textarea id="postText" rows="3" placeholder="What's on your mind?"></textarea><br><br>
-<label>Font size <select id="fsize"><option>normal</option><option>large</option><option>small</option></select></label>
-<label>Font colour <input type="color" id="fcolor" value="#000000"></label>
-<label>Background <input type="color" id="bgcolor" value="#ffffff"></label><br><br>
-<button class="btn" onclick="createPost()">Post</button>
-<p style="font-size:12px;color:#666">Public posts visible to non-members. Private posts need login. Feed posts disappear after 24 hours.</p>
-</div>
+<!-- FIND LOVE -->
+<div id="love" class="page"><div class="box warn"><b>⚠️ WARNING - READ BEFORE YOU CHAT:</b><br>Never send money to anyone you meet online. Do not share bank codes, OTP or passwords. Verify their real name, photo and address first. Meet only in public places. If someone pressures you for money, gifts or urgent help, stop and report them immediately as a possible scam.</div>
+<div class="box"><h3>Find Love</h3><input id="pName" placeholder="Your Name"><input id="pAge" placeholder="Age"><input id="pLoc" placeholder="Location"><textarea id="pAbout" placeholder="About you"></textarea><button class="btn" onclick="addProfile()">Create Profile</button><div id="profiles"></div></div>
+<div class="box scam"><h3>🚨 Scam Alert / Report</h3><input id="sName" placeholder="Scammer name / username"><textarea id="sDet" placeholder="What happened?"></textarea><button class="btn" onclick="reportScam()">Report Scam</button><div id="scams"></div></div>
+<div class="box"><h3>📍 Address Verification</h3><input id="vName" placeholder="Person name"><input id="vAddr" placeholder="Address they gave you"><button class="btn" onclick="verifyAddr()">Request Verification</button><p id="vMsg"></p></div></div>
 
-<div id="feed"></div>
+<!-- NEWS -->
+<div id="news" class="page"><div class="box"><h3>Post News</h3><input id="nTitle" placeholder="News Title"><textarea id="nBody" placeholder="Write news here..." rows="6"></textarea><select id="nCat"><option>General</option><option>Sports</option><option>Politics</option><option>Entertainment</option><option>Business</option><option>Scam Alert</option></select><button class="btn" onclick="postNews()">Publish News</button></div>
+<div class="box"><b>Categories:</b><br><span class="cat active" onclick="filterNews('All',this)">All</span><span class="cat" onclick="filterNews('General',this)">General</span><span class="cat" onclick="filterNews('Sports',this)">Sports</span><span class="cat" onclick="filterNews('Politics',this)">Politics</span><span class="cat" onclick="filterNews('Entertainment',this)">Entertainment</span><span class="cat" onclick="filterNews('Business',this)">Business</span><span class="cat" onclick="filterNews('Scam Alert',this)">Scam Alert</span></div><div id="newsList"></div></div>
 
-<footer>
-<p>About Us | Privacy Policy | Terms | Contact Us</p>
-<button onclick="openModal('complaintModal')">ANY COMPLAINT?</button>
-<button onclick="openModal('serveModal')">HOW CAN WE SERVE YOU BETTER</button>
-<p>MySureLink © 2026 • CONNECT • PROTECT • SUCCEED</p>
-</footer>
+<!-- ADVERTISE -->
+<div id="adv" class="page"><div class="box"><h3>Place Your Advert</h3><p>Submit → Admin Review → Go Live</p><input id="aTitle" placeholder="Advert Title"><textarea id="aDesc" placeholder="Describe your business"></textarea><input id="aPhone" placeholder="WhatsApp / Phone"><input id="aPrice" placeholder="Price e.g. ₦5000"><select id="aWhere"><option value="ALL">Show on ALL</option><option value="HOME">HOME only</option><option value="FIND LOVE">FIND LOVE only</option><option value="NEWS">NEWS only</option></select><button class="btn" onclick="submitAd()">Submit for Review</button><p id="aMsg"></p></div><div class="box"><h3>Live Adverts</h3><div id="adsList"></div></div></div>
 
-<!-- AUTH -->
-<div class="modal" id="authModal"><div>
-<h3>Create Account / Login</h3>
-<input id="username" placeholder="Username (Name 1)">
-<input id="fullname" placeholder="Full Name (Name 2)">
-<input id="email" placeholder="Email Address *required">
-<input id="whatsapp" placeholder="Phone / WhatsApp Number *required">
-<div class="eye"><input id="password" type="password" placeholder="Create Password"><span onclick="togglePw()">👁</span></div>
-<input id="pic" placeholder="Profile Picture URL (optional)">
-<button class="btn" onclick="signup()">Create Account</button>
-<button class="btn" onclick="login()">Login</button>
-<p><a href="#" onclick="forgot()">Forgot Password?</a></p>
-<button onclick="closeModal('authModal')">Close</button>
-<p id="authMsg" style="color:red"></p>
-</div></div>
-
-<!-- COMPLAINT -->
-<div class="modal" id="complaintModal"><div>
-<h3>ANY COMPLAINT?</h3><textarea id="complaintText" rows="4" placeholder="Type your complaint..."></textarea>
-<button class="btn" onclick="sendComplaint()">Submit Complaint</button>
-<button onclick="closeModal('complaintModal')">Close</button></div></div>
-
-<!-- SERVE BETTER -->
-<div class="modal" id="serveModal"><div>
-<h3>HOW CAN WE SERVE YOU BETTER</h3><textarea id="serveText" rows="4" placeholder="Your observation / recommendation..."></textarea>
-<button class="btn" onclick="sendObservation()">Submit</button>
-<button onclick="closeModal('serveModal')">Close</button></div></div>
+<!-- ADMIN -->
+<div id="admin" class="page"><div class="box" id="loginBox"><h3>Admin Login</h3><input id="pass" type="password" placeholder="Password"><button class="btn" onclick="login()">Login</button><p>Default: <b>admin123</b></p></div><div id="panel" style="display:none"><div class="box"><h3>Pending Adverts</h3><div id="pending"></div></div><div class="box"><h3>🔍 Search Scam Reports</h3><input id="search" placeholder="Search name..." oninput="render()"><div id="adminScams"></div></div><div class="box"><h3>News / Observations</h3><div id="adminNews"></div></div></div></div>
 
 <script>
-const SUPABASE_URL="PASTE_YOUR_SUPABASE_URL";
-const SUPABASE_KEY="PASTE_YOUR_ANON_PUBLIC_KEY";
-const supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentUser=JSON.parse(sessionStorage.getItem('msl_user')||'null');
-function openModal(id){document.getElementById(id).style.display='flex'}
-function closeModal(id){document.getElementById(id).style.display='none'}
-function togglePw(){let p=document.getElementById('password');p.type=p.type==='password'?'text':'password'}
-function updateLabel(){document.getElementById('userLabel').innerText=currentUser?currentUser.username:'Guest'}
-async function hash(t){let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}
-async function signup(){
- let u=username.value.trim(),f=fullname.value.trim(),e=email.value.trim(),w=whatsapp.value.trim(),p=password.value;
- if(!u||!f||!e||!w||!p) return authMsg.innerText='Fill Username, Full Name, Email AND WhatsApp + Password';
- let h=await hash(p);
- let {data,error}=await supabaseClient.from('users').insert([{username:u,full_name:f,email:e,whatsapp:w,password_hash:h,profile_pic:pic.value}]).select().single();
- if(error) return authMsg.innerText=error.message;
- currentUser=data;sessionStorage.setItem('msl_user',JSON.stringify(data));updateLabel();closeModal('authModal');alert('Account created! You can now logout and login again on any phone.');loadAll();
-}
-async function login(){
- let e=email.value.trim(),w=whatsapp.value.trim(),p=password.value;let h=await hash(p);
- let {data,error}=await supabaseClient.from('users').select('*').or(`email.eq.${e},whatsapp.eq.${w}`).eq('password_hash',h).maybeSingle();
- if(!data) return authMsg.innerText='Account not found or wrong password. Check Email/WhatsApp + Password.';
- currentUser=data;sessionStorage.setItem('msl_user',JSON.stringify(data));updateLabel();closeModal('authModal');loadAll();
-}
-function logout(){sessionStorage.removeItem('msl_user');currentUser=null;updateLabel();alert('Logged out. Your account is still saved in the cloud. Login again anytime.')}
-function forgot(){alert('Password Reset: Please use your Email / WhatsApp on file. Reset link will be sent. (Supabase Auth reset to be enabled in Admin)')}
-function goProfile(){if(!currentUser) return openModal('authModal');alert('Profile: '+currentUser.full_name+' - Privacy settings coming in profile.html')}
-async function createPost(){
- if(!currentUser) return openModal('authModal');
- let {error}=await supabaseClient.from('posts').insert([{user_id:currentUser.id,content:postText.value,font_size:fsize.value,font_color:fcolor.value,bg_color:bgcolor.value}]);
- if(error) return alert(error.message); postText.value=''; loadFeed();
-}
-async function loadFeed(){
- let {data}=await supabaseClient.from('posts').select('*,users(username)').order('created_at',{ascending:false}).limit(20);
- feed.innerHTML=(data||[]).filter(p=>{let age=(Date.now()-new Date(p.created_at))/3600000;return age<24}).map(p=>`<div class="card" style="background:${p.bg_color};color:${p.font_color};font-size:${p.font_size==='large'?'20px':p.font_size==='small'?'13px':'16px'}"><b>@${p.users?.username||'user'}</b><p>${p.content||''}</p><button>Like</button> <button>Comment</button> <button>Save</button> <button>Follow</button></div>`).join('')||'<div class="card">No posts yet. Be the first to post!</div>';
-}
-async function loadMembers(){
- let {data}=await supabaseClient.from('users').select('*').limit(20);
- membersRow.innerHTML=(data||[]).map(m=>`<div class="member"><img src="${m.profile_pic||''}"><b>${m.username}</b><small>100 friends</small><button onclick="alert('Chat with ${m.username}')">Chat</button><button>Send Friend Request</button><button>Profile</button></div>`).join('')||'No members yet';
-}
-async function loadCircles(){
- let {data}=await supabaseClient.from('circles').select('*').limit(20);
- circlesRow.innerHTML=(data||[]).map(c=>`<div class="circle"><img src="${c.photo||''}"><b>${c.name}</b><small>Members</small><button class="btn" onclick="joinCircle('${c.id}')">JOIN</button></div>`).join('')||'<div class="circle"><b>Sample Circle</b><br><button class="btn">JOIN</button></div>';
-}
-async function joinCircle(id){if(!currentUser) return openModal('authModal');await supabaseClient.from('circle_members').insert([{circle_id:id,user_id:currentUser.id,status:'pending'}]);alert('Join request sent to Circle creator for approval.')}
-async function sendComplaint(){let {error}=await supabaseClient.from('complaints').insert([{user_id:currentUser?.id||null,message:complaintText.value}]);if(error) return alert(error.message);alert('Complaint submitted to Admin.');closeModal('complaintModal')}
-async function sendObservation(){let {error}=await supabaseClient.from('observations').insert([{user_id:currentUser?.id||null,message:serveText.value}]);if(error) return alert(error.message);alert('Thank you! Observation sent.');closeModal('serveModal')}
-function loadAll(){updateLabel();loadFeed();loadMembers();loadCircles()}
-loadAll();
+let cur='All';
+function show(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));el.classList.add('active');render()}
+function get(k){return JSON.parse(localStorage.getItem(k)||'[]')}function set(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function addProfile(){let n=pName.value,a=pAge.value,l=pLoc.value,ab=pAbout.value;if(!n)return alert('Enter name');let p=get('msl_profiles');p.unshift({name:n,age:a,loc:l,about:ab});set('msl_profiles',p);render()}
+function reportScam(){if(!sName.value||!sDet.value)return alert('Fill both');let s=get('msl_scams');s.unshift({name:sName.value,details:sDet.value});set('msl_scams',s);render()}
+function verifyAddr(){vMsg.innerText='Verification request sent. We will check this address.'}
+function postNews(){if(!nTitle.value||!nBody.value)return alert('Fill title & body');let n=get('msl_news');n.unshift({title:nTitle.value,body:nBody.value,cat:nCat.value,date:new Date().toLocaleString()});set('msl_news',n);nTitle.value='';nBody.value='';render()}
+function filterNews(c,el){cur=c;document.querySelectorAll('.cat').forEach(e=>e.classList.remove('active'));el.classList.add('active');render()}
+function shareNews(i){let link=location.href.split('#')[0]+'#news'+i;if(navigator.share)navigator.share({title:'MySureLink News',url:link});else alert(link)}
+function submitAd(){if(!aTitle.value||!aDesc.value||!aPhone.value)return alert('Fill title, desc, phone');let a=get('msl_ads');a.unshift({title:aTitle.value,desc:aDesc.value,phone:aPhone.value,price:aPrice.value,where:aWhere.value,status:'pending'});set('msl_ads',a);aMsg.innerText='Submitted! Waiting for Admin Review.';render()}
+function login(){if(pass.value==='admin123'){loginBox.style.display='none';panel.style.display='block';render()}else alert('Wrong password')}
+function approveAd(t){let a=get('msl_ads');let f=a.find(x=>x.title===t);if(f)f.status='approved';set('msl_ads',a);render()}
+function deleteAd(t){set('msl_ads',get('msl_ads').filter(x=>x.title!==t));render()}
+function deleteScam(i){let s=get('msl_scams');s.splice(i,1);set('msl_scams',s);render()}
+function deleteNews(i){let n=get('msl_news');n.splice(i,1);set('msl_news',n);render()}
+function render(){
+let p=get('msl_profiles');profiles.innerHTML=p.length?p.map(x=>`<div class="ad"><b>${x.name}, ${x.age}</b> - ${x.loc}<br>${x.about}</div>`).join(''):'No profiles yet.';
+let s=get('msl_scams');scams.innerHTML=s.length?s.map(x=>`<p>⚠️ <b>${x.name}</b>: ${x.details}</p>`).join(''):'No reports yet.';
+let n=get('msl_news');let fn=cur==='All'?n:n.filter(x=>x.cat===cur);newsList.innerHTML=fn.length?fn.map((x,i)=>`<div class="box"><small>${x.cat} • ${x.date}</small><h3>${x.title}</h3><p>${x.body}</p><button class="btn" onclick="shareNews(${i})">Share Link</button></div>`).join(''):'<div class="box">No news yet.</div>';
+let a=get('msl_ads').filter(x=>x.status==='approved');adsList.innerHTML=a.length?a.map(x=>`<div class="ad"><b>${x.title}</b> - ${x.price}<br>${x.desc}<br>📞 ${x.phone}<br><small>Shows on: ${x.where}</small></div>`).join(''):'No live adverts yet.';
+homeAds.innerHTML=adsList.innerHTML;homeNews.innerHTML=n.slice(0,3).map(x=>`<p><b>${x.title}</b> - ${x.cat}</p>`).join('')||'No news yet.';
+let pend=get('msl_ads').filter(x=>x.status==='pending');pending.innerHTML=pend.length?pend.map(x=>`<div class="ad"><b>${x.title}</b> - ${x.where}<br>${x.desc}<br>${x.phone}<br><button onclick="approveAd('${x.title}')">Approve - Go Live</button> <button onclick="deleteAd('${x.title}')">Delete</button></div>`).join(''):'No pending';
+let q=(search?search.value:'').toLowerCase();let fs=s.filter(x=>x.name.toLowerCase().includes(q));adminScams.innerHTML=fs.map((x,i)=>`<p><b>${x.name}</b>: ${x.details} <button onclick="deleteScam(${i})">Delete when done</button></p>`).join('')||'No reports';
+adminNews.innerHTML=n.map((x,i)=>`<p><b>${x.title}</b> - ${x.cat} <button onclick="deleteNews(${i})">Delete</button></p>`).join('')||'No news';
+}render()
 </script></body></html>

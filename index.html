@@ -1,9 +1,9 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>MySureLink</title>
 <style>*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#fff;overflow-x:hidden}
-/* HEADER - Short, Stars still feature */
+/* HEADER - Short, Stars only, white bottom cropped out */
 .header-wrap{padding:5px;background:linear-gradient(90deg,red,orange,yellow,green,blue,indigo,violet);border-radius:12px;margin:4px;width:calc(100% - 8px)}
 .header-wrap2{padding:4px;background:linear-gradient(180deg,red,orange,yellow,green,blue,indigo,violet);border-radius:9px}
-header{background-image:url('header-bg.jpg');background-color:#8a00d4;background-size:100% 100%;background-position:center;background-repeat:no-repeat;padding:8px 8px;display:flex;align-items:center;gap:8px;border-radius:7px;min-height:68px;width:100%}
+header{background-image:url('header-bg.jpg');background-color:#8a00d4;background-size:cover;background-position:center top;background-repeat:no-repeat;padding:8px 8px;display:flex;align-items:center;gap:8px;border-radius:7px;min-height:68px;height:68px;overflow:hidden;width:100%}
 .hamb{font-size:26px;color:#fff;cursor:pointer;padding:2px 6px;min-width:30px;text-shadow:0 2px 4px #000}
 .logo-img{width:48px;height:48px;min-width:48px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff}
 .logo-name{font-size:26px;font-weight:900;color:#fff;text-shadow:0 2px 6px #000,0 0 10px #000;white-space:nowrap}
@@ -18,6 +18,6 @@ nav{background:#fff;padding:8px;display:flex;gap:6px;overflow-x:auto;white-space
 </div></div>
 <nav><button class="active">HOME</button><button>PROFILE</button><button>FIND LOVE</button><button>ADVERTISE</button><button>NEWS</button></nav>
 <div class="side" id="side"><b>Menu</b><span style="float:right;cursor:pointer" onclick="closeMenu()">X</span><hr><p>Test - Menu opens</p></div>
-<div class="box"><h3>Header Test Only</h3><p>Short header + stars still showing? Tell me <b>"Header good"</b> and we go to Step 2.</p></div>
+<div class="box"><h3>Header Test Only</h3><p>White strip gone? Tell me <b>"Header good"</b>.</p></div>
 <script>function openMenu(){document.getElementById('side').classList.add('open')}function closeMenu(){document.getElementById('side').classList.remove('open')}</script>
 </body></html>

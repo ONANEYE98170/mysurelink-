@@ -7,7 +7,7 @@ header{background-image:url('header-bg.jpg');background-color:#8a00d4;background
 .logo-img{width:48px;height:48px;min-width:48px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff}
 .logo-name{font-size:26px;font-weight:900;color:#fff;text-shadow:0 2px 6px #000,0 0 10px #000;white-space:nowrap}
 .icons{margin-left:auto;display:flex;gap:10px;font-size:24px;cursor:pointer;flex-shrink:0;align-items:center}
-.chat-blue{width:34px;height:26px;background:#0026FF;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:3px;position:relative;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.chat-blue{width:34px;height:26px;background:#0026FF;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:3px;position:relative}
 .chat-blue i{width:4px;height:4px;background:#fff;border-radius:50%;display:block}
 .chat-blue:after{content:'';position:absolute;left:7px;bottom:-4px;border:4px solid transparent;border-top-color:#0026FF;border-left-color:#0026FF}
 .bell{color:#fff;text-shadow:0 2px 4px #000}
@@ -19,54 +19,51 @@ nav button.admin-btn{background:#000;color:#FFD700;display:none}
 input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:15px}
 .btn-green{background:#00C853;color:#fff;border:0;padding:13px;border-radius:25px;font-weight:900;width:100%;cursor:pointer}
 .btn-red{background:#D32F2F;color:#fff;border:0;padding:12px;border-radius:25px;font-weight:900;width:100%;cursor:pointer}
+.btn-gold{background:#FFB300;color:#000;border:0;padding:12px;border-radius:25px;font-weight:900;width:100%;cursor:pointer}
 .warn{background:#FFE0E0;border:2px solid red;padding:14px;border-radius:12px;text-align:center;font-weight:900;color:#B00000}
+.profile-card{display:flex;gap:10px;border:1px solid #eee;border-radius:12px;padding:10px;margin:8px 0;align-items:center}
 .side{position:fixed;left:-260px;top:0;width:250px;height:100%;background:#fff;z-index:100;transition:.3s;padding:14px}.side.open{left:0}
+/* STICKING ADVERT - LESS THAN HALF SCREEN */
+#stickyAd{position:fixed;left:8px;right:8px;bottom:8px;z-index:200;background:#fff;border:2px solid #FF9800;border-radius:14px;box-shadow:0 4px 20px rgba(0,0,0,.3);display:none;max-height:42vh;overflow:hidden}
+#stickyAd .adHead{display:flex;justify-content:space-between;align-items:center;background:#FFF8E1;padding:6px 10px;font-size:12px;font-weight:900;color:#E65100}
+#stickyAd .adBody{padding:8px;text-align:center}
+#stickyAd img{width:100%;max-height:130px;object-fit:cover;border-radius:8px}
+#stickyAd video{width:100%;max-height:150px;border-radius:8px;background:#000}
+.eyeBtn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;cursor:pointer}
 </style></head>
 <body>
 <div class="header-wrap"><div class="header-wrap2">
-<header><span class="hamb" onclick="openMenu()">☰</span><img class="logo-img" src="logo.png"><div class="logo-name">MySureLink</div><div class="icons"><span class="chat-blue" onclick="alert('Chat - Step 3')"><i></i><i></i><i></i></span><span class="bell" onclick="alert('Notifications - later')">🔔</span></div></header>
+<header><span class="hamb" onclick="openMenu()">☰</span><img class="logo-img" src="logo.png"><div class="logo-name">MySureLink</div><div class="icons"><span class="chat-blue" onclick="alert('Chat')"><i></i><i></i><i></i></span><span class="bell" onclick="alert('Notifications')">🔔</span></div></header>
 </div></div>
 <nav><button class="active" onclick="showTab(this,'home')">HOME</button><button onclick="showTab(this,'news')">NEWS</button><button onclick="showTab(this,'love')">FIND LOVE</button><button onclick="showTab(this,'advertise')">ADVERTISE</button><button id="adminBtn" class="admin-btn" onclick="showTab(this,'admin')">ADMIN 👑</button></nav>
 
-<div id="home" class="tab"><div class="ad-box"><div style="font-size:22px;font-weight:900;color:#E65100">📢 ADVERTISE HERE</div><p>Reach thousands on MySureLink.</p><button class="ad-btn" onclick="showTab(document.querySelectorAll('nav button')[3],'advertise')">POST YOUR ADVERT →</button></div><div class="box"><h3>Welcome to MySureLink</h3><p>Tap FIND LOVE to test the new flow.</p></div></div>
-<div id="news" class="tab" style="display:none"><div class="box"><h3>📰 NEWS</h3><p>News posts will show here.</p></div></div>
+<div id="home" class="tab"><div class="ad-box"><div style="font-size:22px;font-weight:900;color:#E65100">📢 ADVERTISE HERE</div><p>Reach thousands on MySureLink.</p><button class="ad-btn" onclick="showTab(document.querySelectorAll('nav button')[3],'advertise')">POST YOUR ADVERT →</button></div><div class="box"><h3>Welcome to MySureLink</h3><p>Tap FIND LOVE. After 20 seconds, sticking advert will appear at bottom. Swipe / tap Chat 4 times, it appears again.</p>
+<!-- EYE TOGGLE DEMO - FOR MAIN ACCOUNT / LOGIN -->
+<p style="font-size:13px;margin-top:14px"><b>👁 Eye Toggle Demo (for Login / Create Account):</b></p><div style="position:relative"><input id="passDemo" type="password" placeholder="Password - tap eye to see"><button class="eyeBtn" onclick="toggleEye('passDemo',this)">👁️</button></div></div></div>
+<div id="news" class="tab" style="display:none"><div class="box"><h3>📰 NEWS</h3><p>News will show here.</p></div></div>
 
-<!-- FIND LOVE -->
+<!-- FIND LOVE SIMPLE + ADVERT -->
 <div id="love" class="tab" style="display:none">
-<!-- STEP A - CREATE FIND LOVE ACCOUNT -->
-<div id="loveStepA" class="box"><h3>❤️ FIND LOVE - Create Account</h3><p>You must create a Find Love Account first. Admin must approve you before you can use Find Love.</p>
-<input id="flName" placeholder="Username"><input id="flFull" placeholder="Full Name"><input placeholder="Phone / WhatsApp Number"><input placeholder="Email Address"><input type="password" placeholder="Create Password"><input type="file" accept="image/*"><p style="font-size:13px">Upload Picture</p>
-<button class="btn-green" onclick="submitFLAccount()">SUBMIT FOR ADMIN APPROVAL →</button><p id="flPending" style="display:none;color:#E65100;font-weight:bold">⏳ Waiting for Admin Approval. Admin will approve you in ADMIN page.</p></div>
-
-<!-- STEP B - AFTER APPROVAL: WARNING + FORM -->
-<div id="loveStepB" style="display:none">
 <div class="box"><div class="warn">⚠️ THIS PLATFORM IS ONLY FOR LOVE SEARCH AND NOT FOR BUSINESS DISCUSSIONS OR BEGGING FOR FINANCIAL HELP. SCAMMERS, KEEP OFF.</div><br>
 <button class="btn-red" onclick="document.getElementById('scamBox').style.display='block'">ARE YOU SCAMMED? FILL THIS SCAM ALERT FORM</button>
-<div id="scamBox" style="display:none;margin-top:10px"><textarea id="scamText" maxlength="300" placeholder="Report in not more than 50 words..."></textarea><button class="btn-green" onclick="submitScam()">SEND SCAM REPORT TO ADMIN</button></div></div>
+<div id="scamBox" style="display:none;margin-top:10px"><textarea id="scamText" placeholder="Report in not more than 50 words..."></textarea><button class="btn-green" onclick="submitScam()">SEND SCAM REPORT TO ADMIN</button></div>
+<p style="font-size:13px;text-align:center;color:#666">💡 You can use Find Love now. Verify later to get full access + Blue Tick ✅</p></div>
 
-<div class="box"><h3>📝 Find Love Profile Form</h3>
-<input placeholder="Name"><input type="number" placeholder="Age"><input placeholder="Town"><input placeholder="City"><input placeholder="State"><input placeholder="Country">
+<div id="loveForm" class="box"><h3>❤️ Find Love - Fill Form & Enter</h3>
+<input id="myName" placeholder="Your Name"><input type="file" accept="image/*"><p style="font-size:12px;color:#666">Profile Picture</p>
+<input type="number" placeholder="Age"><input placeholder="State of Origin"><input placeholder="City"><input placeholder="Town (optional)"><input placeholder="Country">
+<input placeholder="Educational Qualification"><input placeholder="Job / Profession">
 <select><option>Religion</option><option>Christianity</option><option>Islam</option><option>Other</option></select>
-<input placeholder="Educational Qualifications"><input placeholder="Job / Profession">
-<label>Evidence of Address (Upload Document)</label><input type="file">
-<select><option>Type of Relationship You Are Looking For</option><option>Marriage</option><option>Relationship</option><option>Friendship</option></select>
-<h4>💘 Details of Who You Want</h4>
+<select><option>Type of Relationship You Want</option><option>Marriage</option><option>Relationship</option><option>Friendship</option></select>
+<h4>💘 Who Are You Looking For?</h4>
 <select><option>I Want: Female / Male</option><option>Female</option><option>Male</option></select>
 <input placeholder="Age Range Wanted e.g. 25 - 35"><input placeholder="Educational Achievement Wanted"><input placeholder="Religion Wanted"><input placeholder="Location Wanted">
-<button class="btn-green" onclick="alert('Find Love Profile Submitted. Admin will review.')">SUBMIT FIND LOVE PROFILE →</button></div>
-</div>
-</div>
+<button class="btn-green" onclick="enterLove()">ENTER FIND LOVE →</button></div>
 
-<div id="advertise" class="tab" style="display:none"><div class="box"><h3>📢 ADVERTISE</h3><p>Advert form - next step.</p></div></div>
-<div id="admin" class="tab" style="display:none"><div class="box" style="border:2px solid gold"><h3>👑 ADMIN - Only You</h3><p>Find Love Approvals:</p><p id="adminFL">No Find Love application yet.</p><button class="btn-green" onclick="approveFL()">APPROVE FIND LOVE USER ✅</button><p style="font-size:13px">Tap APPROVE to unlock Step B for the user.</p><p>Scam Reports:</p><p id="adminScam">No scam report yet.</p></div></div>
-
-<script>
-function openMenu(){document.getElementById('side').classList.add('open')}function closeMenu(){document.getElementById('side').classList.remove('open')}
-function showTab(btn,id){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.tab').forEach(t=>t.style.display='none');document.getElementById(id).style.display='block';window.scrollTo(0,0)}
-if(location.hash==='#admin'||location.search.includes('admin')){document.getElementById('adminBtn').style.display='block';}
-function submitFLAccount(){document.getElementById('flPending').style.display='block';document.getElementById('adminFL').innerText='New Find Love Application: '+(document.getElementById('flName').value||'User')+' - Waiting for approval';alert('Submitted. Waiting for Admin Approval.');}
-function approveFL(){document.getElementById('loveStepA').style.display='none';document.getElementById('loveStepB').style.display='block';alert('Find Love User Approved! Now Warning + Form will show.');}
-function submitScam(){let t=document.getElementById('scamText').value;let words=t.trim().split(/\s+/).length;if(words>50){alert('Too long! Max 50 words. You wrote '+words);return;}document.getElementById('adminScam').innerText=t;alert('Scam Report sent to Admin.');}
-</script>
-<div class="side" id="side"><b>Menu</b><span style="float:right;cursor:pointer" onclick="closeMenu()">X</span><hr><p>HOME</p><p>NEWS</p><p>FIND LOVE</p><p>ADVERTISE</p></div>
-</body></html>
+<div id="loveBrowse" class="box" style="display:none"><h3>❤️ Browse Profiles <span id="myStatus" style="font-size:13px;color:#E65100">(Unverified - Limited)</span></h3>
+<p style="font-size:13px">Swipe left/right on profiles or tap Chat. After 4 swipes, advert sticks. Also after 20 seconds, advert sticks. <span id="swipeCount" style="font-weight:900">Swipes: 0 / 4</span></p>
+<div class="profile-card"><img src="logo.png"><div><b>Amara, 27 ✅</b><br><span style="font-size:13px">Lagos • Graduate • Marriage</span><br><span style="font-size:12px;color:green">● Online Now</span></div><button style="margin-left:auto" onclick="sendReq(this)">Chat</button></div>
+<div class="profile-card"><img src="logo.png"><div><b>Chidinma, 25</b><br><span style="font-size:13px">Abuja • HND • Relationship</span><br><span style="font-size:12px;color:green">● Online Now</span></div><button style="margin-left:auto" onclick="sendReq(this)">Chat</button></div>
+<div class="profile-card"><img src="logo.png"><div><b>Fatima, 29 ✅</b><br><span style="font-size:13px">Kano • Degree • Marriage</span><br><span style="font-size:12px;color:#999">○ Offline - 2h ago</span></div><button style="margin-left:auto" onclick="sendReq(this)">Chat</button></div>
+<div class="profile-card"><img src="logo.png"><div><b>Emeka, 31</b><br><span style="font-size:13px">Enugu • Degree • Marriage</span><br><span style="font-size:12px;color:green">● Online Now</span></div><button style="margin-left:auto" onclick="sendReq(this)">Chat</button></div>
+<div class="profile-card"><img src="logo.png"><div><b>Blessing, 24</b><br><span style="font-size:13px">Port Harcourt • OND • Friendship</span><br><span style="font-size:12px;color:green">● Online Now</span></

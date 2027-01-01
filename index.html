@@ -29,10 +29,18 @@ footer{background:#111;color:#fff;padding:12px 8px;text-align:center;margin-top:
 </style></head>
 <body>
 <style>
-.hw{padding:5px;background:linear-gradient(90deg,red,orange,yellow,green,blue,indigo,violet);border-radius:12px;margin:4px}
-.hw2{padding:4px;background:linear-gradient(180deg,red,orange,yellow,green,blue,indigo,violet);border-radius:9px}
-header{background:#8a00d4;padding:8px;display:flex;align-items:center;gap:8px;border-radius:7px}
-.hamb{font-size:26px;color:#0026FF;cursor:pointer;font-weight:900}
+header{
+  background-image:url('header-bg.jpg');
+  background-size:cover;
+  background-position:center;
+  padding:10px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  border-radius:12px;
+  min-height:64px;
+}
+.hamb{font-size:26px;color:#fff;cursor:pointer;font-weight:900;text-shadow:0 2px 4px #000}
 .logo-img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff;cursor:pointer}
 .logo-name{font-size:24px;font-weight:900;color:#fff;text-shadow:0 2px 6px #000;cursor:pointer}
 .hbtn{border:0;border-radius:20px;padding:7px 10px;font-weight:900;font-size:16px;cursor:pointer;background:#fff;color:#6a0dad}
@@ -43,7 +51,7 @@ nav button#btnAdv{background:#00C853;color:#fff}
 nav button.admin-btn{background:#000;color:#FFD700;display:none}
 </style>
 
-<div class="hw"><div class="hw2"><header>
+<header>
 <span class="hamb" onclick="openMenu()">☰</span>
 <img class="logo-img" src="logo.png" onclick="tapLogo()">
 <div class="logo-name" onclick="tapLogo()">MySureLink</div>
@@ -52,12 +60,7 @@ nav button.admin-btn{background:#000;color:#FFD700;display:none}
 <button class="hbtn" onclick="openChat()">💬</button>
 <button class="hbtn" onclick="openNotifs()">🔔</button>
 </div>
-</header></div></div>
-
-<div id="userBar" style="background:#fff;padding:6px 12px;font-size:13px;font-weight:900;color:#6a0dad;display:flex;justify-content:space-between;align-items:center">
-<span>👤 <span id="topUsername">Guest — Not Logged In</span></span>
-<span id="userBarRight"><button class="btn-grey" onclick="openLogin()">Login</button> <button class="btn-grey" onclick="openCreate()">Create Account</button></span>
-</div>
+</header>
 
 <nav>
 <button id="btnHome" class="active" onclick="showPage('home','btnHome')">HOME</button>

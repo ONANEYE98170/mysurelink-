@@ -11,16 +11,30 @@ header{background-image:url('header-bg.jpg');background-color:#8a00d4;background
 .chat-blue i{width:4px;height:4px;background:#fff;border-radius:50%;display:block}
 .chat-blue:after{content:'';position:absolute;left:7px;bottom:-4px;border:4px solid transparent;border-top-color:#0026FF;border-left-color:#0026FF}
 .bell{color:#fff;text-shadow:0 2px 4px #000}
-nav{background:#fff;padding:8px;display:flex;gap:6px;overflow-x:auto;white-space:nowrap}nav button{border:0;background:#f5f0ff;color:#6a0dad;font-weight:bold;padding:10px 16px;cursor:pointer;flex-shrink:0;border-radius:20px}nav button.active{background:#7b00c8;color:#fff}
-.box{margin:12px;background:#fff;padding:14px;border-radius:12px}
+nav{background:#fff;padding:8px;display:flex;gap:6px;overflow-x:auto;white-space:nowrap}nav button{border:0;background:#f5f0ff;color:#6a0dad;font-weight:bold;padding:10px 16px;cursor:pointer;flex-shrink:0;border-radius:20px}nav button.active{background:#00C853;color:#fff;box-shadow:0 2px 6px rgba(0,200,83,.5)}
+nav button.admin-btn{background:#000;color:#FFD700;display:none}
+.box{margin:12px;background:#fff;padding:14px;border-radius:12px;border:1px solid #eee}
+.ad-box{margin:12px;background:#FFF8E1;padding:16px;border-radius:14px;border:2px dashed #FF9800;text-align:center}
+.ad-btn{background:#0026FF;color:#fff;border:0;padding:13px 20px;border-radius:25px;font-weight:900;font-size:16px;width:100%;cursor:pointer}
 .side{position:fixed;left:-260px;top:0;width:250px;height:100%;background:#fff;z-index:100;transition:.3s;padding:14px}.side.open{left:0}
 </style></head>
 <body>
 <div class="header-wrap"><div class="header-wrap2">
 <header><span class="hamb" onclick="openMenu()">☰</span><img class="logo-img" src="logo.png"><div class="logo-name">MySureLink</div><div class="icons"><span class="chat-blue" onclick="alert('Chat - Step 3')"><i></i><i></i><i></i></span><span class="bell" onclick="alert('Notifications - later')">🔔</span></div></header>
 </div></div>
-<nav><button class="active">HOME</button><button>PROFILE</button><button>FIND LOVE</button><button>ADVERTISE</button><button>NEWS</button></nav>
-<div class="side" id="side"><b>Menu</b><span style="float:right;cursor:pointer" onclick="closeMenu()">X</span><hr><p>Test - Menu opens</p></div>
-<div class="box"><h3>Header Test Only</h3><p>☰ and Chat now bright navy blue? Tell me <b>"Header good"</b>.</p></div>
-<script>function openMenu(){document.getElementById('side').classList.add('open')}function closeMenu(){document.getElementById('side').classList.remove('open')}</script>
+<nav id="mainNav"><button class="active" onclick="showTab(this,'home')">HOME</button><button onclick="showTab(this,'news')">NEWS</button><button onclick="showTab(this,'love')">FIND LOVE</button><button onclick="showTab(this,'advertise')">ADVERTISE</button><button id="adminBtn" class="admin-btn" onclick="showTab(this,'admin')">ADMIN 👑</button></nav>
+
+<div id="home" class="tab"><div class="ad-box"><div style="font-size:22px;font-weight:900;color:#E65100">📢 ADVERTISE HERE</div><p style="margin:8px 0;color:#444">Reach thousands on MySureLink.<br>Post your business, product or service.</p><button class="ad-btn" onclick="alert('Advertise - Tell us what you want to advertise on WhatsApp')">POST YOUR ADVERT →</button><p style="font-size:12px;color:#888;margin:8px 0 0">Starting from affordable price • Fast approval</p></div><div class="box"><h3>Welcome to MySureLink</h3><p>Header good. Buttons: Home - News - Find Love - Advertise.</p></div></div>
+
+<div id="news" class="tab" style="display:none"><div class="box"><h3>📰 NEWS</h3><p>News posts will show here. Admin can add news.</p></div></div>
+<div id="love" class="tab" style="display:none"><div class="box"><h3>❤️ FIND LOVE</h3><p>Profiles will show here. Next step.</p></div></div>
+<div id="advertise" class="tab" style="display:none"><div class="box"><h3>📢 ADVERTISE</h3><p>Your adverts will show here.</p></div></div>
+<div id="admin" class="tab" style="display:none"><div class="box" style="border:2px solid gold"><h3>👑 ADMIN - Only You</h3><p>This page is hidden. Only you see it with #admin link.</p><p>Here you will approve profiles, news, adverts later.</p></div></div>
+
+<script>
+function openMenu(){document.getElementById('side').classList.add('open')}function closeMenu(){document.getElementById('side').classList.remove('open')}
+function showTab(btn,id){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.tab').forEach(t=>t.style.display='none');document.getElementById(id).style.display='block';window.scrollTo(0,0)}
+if(location.hash==='#admin' || location.search.includes('admin')){document.getElementById('adminBtn').style.display='block';}
+</script>
+<div class="side" id="side"><b>Menu</b><span style="float:right;cursor:pointer" onclick="closeMenu()">X</span><hr><p>HOME</p><p>NEWS</p><p>FIND LOVE</p><p>ADVERTISE</p></div>
 </body></html>

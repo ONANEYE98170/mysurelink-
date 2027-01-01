@@ -1,21 +1,20 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>MySureLink</title>
-<style>*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#fff;overflow-x:hidden}
-.header-wrap{padding:5px;background:linear-gradient(90deg,red,orange,yellow,green,blue,indigo,violet);border-radius:12px;margin:4px;width:calc(100% - 8px)}
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#fff}
+.header-wrap{padding:5px;background:linear-gradient(90deg,red,orange,yellow,green,blue,indigo,violet);border-radius:12px;margin:4px}
 .header-wrap2{padding:4px;background:linear-gradient(180deg,red,orange,yellow,green,blue,indigo,violet);border-radius:9px}
-header{background-image:url('header-bg.jpg');background-color:#8a00d4;background-size:cover;background-position:center top;background-repeat:no-repeat;padding:8px 8px;display:flex;align-items:center;gap:8px;border-radius:7px;min-height:68px;height:68px;overflow:hidden;width:100%}
-.hamb{font-size:28px;color:#0026FF;cursor:pointer;padding:2px 6px;min-width:30px;font-weight:900;text-shadow:0 1px 2px #fff}
-.logo-img{width:48px;height:48px;min-width:48px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff;cursor:pointer}
-.logo-name{font-size:26px;font-weight:900;color:#fff;text-shadow:0 2px 6px #000,0 0 10px #000;white-space:nowrap;cursor:pointer}
-.icons{margin-left:auto;display:flex;gap:10px;font-size:24px;cursor:pointer;flex-shrink:0;align-items:center}
-.chat-blue{width:34px;height:26px;background:#0026FF;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:3px;position:relative}
+header{background-color:#8a00d4;padding:8px;display:flex;align-items:center;gap:8px;border-radius:7px;min-height:68px}
+.hamb{font-size:28px;color:#0026FF;cursor:pointer;font-weight:900}
+.logo-img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff;cursor:pointer}
+.logo-name{font-size:26px;font-weight:900;color:#fff;text-shadow:0 2px 6px #000;cursor:pointer}
+.icons{margin-left:auto;display:flex;gap:10px;font-size:24px;cursor:pointer}
+.chat-blue{width:34px;height:26px;background:#0026FF;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:3px}
 .chat-blue i{width:4px;height:4px;background:#fff;border-radius:50%;display:block}
-.chat-blue:after{content:'';position:absolute;left:7px;bottom:-4px;border:4px solid transparent;border-top-color:#0026FF;border-left-color:#0026FF}
-.bell{color:#fff;text-shadow:0 2px 4px #000}
-nav{background:#fff;padding:8px;display:flex;gap:6px;overflow-x:auto;white-space:nowrap}nav button{border:0;background:#f5f0ff;color:#6a0dad;font-weight:bold;padding:10px 16px;cursor:pointer;flex-shrink:0;border-radius:20px}nav button.active{background:#00C853;color:#fff}
+.bell{color:#fff}
+nav{background:#fff;padding:8px;display:flex;gap:6px;overflow-x:auto;white-space:nowrap;position:sticky;top:0;z-index:99}nav button{border:0;background:#f5f0ff;color:#6a0dad;font-weight:bold;padding:10px 16px;cursor:pointer;flex-shrink:0;border-radius:20px}nav button.active{background:#00C853;color:#fff}
 nav button.admin-btn{background:#000;color:#FFD700;display:none}
 .box{margin:12px;background:#fff;padding:14px;border-radius:12px;border:1px solid #eee}
 .ad-box{margin:12px;background:#FFF8E1;padding:16px;border-radius:14px;border:2px dashed #FF9800;text-align:center}
-.ad-btn{background:#0026FF;color:#fff;border:0;padding:13px 20px;border-radius:25px;font-weight:900;font-size:16px;width:100%;cursor:pointer}
+.ad-btn{background:#0026FF;color:#fff;border:0;padding:13px 20px;border-radius:25px;font-weight:900;width:100%;cursor:pointer}
 input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:15px}
 .btn-green{background:#00C853;color:#fff;border:0;padding:13px;border-radius:25px;font-weight:900;width:100%;cursor:pointer}
 .btn-red{background:#D32F2F;color:#fff;border:0;padding:12px;border-radius:25px;font-weight:900;width:100%;cursor:pointer}
@@ -26,20 +25,18 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 .profile-card img{width:60px;height:60px;border-radius:50%;object-fit:cover}
 .news-card{border:1px solid #eee;border-radius:12px;overflow:hidden;margin:10px 0}.news-card img{width:100%;max-height:180px;object-fit:cover}.news-card .np{padding:12px}
 .cat-row{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;margin:8px 0}.cat-row button{border:1px solid #6a0dad;background:#fff;color:#6a0dad;padding:8px 12px;border-radius:20px;font-weight:bold;cursor:pointer;flex-shrink:0}.cat-row button.active{background:#6a0dad;color:#fff}
-.notepad{height:180px;font-size:15px;line-height:1.5}
+.notepad{height:180px}
 .footer-ad{background:#FFF8E1;border-top:2px solid #FF9800;padding:12px;text-align:center}
-.news-mid-ad{display:none;border:3px solid #FF9800;border-radius:14px;overflow:hidden;margin:12px 0;background:#fff;text-align:center;position:sticky;top:4px;z-index:50}
+.news-mid-ad{display:none;border:3px solid #FF9800;border-radius:14px;margin:12px 0;background:#fff;text-align:center;position:sticky;top:55px;z-index:50}
 .news-mid-ad .adHead{display:flex;justify-content:space-between;background:#FFF8E1;padding:8px 10px;font-size:12px;font-weight:900;color:#E65100}
-.news-mid-ad img{width:100%;max-height:170px;object-fit:cover}
-.side{position:fixed;left:-260px;top:0;width:250px;height:100%;background:#fff;z-index:100;transition:.3s;padding:14px}.side.open{left:0}
+.side{position:fixed;left:-260px;top:0;width:250px;height:100%;background:#fff;z-index:200;transition:.3s;padding:14px}.side.open{left:0}
 #adOverlay{position:fixed;top:0;left:0;right:0;bottom:0;background:transparent;z-index:500;display:none;align-items:center;justify-content:center;padding:16px;pointer-events:none}
-#centerAd{background:#fff;border:3px solid #FF9800;border-radius:18px;width:100%;max-width:360px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45);pointer-events:auto}
-#centerAd .adHead{display:flex;justify-content:space-between;align-items:center;background:#FFF8E1;padding:10px 12px;font-size:12px;font-weight:900;color:#E65100}
+#centerAd{background:#fff;border:3px solid #FF9800;border-radius:18px;width:100%;max-width:360px;overflow:hidden;pointer-events:auto}
+#centerAd .adHead{display:flex;justify-content:space-between;background:#FFF8E1;padding:10px 12px;font-size:12px;font-weight:900;color:#E65100}
 #centerAd .adBody{padding:14px;text-align:center}
 #centerAd img{width:100%;max-height:180px;object-fit:cover;border-radius:10px}
 #centerAd video{width:100%;max-height:200px;border-radius:10px;background:#000}
 #closeAdBtn{display:none;background:#111;color:#fff;border:0;padding:10px 18px;border-radius:20px;font-weight:900;cursor:pointer}
-#waitText{font-size:12px;color:#888;margin-top:8px}
 .eyeBtn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;cursor:pointer}
 .checkRow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.checkRow label{background:#f5f0ff;padding:10px 14px;border-radius:20px;font-size:14px;font-weight:bold;cursor:pointer}.checkRow input{width:auto;margin:0}
 </style></head>
@@ -55,18 +52,15 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 <button id="adminBtn" class="admin-btn" onclick="goAdmin()">ADMIN 👑</button>
 </nav>
 
-<div id="home" class="tab"><div class="ad-box"><div style="font-size:22px;font-weight:900;color:#E65100">📢 ADVERTISE HERE</div><p>Reach thousands on MySureLink.</p><button class="ad-btn" onclick="goAdv()">POST YOUR ADVERT →</button></div>
+<div id="home"><div class="ad-box"><div style="font-size:22px;font-weight:900;color:#E65100">📢 ADVERTISE HERE</div><p>Reach thousands on MySureLink.</p><button class="ad-btn" onclick="goAdv()">POST YOUR ADVERT →</button></div>
 <div class="box"><h3>🔥 Latest News</h3><div id="homeNews"><p style="font-size:13px;color:#888">No news yet.</p></div><button class="btn-blue" onclick="goNews()">SEE ALL NEWS →</button></div>
 <div class="box"><h3>Welcome to MySureLink</h3><p>Tap FIND LOVE. Advert sticks in MIDDLE only in Find Love.</p><p style="font-size:13px;margin-top:14px"><b>👁 Eye Toggle Demo:</b></p><div style="position:relative"><input id="passDemo" type="password" placeholder="Password - tap eye to see"><button class="eyeBtn" onclick="toggleEye('passDemo',this)">👁️</button></div></div></div>
 
-<div id="news" class="tab" style="display:none">
+<div id="news">
 <div class="box"><h3>📰 NEWS</h3>
 <div class="cat-row"><button class="active" onclick="filterNews(this,'ALL')">ALL</button><button onclick="filterNews(this,'EDUCATION')">EDUCATION</button><button onclick="filterNews(this,'SPORTS')">SPORTS</button><button onclick="filterNews(this,'BUSINESS AND ECONOMY')">BUSINESS AND ECONOMY</button><button onclick="filterNews(this,'LIFE')">LIFE</button><button onclick="filterNews(this,'RELIGION')">RELIGION</button><button onclick="filterNews(this,'POLITICS')">POLITICS</button><button onclick="filterNews(this,'HEALTH')">HEALTH</button><button onclick="filterNews(this,'NATURE')">NATURE</button><button onclick="filterNews(this,'ENTERTAINMENT')">ENTERTAINMENT</button></div>
 <div id="newsList"><div class="news-card" data-cat="GENERAL"><img src="logo.png"><div class="np"><b>Welcome to MySureLink News</b><br><span style="font-size:12px;color:#888">General</span><p style="font-size:14px">Stay informed. Admin approves every story before it goes live.</p><button class="btn-blue" onclick="shareNews('Welcome to MySureLink News')">🔗 COPY SHAREABLE LINK</button><input placeholder="Write a comment..."><button onclick="tryComment()">POST COMMENT</button></div></div></div>
-
 <div id="newsMidAd" class="news-mid-ad"><div class="adHead"><span>📢 SPONSORED ADVERT</span><span id="newsAdTimer">Playing... 10s</span></div><div style="padding:12px"><b id="newsAdText">📢 ADVERTISE HERE - Your Advert Could Be Here!</b><br><img id="newsAdImg" src="logo.png" style="display:none;margin-top:8px"><button class="btn-green" style="margin-top:10px" onclick="goAdv()">ORDER NOW →</button><div style="margin-top:10px"><button id="newsCloseBtn" onclick="closeNewsAd()" style="display:none;background:#111;color:#fff;border:0;padding:9px 16px;border-radius:20px;font-weight:900">CANCEL ADVERT ✖</button><p id="newsWaitText" style="font-size:12px;color:#888">Advert playing... Cancel will appear after it finishes.</p></div></div></div>
-
-<!-- NEWS CREATION - SUBJECT FIRST, THEN TITLE, THEN BODY -->
 <div class="box"><h3>✍️ News Creation (News Crew / Admin)</h3>
 <label><b>Subject</b></label><select id="newsCat"><option>EDUCATION</option><option>SPORTS</option><option>BUSINESS AND ECONOMY</option><option>LIFE</option><option>RELIGION</option><option>POLITICS</option><option>HEALTH</option><option>NATURE</option><option>ENTERTAINMENT</option></select>
 <label><b>Title</b></label><input id="newsTitle" placeholder="News Title">
@@ -74,12 +68,12 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 <button class="btn-green" onclick="submitNews()">SUBMIT NEWS FOR REVIEW →</button><p id="newsSent" style="display:none;color:green;font-weight:bold">✅ Sent to Admin.</p></div>
 <div class="footer-ad"><b>📢 ADVERTS - FOOTER</b><br><span id="footerAdText">Advertise Here - Tap ADVERTISE to place your advert in NEWS footer.</span><br><button class="btn-green" style="margin-top:6px" onclick="goAdv()">PLACE ADVERT →</button></div>
 </div>
+</div>
 
-<div id="love" class="tab" style="display:none">
+<div id="love">
 <div class="box"><div class="warn">⚠️ THIS PLATFORM IS ONLY FOR LOVE SEARCH AND NOT FOR BUSINESS DISCUSSIONS OR BEGGING FOR FINANCIAL HELP. SCAMMERS, KEEP OFF.</div><br>
 <button class="btn-red" onclick="document.getElementById('scamBox').style.display='block'">ARE YOU SCAMMED? FILL THIS SCAM ALERT FORM</button>
-<div id="scamBox" style="display:none;margin-top:10px"><textarea id="scamText" placeholder="Report in not more than 50 words..."></textarea><button class="btn-green" onclick="submitScam()">SEND SCAM REPORT TO ADMIN</button></div>
-<p style="font-size:13px;text-align:center;color:#666">💡 You can use Find Love now. Verify later to get full access + Blue Tick ✅</p></div>
+<div id="scamBox" style="display:none;margin-top:10px"><textarea id="scamText" placeholder="Report in not more than 50 words..."></textarea><button class="btn-green" onclick="submitScam()">SEND SCAM REPORT TO ADMIN</button></div></div>
 <div id="loveForm" class="box"><h3>❤️ Find Love - Fill Form & Enter</h3>
 <input id="myName" placeholder="Your Name"><input type="file" accept="image/*"><p style="font-size:12px;color:#666">Profile Picture</p>
 <input type="number" placeholder="Age"><input placeholder="State of Origin"><input placeholder="City"><input placeholder="Town (optional)"><input placeholder="Country">
@@ -91,86 +85,86 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 <input placeholder="Age Range Wanted e.g. 25 - 35"><input placeholder="Educational Achievement Wanted"><input placeholder="Religion Wanted"><input placeholder="Location Wanted">
 <button class="btn-green" onclick="enterLove()">ENTER FIND LOVE →</button></div>
 <div id="loveBrowse" class="box" style="display:none"><h3>❤️ Browse Profiles <span id="myStatus" style="font-size:13px;color:#E65100">(Unverified - Limited)</span></h3>
-<p style="font-size:13px">Tap Chat. After 4 chats, middle advert sticks. <span id="swipeCount" style="font-weight:900">Chats: 0 / 4</span></p>
+<p style="font-size:13px">Tap Chat. After 4 chats, middle advert shows. <span id="swipeCount" style="font-weight:900">Chats: 0 / 4</span></p>
 <div class="profile-card"><img src="logo.png"><div><b>Amara, 27 ✅</b><br><span style="font-size:13px">Lagos • Graduate • Marriage</span><br><span style="font-size:12px;color:green">● Online Now</span></div><button style="margin-left:auto" onclick="sendReq(this)">Chat</button></div>
 <div class="profile-card"><img src="logo.png"><div><b>Chidinma, 25</b><br><span style="font-size:13px">Abuja • HND • Relationship</span><br><span style="font-size:12px;color:green">● Online Now</span></div><button style="margin-left:auto" onclick="sendReq(this)">Chat</button></div>
 <div class="profile-card"><img src="logo.png"><div><b>Fatima, 29 ✅</b><br><span style="font-size:13px">Kano • Degree • Marriage</span><br><span style="font-size:12px;color:#999">○ Offline - 2h ago</span></div><button style="margin-left:auto" onclick="sendReq(this)">Chat</button></div>
 <button class="btn-gold" onclick="document.getElementById('verifyBox').style.display='block'">⭐ VERIFY MY PICTURE + ADDRESS TO GET FULL ACCESS + BLUE TICK</button>
-<div id="verifyBox" style="display:none;margin-top:10px"><p><b>Verification - Optional, For Full Access</b></p><label>Upload Evidence of Address</label><input type="file"><label>Upload Picture Verification (Selfie)</label><input type="file"><button class="btn-green" onclick="submitVerify()">SUBMIT FOR VERIFICATION</button><p id="verifyMsg" style="display:none;color:green;font-weight:bold">Submitted. Admin will verify you. You can still use Find Love while waiting.</p></div>
-<p style="font-size:12px;color:#888;text-align:center;margin-top:10px">Never send money to anyone you meet here. If they ask for money, tap Scam Alert above.</p></div>
+<div id="verifyBox" style="display:none;margin-top:10px"><p><b>Verification - Optional, For Full Access</b></p><label>Upload Evidence of Address</label><input type="file"><label>Upload Picture Verification (Selfie)</label><input type="file"><button class="btn-green" onclick="submitVerify()">SUBMIT FOR VERIFICATION</button><p id="verifyMsg" style="display:none;color:green;font-weight:bold">Submitted. Admin will verify you. You can still use Find Love while waiting.</p></div></div>
 </div>
 
-<div id="advertise" class="tab" style="display:none">
-<div class="box"><h3>📢 ADVERTISE ON MySureLink</h3><p style="font-size:13px">Fill form → Admin reviews + billing conversation → Admin ticks where to feature → Go Live. No advert goes live without Admin approval.</p>
+<div id="advertise">
+<div class="box"><h3>📢 ADVERTISE ON MySureLink</h3><p style="font-size:13px">Fill form → Admin reviews + billing → Admin ticks where to feature → Go Live.</p>
 <input id="advOrg" placeholder="Organization / Business Name"><input id="advWhats" placeholder="WhatsApp Number"><input id="advProduct" placeholder="Product to Advertise"><textarea id="advContent" placeholder="Advert Content - What should people see?"></textarea>
 <p><b>Kind of Advert — Must Specify:</b></p>
 <select id="advKind"><option>Text</option><option>Picture</option><option>Banner</option><option>7 to 10 seconds Video</option></select>
 <input type="file" accept="image/*,video/*"><p style="font-size:12px;color:#666">Upload Picture / Banner / Video (7-10 sec)</p>
-<p><b>Where to Feature Advert: (Your wish - Admin will confirm)</b></p>
+<p><b>Where to Feature Advert:</b></p>
 <div class="checkRow"><label><input type="checkbox" value="Feed"> Feed</label><label><input type="checkbox" value="Circles"> Circles</label><label><input type="checkbox" value="Find Love"> Find Love</label><label><input type="checkbox" value="News"> News</label></div>
-<button class="btn-green" onclick="submitAdvert()">SUBMIT ADVERT FOR REVIEW →</button><p id="advSent" style="display:none;color:green;font-weight:bold">✅ Sent to Admin. Admin will contact you on WhatsApp for review + billing. Advert will NOT go live until Admin approves.</p></div>
+<button class="btn-green" onclick="submitAdvert()">SUBMIT ADVERT FOR REVIEW →</button><p id="advSent" style="display:none;color:green;font-weight:bold">✅ Sent to Admin.</p></div>
 </div>
 
-<div id="admin" class="tab" style="display:none"><div class="box" style="border:2px solid gold"><h3>👑 ADMIN - Control Panel - Only You</h3>
-<p style="font-size:12px;color:#666">Official / Admin Use Only: NEWS is FREE to read for anybody. Only MySureLink members who created account can comment.</p>
+<div id="admin" style="display:none"><div class="box" style="border:2px solid gold"><h3>👑 ADMIN - Control Panel - Only You</h3>
+<p style="font-size:12px;color:#666">Official / Admin Use Only: NEWS is FREE to read. Only members with account can comment.</p>
 <p><b>📰 News Waiting Review:</b></p><p id="adminNews">No news yet.</p>
 <div class="checkRow"><label><input type="checkbox" id="tickNewsAll" onclick="tickNewsBoxes(this)"> ALL</label><label><input type="checkbox" class="tickNews" value="HOME"> HOME</label><label><input type="checkbox" class="tickNews" value="FIND LOVE"> FIND LOVE</label><label><input type="checkbox" class="tickNews" value="NEWS"> NEWS</label></div>
 <button class="btn-blue" onclick="goLiveNews()">✅ APPROVE NEWS + GO LIVE</button><button class="btn-red" style="margin-top:8px" onclick="rejectNews()">❌ REJECT NEWS</button><p id="newsLiveMsg" style="display:none;color:green;font-weight:bold">✅ News is now LIVE.</p>
-<hr><p><b>📢 New Advert Requests - Review + Billing:</b></p><p id="adminAdv">No advert request yet.</p><p id="pendingPreview" style="background:#FFF8E1;padding:10px;border-radius:10px;display:none"></p>
+<hr><p><b>📢 New Advert Requests:</b></p><p id="adminAdv">No advert request yet.</p><p id="pendingPreview" style="background:#FFF8E1;padding:10px;border-radius:10px;display:none"></p>
 <p><b>Tick Where Advert Is To Feature:</b></p>
 <div class="checkRow"><label><input type="checkbox" id="tickAll" onclick="tickAllBoxes(this)"> ALL</label><label><input type="checkbox" class="tickPlace" value="HOME"> HOME</label><label><input type="checkbox" class="tickPlace" value="FIND LOVE"> FIND LOVE</label><label><input type="checkbox" class="tickPlace" value="NEWS"> NEWS</label></div>
 <button class="btn-green" onclick="goLiveAdvert()">✅ APPROVE + GO LIVE - Replace With This Advert</button><button class="btn-red" style="margin-top:8px" onclick="rejectAdvert()">❌ REJECT ADVERT</button><p id="liveMsg" style="display:none;color:green;font-weight:bold">✅ Advert is now LIVE.</p>
-<button class="btn-gold" style="margin-top:8px" onclick="testAdvertNow()">▶️ TEST ADVERT NOW - Show in Find Love Immediately</button>
-<hr><p><b>📢 Current Live Advert Content:</b></p><input id="adText" placeholder="Live Advert Text - Type here to replace advert"><input id="adImage" placeholder="Live Advert Picture Link"><select id="adType" onchange="changeAdType()"><option value="text">Text</option><option value="image">Picture / Banner</option><option value="video">Video (7-10 sec)</option></select><button class="btn-green" onclick="saveAd()">SAVE LIVE ADVERT</button>
+<button class="btn-gold" style="margin-top:8px" onclick="testAdvertNow()">▶️ TEST ADVERT NOW</button>
+<hr><p><b>📢 Current Live Advert Content:</b></p><input id="adText" placeholder="Live Advert Text"><input id="adImage" placeholder="Live Advert Picture Link"><select id="adType" onchange="changeAdType()"><option value="text">Text</option><option value="image">Picture / Banner</option><option value="video">Video (7-10 sec)</option></select><button class="btn-green" onclick="saveAd()">SAVE LIVE ADVERT</button>
 <hr><p><b>Verification Requests:</b></p><p id="adminVerify">No verification yet.</p><button class="btn-green" onclick="approveVerify()">GIVE BLUE TICK ✅</button><p>Scam Reports:</p><p id="adminScam">No scam report yet.</p>
 <hr><p><b>🔑 Change Admin Password:</b></p><input id="newPass" type="password" placeholder="New Admin Password"><button class="btn-gold" onclick="changeAdminPass()">CHANGE PASSWORD</button></div></div>
 
 <div id="adOverlay"><div id="centerAd"><div class="adHead"><span>📢 SPONSORED ADVERT</span><span id="adTimer">Playing... 10s</span></div><div class="adBody">
-<div id="adTextBox"><b id="adTextShow" style="font-size:18px">📢 ADVERTISE HERE - Your Advert Could Be Here! Tap ADVERTISE to place your advert.</b><br><button class="btn-green" style="margin-top:12px" onclick="goAdv()">PLACE ADVERT →</button></div>
+<div id="adTextBox"><b id="adTextShow" style="font-size:18px">📢 ADVERTISE HERE - Your Advert Could Be Here!</b><br><button class="btn-green" style="margin-top:12px" onclick="goAdv()">PLACE ADVERT →</button></div>
 <div id="adImageBox" style="display:none"><img id="adImgShow" src="logo.png"><p style="font-size:13px">Advert Banner</p></div>
 <div id="adVideoBox" style="display:none"><video id="adVideo" controls playsinline><source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4"></video><p style="font-size:12px">Video Advert - 7 to 10 seconds</p></div>
 <div style="margin-top:14px"><button id="closeAdBtn" onclick="closeAd()">CANCEL ADVERT ✖</button><p id="waitText">Advert playing... Cancel will appear after it finishes</p></div>
 </div></div></div>
 
 <script>
-var reqCount=0, swipeCount=0, adTimerInt=null, adTimeout=null, logoTaps=0, logoTimer=null, isLoggedIn=false, newsAdTimer=null;
-var ADMIN_PASS = localStorage.getItem('msl_admin_pass') || 'mysurelink2027';
-var pendingAdText='', pendingAdOrg='', pendingAdKind='', pendingNewsTitle='', pendingNewsContent='', pendingNewsCat='';
-function hideAll(){var tabs=document.getElementsByClassName('tab');for(var i=0;i<tabs.length;i++){tabs[i].style.display='none';}var btns=document.querySelectorAll('nav button');for(var j=0;j<btns.length;j++){btns[j].classList.remove('active');}hideAdNow();}
-function hideAdNow(){var o=document.getElementById('adOverlay');if(o)o.style.display='none';clearInterval(adTimerInt);if(adTimeout)clearTimeout(adTimeout);var v=document.getElementById('adVideo');if(v)v.pause();}
+var reqCount=0,swipeCount=0,adTimerInt=null,adTimeout=null,logoTaps=0,logoTimer=null,isLoggedIn=false,newsAdTimer=null;
+var ADMIN_PASS='mysurelink2027';
+try{var s=localStorage.getItem('msl_admin_pass');if(s)ADMIN_PASS=s;}catch(e){}
+var pendingAdText='',pendingAdOrg='',pendingAdKind='',pendingNewsTitle='',pendingNewsContent='',pendingNewsCat='';
+function setActive(id){var b=document.querySelectorAll('nav button');for(var i=0;i<b.length;i++){b[i].classList.remove('active');}var el=document.getElementById(id);if(el)el.classList.add('active');}
+function goHome(){setActive('btnHome');document.getElementById('home').scrollIntoView({behavior:'smooth'});}
+function goNews(){setActive('btnNews');document.getElementById('news').scrollIntoView({behavior:'smooth'});startNewsAdTimer();}
+function goLove(){setActive('btnLove');document.getElementById('love').scrollIntoView({behavior:'smooth'});startAdTimer();}
+function goAdv(){setActive('btnAdv');document.getElementById('advertise').scrollIntoView({behavior:'smooth'});}
+function goAdmin(){document.getElementById('admin').style.display='block';document.getElementById('admin').scrollIntoView({behavior:'smooth'});}
+function openMenu(){document.getElementById('side').classList.add('open');}
+function closeMenu(){document.getElementById('side').classList.remove('open');}
 function tapLogo(){logoTaps++;clearTimeout(logoTimer);logoTimer=setTimeout(function(){logoTaps=0;},1500);if(logoTaps>=3){logoTaps=0;var p=prompt('🔒 Admin Password:');if(p===ADMIN_PASS){document.getElementById('adminBtn').style.display='block';goAdmin();}else if(p!==null){alert('Wrong password.');}}}
-function changeAdminPass(){var np=document.getElementById('newPass').value;if(!np||np.length<4){alert('Password must be at least 4 characters');return;}ADMIN_PASS=np;localStorage.setItem('msl_admin_pass',np);alert('Admin Password Changed! Remember it.');document.getElementById('newPass').value='';}
-function goHome(){hideAll();document.getElementById('home').style.display='block';document.getElementById('btnHome').classList.add('active');window.scrollTo(0,0);}
-function goNews(){hideAll();document.getElementById('news').style.display='block';document.getElementById('btnNews').classList.add('active');window.scrollTo(0,0);startNewsAdTimer();}
-function goLove(){hideAll();document.getElementById('love').style.display='block';document.getElementById('btnLove').classList.add('active');window.scrollTo(0,0);startAdTimer();}
-function goAdv(){hideAll();document.getElementById('advertise').style.display='block';document.getElementById('btnAdv').classList.add('active');window.scrollTo(0,0);}
-function goAdmin(){hideAll();document.getElementById('admin').style.display='block';window.scrollTo(0,0);}
-function openMenu(){document.getElementById('side').classList.add('open')}function closeMenu(){document.getElementById('side').classList.remove('open')}
+function changeAdminPass(){var np=document.getElementById('newPass').value;if(!np||np.length<4){alert('Password must be at least 4 characters');return;}ADMIN_PASS=np;try{localStorage.setItem('msl_admin_pass',np);}catch(e){}alert('Admin Password Changed!');document.getElementById('newPass').value='';}
 function toggleEye(id,btn){var f=document.getElementById(id);if(f.type==='password'){f.type='text';btn.innerText='🙈';}else{f.type='password';btn.innerText='👁️';}}
-function enterLove(){document.getElementById('loveForm').style.display='none';document.getElementById('loveBrowse').style.display='block';alert('Welcome '+(document.getElementById('myName').value||'to Find Love')+'! You are IN.');startAdTimer();}
-function sendReq(b){reqCount++;swipeCount++;updateSwipe();b.innerText='Sent ✅';if(reqCount>3){alert('You have used your 3 free chats. Verify to get unlimited.');}if(swipeCount>=4){showMiddleAd();swipeCount=0;updateSwipe();}}
+function enterLove(){document.getElementById('loveForm').style.display='none';document.getElementById('loveBrowse').style.display='block';alert('Welcome! You are IN.');startAdTimer();}
+function sendReq(b){reqCount++;swipeCount++;updateSwipe();b.innerText='Sent ✅';if(swipeCount>=4){showMiddleAd();swipeCount=0;updateSwipe();}}
 function updateSwipe(){var el=document.getElementById('swipeCount');if(el)el.innerText='Chats: '+swipeCount+' / 4';}
 function startAdTimer(){if(adTimeout)clearTimeout(adTimeout);adTimeout=setTimeout(function(){showMiddleAd();},20000);}
 function startNewsAdTimer(){clearTimeout(newsAdTimer);newsAdTimer=setTimeout(function(){showNewsMidAd();},20000);}
-function showNewsMidAd(){if(document.getElementById('news').style.display!=='block')return;var a=document.getElementById('newsMidAd');if(!a)return;a.style.display='block';document.getElementById('newsCloseBtn').style.display='none';document.getElementById('newsWaitText').style.display='block';var sec=10;document.getElementById('newsAdTimer').innerText='Playing... '+sec+'s';clearInterval(newsAdTimer);newsAdTimer=setInterval(function(){sec--;if(sec<=0){document.getElementById('newsAdTimer').innerText='Finished ✅';document.getElementById('newsCloseBtn').style.display='inline-block';document.getElementById('newsWaitText').style.display='none';clearInterval(newsAdTimer);}else{document.getElementById('newsAdTimer').innerText='Playing... '+sec+'s';}},1000);}
-function closeNewsAd(){document.getElementById('newsMidAd').style.display='none';if(document.getElementById('news').style.display==='block'){setTimeout(function(){showNewsMidAd();},20000);}}
-function testAdvertNow(){goLove();setTimeout(function(){showMiddleAd();},500);alert('Test: Go to Find Love - Advert will show now.');}
-function showMiddleAd(){if(document.getElementById('love').style.display!=='block')return;var o=document.getElementById('adOverlay');if(!o)return;o.style.display='flex';document.getElementById('closeAdBtn').style.display='none';document.getElementById('waitText').style.display='block';var sec=10;document.getElementById('adTimer').innerText='Playing... '+sec+'s';clearInterval(adTimerInt);adTimerInt=setInterval(function(){sec--;if(sec<=0){document.getElementById('adTimer').innerText='Finished ✅';document.getElementById('closeAdBtn').style.display='inline-block';document.getElementById('waitText').style.display='none';clearInterval(adTimerInt);}else{document.getElementById('adTimer').innerText='Playing... '+sec+'s';}},1000);var v=document.getElementById('adVideo');if(document.getElementById('adVideoBox').style.display!=='none'){v.currentTime=0;v.play();}}
-function closeAd(){document.getElementById('adOverlay').style.display='none';var v=document.getElementById('adVideo');if(v)v.pause();if(document.getElementById('love').style.display==='block'){adTimeout=setTimeout(function(){showMiddleAd();},20000);}}
+function showNewsMidAd(){var a=document.getElementById('newsMidAd');if(!a)return;a.style.display='block';document.getElementById('newsCloseBtn').style.display='none';var sec=10;document.getElementById('newsAdTimer').innerText='Playing... '+sec+'s';clearInterval(newsAdTimer);newsAdTimer=setInterval(function(){sec--;if(sec<=0){document.getElementById('newsAdTimer').innerText='Finished ✅';document.getElementById('newsCloseBtn').style.display='inline-block';clearInterval(newsAdTimer);}else{document.getElementById('newsAdTimer').innerText='Playing... '+sec+'s';}},1000);}
+function closeNewsAd(){document.getElementById('newsMidAd').style.display='none';}
+function testAdvertNow(){goLove();setTimeout(function(){showMiddleAd();},500);}
+function showMiddleAd(){var o=document.getElementById('adOverlay');if(!o)return;o.style.display='flex';document.getElementById('closeAdBtn').style.display='none';var sec=10;document.getElementById('adTimer').innerText='Playing... '+sec+'s';clearInterval(adTimerInt);adTimerInt=setInterval(function(){sec--;if(sec<=0){document.getElementById('adTimer').innerText='Finished ✅';document.getElementById('closeAdBtn').style.display='inline-block';clearInterval(adTimerInt);}else{document.getElementById('adTimer').innerText='Playing... '+sec+'s';}},1000);}
+function closeAd(){document.getElementById('adOverlay').style.display='none';}
 function changeAdType(){var t=document.getElementById('adType').value;document.getElementById('adTextBox').style.display=t==='text'?'block':'none';document.getElementById('adImageBox').style.display=t==='image'?'block':'none';document.getElementById('adVideoBox').style.display=t==='video'?'block':'none';}
-function saveAd(){var txt=document.getElementById('adText').value;if(txt){document.getElementById('adTextShow').innerText=txt;pendingAdText=txt;document.getElementById('footerAdText').innerText=txt;document.getElementById('newsAdText').innerText=txt;}var img=document.getElementById('adImage').value;if(img){document.getElementById('adImgShow').src=img;document.getElementById('newsAdImg').src=img;document.getElementById('newsAdImg').style.display='block';}alert('Live Advert Saved! It will show in Find Love + NEWS middle + NEWS footer.');}
-function submitVerify(){document.getElementById('verifyMsg').style.display='block';document.getElementById('adminVerify').innerText='New Verification Request - Waiting';alert('Verification submitted. You can still use Find Love while waiting.');}
-function approveVerify(){document.getElementById('myStatus').innerText='(Verified ✅ - Full Access)';document.getElementById('myStatus').style.color='green';alert('User Verified - Blue Tick Given!');}
+function saveAd(){var txt=document.getElementById('adText').value;if(txt){document.getElementById('adTextShow').innerText=txt;pendingAdText=txt;document.getElementById('footerAdText').innerText=txt;document.getElementById('newsAdText').innerText=txt;}var img=document.getElementById('adImage').value;if(img){document.getElementById('adImgShow').src=img;document.getElementById('newsAdImg').src=img;document.getElementById('newsAdImg').style.display='block';}alert('Live Advert Saved!');}
+function submitVerify(){document.getElementById('verifyMsg').style.display='block';document.getElementById('adminVerify').innerText='New Verification Request - Waiting';alert('Verification submitted.');}
+function approveVerify(){document.getElementById('myStatus').innerText='(Verified ✅ - Full Access)';document.getElementById('myStatus').style.color='green';alert('User Verified!');}
 function submitScam(){var t=document.getElementById('scamText').value;var w=t.trim().split(/\s+/).length;if(w>50){alert('Too long! Max 50 words. You wrote '+w);return;}document.getElementById('adminScam').innerText=t;alert('Scam Report sent to Admin.');}
-function submitAdvert(){var org=document.getElementById('advOrg').value||'Business';var prod=document.getElementById('advProduct').value||'';var kind=document.getElementById('advKind').value;var whats=document.getElementById('advWhats').value||'';var content=document.getElementById('advContent').value||'';pendingAdText=org+' - '+prod+' - '+content;pendingAdOrg=org;pendingAdKind=kind;document.getElementById('advSent').style.display='block';document.getElementById('adminAdv').innerText=org+' | Product: '+prod+' | Kind: '+kind+' | WhatsApp: '+whats+' | Content: '+content;document.getElementById('pendingPreview').style.display='block';document.getElementById('pendingPreview').innerText='PENDING PREVIEW: '+pendingAdText+' | Kind: '+kind;document.getElementById('adText').value=pendingAdText;alert('Advert Submitted to Admin for Review + Billing.');}
+function submitAdvert(){var org=document.getElementById('advOrg').value||'Business';var prod=document.getElementById('advProduct').value||'';var kind=document.getElementById('advKind').value;var whats=document.getElementById('advWhats').value||'';var content=document.getElementById('advContent').value||'';pendingAdText=org+' - '+prod+' - '+content;pendingAdOrg=org;pendingAdKind=kind;document.getElementById('advSent').style.display='block';document.getElementById('adminAdv').innerText=org+' | '+prod+' | '+kind+' | '+whats+' | '+content;document.getElementById('pendingPreview').style.display='block';document.getElementById('pendingPreview').innerText='PENDING: '+pendingAdText;document.getElementById('adText').value=pendingAdText;alert('Advert Submitted to Admin.');}
 function tickAllBoxes(cb){var boxes=document.querySelectorAll('.tickPlace');for(var i=0;i<boxes.length;i++){boxes[i].checked=cb.checked;}}
-function goLiveAdvert(){var places=[];var boxes=document.querySelectorAll('.tickPlace');for(var i=0;i<boxes.length;i++){if(boxes[i].checked)places.push(boxes[i].value);}if(document.getElementById('tickAll').checked)places=['ALL'];if(places.length===0){alert('Tick where advert is to feature: ALL / HOME / FIND LOVE / NEWS first');return;}if(!pendingAdText){var manual=document.getElementById('adText').value;if(manual)pendingAdText=manual;else{alert('No advert content to go live. Submit an advert first or type Live Advert Text.');return;}}document.getElementById('adTextShow').innerText=pendingAdText;document.getElementById('footerAdText').innerText=pendingAdText;document.getElementById('newsAdText').innerText=pendingAdText;if(pendingAdKind==='Picture'||pendingAdKind==='Banner'){document.getElementById('adType').value='image';changeAdType();document.getElementById('newsAdImg').style.display='block';}else if(pendingAdKind==='7 to 10 seconds Video'){document.getElementById('adType').value='video';changeAdType();}else{document.getElementById('adType').value='text';changeAdType();}document.getElementById('liveMsg').style.display='block';document.getElementById('liveMsg').innerText='✅ LIVE NOW in: '+places.join(', ')+' - Showing: '+pendingAdText;alert('Advert Approved + GO LIVE! Your advert will now show: '+pendingAdText);}
-function rejectAdvert(){document.getElementById('adminAdv').innerText='Rejected.';document.getElementById('liveMsg').style.display='none';alert('Advert Rejected.');}
-function submitNews(){pendingNewsTitle=document.getElementById('newsTitle').value||'Untitled News';pendingNewsCat=document.getElementById('newsCat').value;pendingNewsContent=document.getElementById('newsContent').value||'';document.getElementById('newsSent').style.display='block';document.getElementById('adminNews').innerText=pendingNewsTitle+' | '+pendingNewsCat+' | '+pendingNewsContent;alert('News Submitted to Admin for Review.');}
+function goLiveAdvert(){var places=[];var boxes=document.querySelectorAll('.tickPlace');for(var i=0;i<boxes.length;i++){if(boxes[i].checked)places.push(boxes[i].value);}if(document.getElementById('tickAll').checked)places=['ALL'];if(places.length===0){alert('Tick where advert is to feature first');return;}if(!pendingAdText){var manual=document.getElementById('adText').value;if(manual)pendingAdText=manual;else{alert('No advert to go live.');return;}}document.getElementById('adTextShow').innerText=pendingAdText;document.getElementById('footerAdText').innerText=pendingAdText;document.getElementById('newsAdText').innerText=pendingAdText;document.getElementById('liveMsg').style.display='block';document.getElementById('liveMsg').innerText='✅ LIVE NOW in: '+places.join(', ');alert('Advert Approved + GO LIVE!');}
+function rejectAdvert(){document.getElementById('adminAdv').innerText='Rejected.';alert('Advert Rejected.');}
+function submitNews(){pendingNewsTitle=document.getElementById('newsTitle').value||'Untitled News';pendingNewsCat=document.getElementById('newsCat').value;pendingNewsContent=document.getElementById('newsContent').value||'';document.getElementById('newsSent').style.display='block';document.getElementById('adminNews').innerText=pendingNewsTitle+' | '+pendingNewsCat+' | '+pendingNewsContent;alert('News Submitted to Admin.');}
 function tickNewsBoxes(cb){var boxes=document.querySelectorAll('.tickNews');for(var i=0;i<boxes.length;i++){boxes[i].checked=cb.checked;}}
-function goLiveNews(){var places=[];var boxes=document.querySelectorAll('.tickNews');for(var i=0;i<boxes.length;i++){if(boxes[i].checked)places.push(boxes[i].value);}if(document.getElementById('tickNewsAll').checked)places=['ALL'];if(places.length===0){alert('Tick where news is to feature: ALL / HOME / FIND LOVE / NEWS first');return;}if(!pendingNewsTitle){alert('No news to go live. Submit news first.');return;}var link='mysurelink.com/news#'+encodeURIComponent(pendingNewsTitle);var html='<div class="news-card" data-cat="'+pendingNewsCat+'"><img src="logo.png"><div class="np"><b>'+pendingNewsTitle+'</b><br><span style="font-size:12px;color:#888">'+pendingNewsCat+'</span><p style="font-size:14px">'+pendingNewsContent+'</p><button class="btn-blue" onclick="shareNews(\''+pendingNewsTitle.replace(/'/g,'')+'\')">🔗 COPY SHAREABLE LINK</button><p style="font-size:12px;color:#888">Shareable Link: '+link+'</p><input placeholder="Write a comment..."><button onclick="tryComment()">POST COMMENT</button></div></div>';document.getElementById('newsList').innerHTML=html+document.getElementById('newsList').innerHTML;document.getElementById('homeNews').innerHTML=html;document.getElementById('newsLiveMsg').style.display='block';document.getElementById('newsLiveMsg').innerText='✅ News LIVE in: '+places.join(', ')+' - '+pendingNewsTitle;alert('News Approved + GO LIVE in: '+places.join(', '));}
-function rejectNews(){document.getElementById('adminNews').innerText='Rejected.';document.getElementById('newsLiveMsg').style.display='none';alert('News Rejected.');}
-function shareNews(title){var link='mysurelink.com/news#'+encodeURIComponent(title);try{navigator.clipboard.writeText(link);}catch(e){}alert('Shareable Link Copied:\n'+link+'\nOutside reader tapping it opens this exact news inside MySureLink News.');}
+function goLiveNews(){if(!pendingNewsTitle){alert('No news to go live.');return;}var link='mysurelink.com/news#'+encodeURIComponent(pendingNewsTitle);var html='<div class="news-card" data-cat="'+pendingNewsCat+'"><img src="logo.png"><div class="np"><b>'+pendingNewsTitle+'</b><br><span style="font-size:12px;color:#888">'+pendingNewsCat+'</span><p style="font-size:14px">'+pendingNewsContent+'</p><button class="btn-blue" onclick="shareNews(\''+pendingNewsTitle.replace(/'/g,'')+'\')">🔗 COPY SHAREABLE LINK</button><p style="font-size:12px;color:#888">Shareable Link: '+link+'</p><input placeholder="Write a comment..."><button onclick="tryComment()">POST COMMENT</button></div></div>';document.getElementById('newsList').innerHTML=html+document.getElementById('newsList').innerHTML;document.getElementById('homeNews').innerHTML=html;document.getElementById('newsLiveMsg').style.display='block';alert('News Approved + GO LIVE!');}
+function rejectNews(){document.getElementById('adminNews').innerText='Rejected.';alert('News Rejected.');}
+function shareNews(title){var link='mysurelink.com/news#'+encodeURIComponent(title);try{navigator.clipboard.writeText(link);}catch(e){}alert('Shareable Link Copied:\n'+link);}
 function tryComment(){if(!isLoggedIn){alert('You must create a MySureLink account to comment.');return;}alert('Comment posted.');}
 function filterNews(btn,cat){var btns=document.querySelectorAll('.cat-row button');for(var i=0;i<btns.length;i++){btns[i].classList.remove('active');}btn.classList.add('active');var cards=document.querySelectorAll('#newsList .news-card');for(var j=0;j<cards.length;j++){if(cat==='ALL'||cards[j].getAttribute('data-cat')===cat){cards[j].style.display='block';}else{cards[j].style.display='none';}}}
 </script>

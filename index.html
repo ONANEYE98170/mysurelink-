@@ -24,11 +24,15 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 .profile-card{display:flex;gap:10px;border:1px solid #eee;border-radius:12px;padding:10px;margin:8px 0;align-items:center}
 .profile-card img{width:60px;height:60px;border-radius:50%;object-fit:cover}
 .side{position:fixed;left:-260px;top:0;width:250px;height:100%;background:#fff;z-index:100;transition:.3s;padding:14px}.side.open{left:0}
-#stickyAd{position:fixed;left:8px;right:8px;bottom:8px;z-index:200;background:#fff;border:2px solid #FF9800;border-radius:14px;box-shadow:0 4px 20px rgba(0,0,0,.3);display:none;max-height:42vh;overflow:hidden}
-#stickyAd .adHead{display:flex;justify-content:space-between;align-items:center;background:#FFF8E1;padding:6px 10px;font-size:12px;font-weight:900;color:#E65100}
-#stickyAd .adBody{padding:8px;text-align:center}
-#stickyAd img{width:100%;max-height:130px;object-fit:cover;border-radius:8px}
-#stickyAd video{width:100%;max-height:150px;border-radius:8px;background:#000}
+/* MIDDLE STICKING ADVERT - NO DARK BACKGROUND */
+#adOverlay{position:fixed;top:0;left:0;right:0;bottom:0;background:transparent;z-index:500;display:none;align-items:center;justify-content:center;padding:16px;pointer-events:none}
+#centerAd{background:#fff;border:3px solid #FF9800;border-radius:18px;width:100%;max-width:360px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45);pointer-events:auto}
+#centerAd .adHead{display:flex;justify-content:space-between;align-items:center;background:#FFF8E1;padding:10px 12px;font-size:12px;font-weight:900;color:#E65100}
+#centerAd .adBody{padding:14px;text-align:center}
+#centerAd img{width:100%;max-height:180px;object-fit:cover;border-radius:10px}
+#centerAd video{width:100%;max-height:200px;border-radius:10px;background:#000}
+#closeAdBtn{display:none;background:#111;color:#fff;border:0;padding:10px 18px;border-radius:20px;font-weight:900;cursor:pointer}
+#waitText{font-size:12px;color:#888;margin-top:8px}
 .eyeBtn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;cursor:pointer}
 </style></head>
 <body>
@@ -43,7 +47,7 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 <button id="adminBtn" class="admin-btn" onclick="goAdmin()">ADMIN 👑</button>
 </nav>
 
-<div id="home" class="tab"><div class="ad-box"><div style="font-size:22px;font-weight:900;color:#E65100">📢 ADVERTISE HERE</div><p>Reach thousands on MySureLink.</p><button class="ad-btn" onclick="goAdv()">POST YOUR ADVERT →</button></div><div class="box"><h3>Welcome to MySureLink</h3><p>Tap FIND LOVE. After 20 seconds, sticking advert will appear at bottom.</p><p style="font-size:13px;margin-top:14px"><b>👁 Eye Toggle Demo:</b></p><div style="position:relative"><input id="passDemo" type="password" placeholder="Password - tap eye to see"><button class="eyeBtn" onclick="toggleEye('passDemo',this)">👁️</button></div></div></div>
+<div id="home" class="tab"><div class="ad-box"><div style="font-size:22px;font-weight:900;color:#E65100">📢 ADVERTISE HERE</div><p>Reach thousands on MySureLink.</p><button class="ad-btn" onclick="goAdv()">POST YOUR ADVERT →</button></div><div class="box"><h3>Welcome to MySureLink</h3><p>Tap FIND LOVE. After 20 seconds, advert sticks in MIDDLE. No dark background. Cancel appears only after it finishes.</p><p style="font-size:13px;margin-top:14px"><b>👁 Eye Toggle Demo:</b></p><div style="position:relative"><input id="passDemo" type="password" placeholder="Password - tap eye to see"><button class="eyeBtn" onclick="toggleEye('passDemo',this)">👁️</button></div></div></div>
 
 <div id="news" class="tab" style="display:none"><div class="box"><h3>📰 NEWS</h3><p>News will show here.</p></div></div>
 
@@ -65,7 +69,7 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 <button class="btn-green" onclick="enterLove()">ENTER FIND LOVE →</button></div>
 
 <div id="loveBrowse" class="box" style="display:none"><h3>❤️ Browse Profiles <span id="myStatus" style="font-size:13px;color:#E65100">(Unverified - Limited)</span></h3>
-<p style="font-size:13px">Swipe or tap Chat. After 4 swipes, advert sticks. <span id="swipeCount" style="font-weight:900">Swipes: 0 / 4</span></p>
+<p style="font-size:13px">Tap Chat. After 4 chats, middle advert sticks. <span id="swipeCount" style="font-weight:900">Chats: 0 / 4</span></p>
 <div class="profile-card"><img src="logo.png"><div><b>Amara, 27 ✅</b><br><span style="font-size:13px">Lagos • Graduate • Marriage</span><br><span style="font-size:12px;color:green">● Online Now</span></div><button style="margin-left:auto" onclick="sendReq(this)">Chat</button></div>
 <div class="profile-card"><img src="logo.png"><div><b>Chidinma, 25</b><br><span style="font-size:13px">Abuja • HND • Relationship</span><br><span style="font-size:12px;color:green">● Online Now</span></div><button style="margin-left:auto" onclick="sendReq(this)">Chat</button></div>
 <div class="profile-card"><img src="logo.png"><div><b>Fatima, 29 ✅</b><br><span style="font-size:13px">Kano • Degree • Marriage</span><br><span style="font-size:12px;color:#999">○ Offline - 2h ago</span></div><button style="margin-left:auto" onclick="sendReq(this)">Chat</button></div>
@@ -76,20 +80,22 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 <p style="font-size:12px;color:#888;text-align:center;margin-top:10px">Never send money to anyone you meet here. If they ask for money, tap Scam Alert above.</p></div>
 </div>
 
-<div id="advertise" class="tab" style="display:none"><div class="box"><h3>📢 ADVERTISE</h3><p>Advert form - next step. Admin controls sticking advert below.</p></div></div>
+<div id="advertise" class="tab" style="display:none"><div class="box"><h3>📢 ADVERTISE</h3><p>Advert form - next step. Admin controls middle advert below.</p></div></div>
 <div id="admin" class="tab" style="display:none"><div class="box" style="border:2px solid gold"><h3>👑 ADMIN - Only You</h3>
-<p><b>📢 Sticking Advert Control</b></p>
+<p><b>📢 Middle Advert Control</b></p>
 <select id="adType" onchange="changeAdType()"><option value="text">Text Advert</option><option value="image">Picture / Banner Advert</option><option value="video">Video Advert (7-10 sec)</option></select>
 <input id="adText" placeholder="Advert Text e.g. Buy Pure Honey - Call 080...">
 <input id="adImage" placeholder="Advert Picture Link">
 <button class="btn-green" onclick="saveAd()">SAVE ADVERT</button>
 <p><b>Verification Requests:</b></p><p id="adminVerify">No verification yet.</p><button class="btn-green" onclick="approveVerify()">GIVE BLUE TICK ✅</button><p>Scam Reports:</p><p id="adminScam">No scam report yet.</p></div></div>
 
-<div id="stickyAd"><div class="adHead"><span>📢 SPONSORED ADVERT</span><span><span id="adTimer">10s</span> &nbsp; <span onclick="closeAd()" style="cursor:pointer;font-size:18px">✖</span></span></div><div class="adBody">
-<div id="adTextBox"><b id="adTextShow">🍯 Buy Pure Original Honey - Delivery in Lagos! Call 0803-XXX-XXXX</b><br><button class="btn-green" style="margin-top:8px" onclick="alert('Advertiser contact - next step')">ORDER NOW →</button></div>
+<!-- MIDDLE STICKING ADVERT - NO DARK -->
+<div id="adOverlay"><div id="centerAd"><div class="adHead"><span>📢 SPONSORED ADVERT</span><span id="adTimer">Playing... 10s</span></div><div class="adBody">
+<div id="adTextBox"><b id="adTextShow" style="font-size:18px">🍯 Buy Pure Original Honey - Delivery in Lagos! Call 0803-XXX-XXXX</b><br><button class="btn-green" style="margin-top:12px" onclick="alert('Advertiser contact - next step')">ORDER NOW →</button></div>
 <div id="adImageBox" style="display:none"><img id="adImgShow" src="logo.png"><p style="font-size:13px">Advert Banner</p></div>
 <div id="adVideoBox" style="display:none"><video id="adVideo" controls playsinline><source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4"></video><p style="font-size:12px">Video Advert - 7 to 10 seconds</p></div>
-</div></div>
+<div style="margin-top:14px"><button id="closeAdBtn" onclick="closeAd()">CANCEL ADVERT ✖</button><p id="waitText">Advert playing... Cancel will appear after it finishes</p></div>
+</div></div></div>
 
 <script>
 var reqCount=0, swipeCount=0, adTimerInt=null, adStarted=false;
@@ -102,19 +108,17 @@ function goAdmin(){hideAll();document.getElementById('admin').style.display='blo
 function openMenu(){document.getElementById('side').classList.add('open')}function closeMenu(){document.getElementById('side').classList.remove('open')}
 function toggleEye(id,btn){var f=document.getElementById(id);if(f.type==='password'){f.type='text';btn.innerText='🙈';}else{f.type='password';btn.innerText='👁️';}}
 function enterLove(){document.getElementById('loveForm').style.display='none';document.getElementById('loveBrowse').style.display='block';alert('Welcome '+(document.getElementById('myName').value||'to Find Love')+'! You are IN.');startAdTimer();}
-function sendReq(b){reqCount++;swipeCount++;updateSwipe();b.innerText='Sent ✅';if(reqCount>3){alert('You have used your 3 free chats. Verify to get unlimited.');}if(swipeCount>=4){showStickyAd();swipeCount=0;updateSwipe();}}
-function updateSwipe(){var el=document.getElementById('swipeCount');if(el)el.innerText='Swipes: '+swipeCount+' / 4';}
-function startAdTimer(){if(adStarted)return;adStarted=true;setTimeout(function(){showStickyAd();},20000);}
-function showStickyAd(){var a=document.getElementById('stickyAd');if(!a)return;a.style.display='block';var sec=10;document.getElementById('adTimer').innerText=sec+'s';clearInterval(adTimerInt);adTimerInt=setInterval(function(){sec--;if(sec<=0){document.getElementById('adTimer').innerText='Close ✖';clearInterval(adTimerInt);}else{document.getElementById('adTimer').innerText=sec+'s';}},1000);}
-function closeAd(){document.getElementById('stickyAd').style.display='none';var v=document.getElementById('adVideo');if(v)v.pause();setTimeout(function(){showStickyAd();},20000);}
+function sendReq(b){reqCount++;swipeCount++;updateSwipe();b.innerText='Sent ✅';if(reqCount>3){alert('You have used your 3 free chats. Verify to get unlimited.');}if(swipeCount>=4){showMiddleAd();swipeCount=0;updateSwipe();}}
+function updateSwipe(){var el=document.getElementById('swipeCount');if(el)el.innerText='Chats: '+swipeCount+' / 4';}
+function startAdTimer(){if(adStarted)return;adStarted=true;setTimeout(function(){showMiddleAd();},20000);}
+function showMiddleAd(){var o=document.getElementById('adOverlay');if(!o)return;o.style.display='flex';document.getElementById('closeAdBtn').style.display='none';document.getElementById('waitText').style.display='block';var sec=10;document.getElementById('adTimer').innerText='Playing... '+sec+'s';clearInterval(adTimerInt);adTimerInt=setInterval(function(){sec--;if(sec<=0){document.getElementById('adTimer').innerText='Finished ✅';document.getElementById('closeAdBtn').style.display='inline-block';document.getElementById('waitText').style.display='none';clearInterval(adTimerInt);}else{document.getElementById('adTimer').innerText='Playing... '+sec+'s';}},1000);var v=document.getElementById('adVideo');if(document.getElementById('adVideoBox').style.display!=='none'){v.currentTime=0;v.play();}}
+function closeAd(){document.getElementById('adOverlay').style.display='none';var v=document.getElementById('adVideo');if(v)v.pause();setTimeout(function(){showMiddleAd();},20000);}
 function changeAdType(){var t=document.getElementById('adType').value;document.getElementById('adTextBox').style.display=t==='text'?'block':'none';document.getElementById('adImageBox').style.display=t==='image'?'block':'none';document.getElementById('adVideoBox').style.display=t==='video'?'block':'none';}
 function saveAd(){var txt=document.getElementById('adText').value;if(txt)document.getElementById('adTextShow').innerText=txt;var img=document.getElementById('adImage').value;if(img)document.getElementById('adImgShow').src=img;alert('Advert Saved!');}
 function submitVerify(){document.getElementById('verifyMsg').style.display='block';document.getElementById('adminVerify').innerText='New Verification Request - Waiting';alert('Verification submitted. You can still use Find Love while waiting.');}
 function approveVerify(){document.getElementById('myStatus').innerText='(Verified ✅ - Full Access)';document.getElementById('myStatus').style.color='green';alert('User Verified - Blue Tick Given!');}
 function submitScam(){var t=document.getElementById('scamText').value;var w=t.trim().split(/\s+/).length;if(w>50){alert('Too long! Max 50 words. You wrote '+w);return;}document.getElementById('adminScam').innerText=t;alert('Scam Report sent to Admin.');}
 if(location.hash==='#admin'){document.getElementById('adminBtn').style.display='block';}
-// Extra safety: if FIND LOVE clicked, force show
-document.getElementById('btnLove').addEventListener('click', function(){var l=document.getElementById('love');if(l)l.style.display='block';});
 </script>
 <div class="side" id="side"><b>Menu</b><span style="float:right;cursor:pointer" onclick="closeMenu()">X</span><hr><p onclick="goHome();closeMenu()">HOME</p><p onclick="goNews();closeMenu()">NEWS</p><p onclick="goLove();closeMenu()">FIND LOVE</p><p onclick="goAdv();closeMenu()">ADVERTISE</p></div>
 </body></html>

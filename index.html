@@ -22,8 +22,8 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 .btn-gold{background:#FFB300;color:#000;border:0;padding:12px;border-radius:25px;font-weight:900;width:100%;cursor:pointer}
 .warn{background:#FFE0E0;border:2px solid red;padding:14px;border-radius:12px;text-align:center;font-weight:900;color:#B00000}
 .profile-card{display:flex;gap:10px;border:1px solid #eee;border-radius:12px;padding:10px;margin:8px 0;align-items:center}
+.profile-card img{width:60px;height:60px;border-radius:50%;object-fit:cover}
 .side{position:fixed;left:-260px;top:0;width:250px;height:100%;background:#fff;z-index:100;transition:.3s;padding:14px}.side.open{left:0}
-/* STICKING ADVERT - LESS THAN HALF SCREEN */
 #stickyAd{position:fixed;left:8px;right:8px;bottom:8px;z-index:200;background:#fff;border:2px solid #FF9800;border-radius:14px;box-shadow:0 4px 20px rgba(0,0,0,.3);display:none;max-height:42vh;overflow:hidden}
 #stickyAd .adHead{display:flex;justify-content:space-between;align-items:center;background:#FFF8E1;padding:6px 10px;font-size:12px;font-weight:900;color:#E65100}
 #stickyAd .adBody{padding:8px;text-align:center}
@@ -35,14 +35,18 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 <div class="header-wrap"><div class="header-wrap2">
 <header><span class="hamb" onclick="openMenu()">☰</span><img class="logo-img" src="logo.png"><div class="logo-name">MySureLink</div><div class="icons"><span class="chat-blue" onclick="alert('Chat')"><i></i><i></i><i></i></span><span class="bell" onclick="alert('Notifications')">🔔</span></div></header>
 </div></div>
-<nav><button class="active" onclick="showTab(this,'home')">HOME</button><button onclick="showTab(this,'news')">NEWS</button><button onclick="showTab(this,'love')">FIND LOVE</button><button onclick="showTab(this,'advertise')">ADVERTISE</button><button id="adminBtn" class="admin-btn" onclick="showTab(this,'admin')">ADMIN 👑</button></nav>
+<nav>
+<button id="btnHome" class="active" onclick="goHome()">HOME</button>
+<button id="btnNews" onclick="goNews()">NEWS</button>
+<button id="btnLove" onclick="goLove()">FIND LOVE</button>
+<button id="btnAdv" onclick="goAdv()">ADVERTISE</button>
+<button id="adminBtn" class="admin-btn" onclick="goAdmin()">ADMIN 👑</button>
+</nav>
 
-<div id="home" class="tab"><div class="ad-box"><div style="font-size:22px;font-weight:900;color:#E65100">📢 ADVERTISE HERE</div><p>Reach thousands on MySureLink.</p><button class="ad-btn" onclick="showTab(document.querySelectorAll('nav button')[3],'advertise')">POST YOUR ADVERT →</button></div><div class="box"><h3>Welcome to MySureLink</h3><p>Tap FIND LOVE. After 20 seconds, sticking advert will appear at bottom. Swipe / tap Chat 4 times, it appears again.</p>
-<!-- EYE TOGGLE DEMO - FOR MAIN ACCOUNT / LOGIN -->
-<p style="font-size:13px;margin-top:14px"><b>👁 Eye Toggle Demo (for Login / Create Account):</b></p><div style="position:relative"><input id="passDemo" type="password" placeholder="Password - tap eye to see"><button class="eyeBtn" onclick="toggleEye('passDemo',this)">👁️</button></div></div></div>
+<div id="home" class="tab"><div class="ad-box"><div style="font-size:22px;font-weight:900;color:#E65100">📢 ADVERTISE HERE</div><p>Reach thousands on MySureLink.</p><button class="ad-btn" onclick="goAdv()">POST YOUR ADVERT →</button></div><div class="box"><h3>Welcome to MySureLink</h3><p>Tap FIND LOVE. After 20 seconds, sticking advert will appear at bottom.</p><p style="font-size:13px;margin-top:14px"><b>👁 Eye Toggle Demo:</b></p><div style="position:relative"><input id="passDemo" type="password" placeholder="Password - tap eye to see"><button class="eyeBtn" onclick="toggleEye('passDemo',this)">👁️</button></div></div></div>
+
 <div id="news" class="tab" style="display:none"><div class="box"><h3>📰 NEWS</h3><p>News will show here.</p></div></div>
 
-<!-- FIND LOVE SIMPLE + ADVERT -->
 <div id="love" class="tab" style="display:none">
 <div class="box"><div class="warn">⚠️ THIS PLATFORM IS ONLY FOR LOVE SEARCH AND NOT FOR BUSINESS DISCUSSIONS OR BEGGING FOR FINANCIAL HELP. SCAMMERS, KEEP OFF.</div><br>
 <button class="btn-red" onclick="document.getElementById('scamBox').style.display='block'">ARE YOU SCAMMED? FILL THIS SCAM ALERT FORM</button>
@@ -61,9 +65,15 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 <button class="btn-green" onclick="enterLove()">ENTER FIND LOVE →</button></div>
 
 <div id="loveBrowse" class="box" style="display:none"><h3>❤️ Browse Profiles <span id="myStatus" style="font-size:13px;color:#E65100">(Unverified - Limited)</span></h3>
-<p style="font-size:13px">Swipe left/right on profiles or tap Chat. After 4 swipes, advert sticks. Also after 20 seconds, advert sticks. <span id="swipeCount" style="font-weight:900">Swipes: 0 / 4</span></p>
+<p style="font-size:13px">Swipe or tap Chat. After 4 swipes, advert sticks. <span id="swipeCount" style="font-weight:900">Swipes: 0 / 4</span></p>
 <div class="profile-card"><img src="logo.png"><div><b>Amara, 27 ✅</b><br><span style="font-size:13px">Lagos • Graduate • Marriage</span><br><span style="font-size:12px;color:green">● Online Now</span></div><button style="margin-left:auto" onclick="sendReq(this)">Chat</button></div>
 <div class="profile-card"><img src="logo.png"><div><b>Chidinma, 25</b><br><span style="font-size:13px">Abuja • HND • Relationship</span><br><span style="font-size:12px;color:green">● Online Now</span></div><button style="margin-left:auto" onclick="sendReq(this)">Chat</button></div>
 <div class="profile-card"><img src="logo.png"><div><b>Fatima, 29 ✅</b><br><span style="font-size:13px">Kano • Degree • Marriage</span><br><span style="font-size:12px;color:#999">○ Offline - 2h ago</span></div><button style="margin-left:auto" onclick="sendReq(this)">Chat</button></div>
 <div class="profile-card"><img src="logo.png"><div><b>Emeka, 31</b><br><span style="font-size:13px">Enugu • Degree • Marriage</span><br><span style="font-size:12px;color:green">● Online Now</span></div><button style="margin-left:auto" onclick="sendReq(this)">Chat</button></div>
-<div class="profile-card"><img src="logo.png"><div><b>Blessing, 24</b><br><span style="font-size:13px">Port Harcourt • OND • Friendship</span><br><span style="font-size:12px;color:green">● Online Now</span></
+<div class="profile-card"><img src="logo.png"><div><b>Blessing, 24</b><br><span style="font-size:13px">Port Harcourt • OND • Friendship</span><br><span style="font-size:12px;color:green">● Online Now</span></div><button style="margin-left:auto" onclick="sendReq(this)">Chat</button></div>
+<button class="btn-gold" onclick="document.getElementById('verifyBox').style.display='block'">⭐ VERIFY MY PICTURE + ADDRESS TO GET FULL ACCESS + BLUE TICK</button>
+<div id="verifyBox" style="display:none;margin-top:10px"><p><b>Verification - Optional, For Full Access</b></p><label>Upload Evidence of Address</label><input type="file"><label>Upload Picture Verification (Selfie)</label><input type="file"><button class="btn-green" onclick="submitVerify()">SUBMIT FOR VERIFICATION</button><p id="verifyMsg" style="display:none;color:green;font-weight:bold">Submitted. Admin will verify you. You can still use Find Love while waiting.</p></div>
+<p style="font-size:12px;color:#888;text-align:center;margin-top:10px">Never send money to anyone you meet here. If they ask for money, tap Scam Alert above.</p></div>
+</div>
+
+<div id="advertise" class="tab" style="display:none"><div class="box"><h3>📢 ADVERTISE</h3><p>Advert form - next step. Admin controls sticking advert below

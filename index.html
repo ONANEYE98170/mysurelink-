@@ -76,4 +76,45 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 <p style="font-size:12px;color:#888;text-align:center;margin-top:10px">Never send money to anyone you meet here. If they ask for money, tap Scam Alert above.</p></div>
 </div>
 
-<div id="advertise" class="tab" style="display:none"><div class="box"><h3>📢 ADVERTISE</h3><p>Advert form - next step. Admin controls sticking advert below
+<div id="advertise" class="tab" style="display:none"><div class="box"><h3>📢 ADVERTISE</h3><p>Advert form - next step. Admin controls sticking advert below.</p></div></div>
+<div id="admin" class="tab" style="display:none"><div class="box" style="border:2px solid gold"><h3>👑 ADMIN - Only You</h3>
+<p><b>📢 Sticking Advert Control</b></p>
+<select id="adType" onchange="changeAdType()"><option value="text">Text Advert</option><option value="image">Picture / Banner Advert</option><option value="video">Video Advert (7-10 sec)</option></select>
+<input id="adText" placeholder="Advert Text e.g. Buy Pure Honey - Call 080...">
+<input id="adImage" placeholder="Advert Picture Link">
+<button class="btn-green" onclick="saveAd()">SAVE ADVERT</button>
+<p><b>Verification Requests:</b></p><p id="adminVerify">No verification yet.</p><button class="btn-green" onclick="approveVerify()">GIVE BLUE TICK ✅</button><p>Scam Reports:</p><p id="adminScam">No scam report yet.</p></div></div>
+
+<div id="stickyAd"><div class="adHead"><span>📢 SPONSORED ADVERT</span><span><span id="adTimer">10s</span> &nbsp; <span onclick="closeAd()" style="cursor:pointer;font-size:18px">✖</span></span></div><div class="adBody">
+<div id="adTextBox"><b id="adTextShow">🍯 Buy Pure Original Honey - Delivery in Lagos! Call 0803-XXX-XXXX</b><br><button class="btn-green" style="margin-top:8px" onclick="alert('Advertiser contact - next step')">ORDER NOW →</button></div>
+<div id="adImageBox" style="display:none"><img id="adImgShow" src="logo.png"><p style="font-size:13px">Advert Banner</p></div>
+<div id="adVideoBox" style="display:none"><video id="adVideo" controls playsinline><source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4"></video><p style="font-size:12px">Video Advert - 7 to 10 seconds</p></div>
+</div></div>
+
+<script>
+var reqCount=0, swipeCount=0, adTimerInt=null, adStarted=false;
+function hideAll(){var tabs=document.getElementsByClassName('tab');for(var i=0;i<tabs.length;i++){tabs[i].style.display='none';}var btns=document.querySelectorAll('nav button');for(var j=0;j<btns.length;j++){btns[j].classList.remove('active');}}
+function goHome(){hideAll();document.getElementById('home').style.display='block';document.getElementById('btnHome').classList.add('active');window.scrollTo(0,0);}
+function goNews(){hideAll();document.getElementById('news').style.display='block';document.getElementById('btnNews').classList.add('active');window.scrollTo(0,0);}
+function goLove(){hideAll();document.getElementById('love').style.display='block';document.getElementById('btnLove').classList.add('active');window.scrollTo(0,0);startAdTimer();}
+function goAdv(){hideAll();document.getElementById('advertise').style.display='block';document.getElementById('btnAdv').classList.add('active');window.scrollTo(0,0);}
+function goAdmin(){hideAll();document.getElementById('admin').style.display='block';window.scrollTo(0,0);}
+function openMenu(){document.getElementById('side').classList.add('open')}function closeMenu(){document.getElementById('side').classList.remove('open')}
+function toggleEye(id,btn){var f=document.getElementById(id);if(f.type==='password'){f.type='text';btn.innerText='🙈';}else{f.type='password';btn.innerText='👁️';}}
+function enterLove(){document.getElementById('loveForm').style.display='none';document.getElementById('loveBrowse').style.display='block';alert('Welcome '+(document.getElementById('myName').value||'to Find Love')+'! You are IN.');startAdTimer();}
+function sendReq(b){reqCount++;swipeCount++;updateSwipe();b.innerText='Sent ✅';if(reqCount>3){alert('You have used your 3 free chats. Verify to get unlimited.');}if(swipeCount>=4){showStickyAd();swipeCount=0;updateSwipe();}}
+function updateSwipe(){var el=document.getElementById('swipeCount');if(el)el.innerText='Swipes: '+swipeCount+' / 4';}
+function startAdTimer(){if(adStarted)return;adStarted=true;setTimeout(function(){showStickyAd();},20000);}
+function showStickyAd(){var a=document.getElementById('stickyAd');if(!a)return;a.style.display='block';var sec=10;document.getElementById('adTimer').innerText=sec+'s';clearInterval(adTimerInt);adTimerInt=setInterval(function(){sec--;if(sec<=0){document.getElementById('adTimer').innerText='Close ✖';clearInterval(adTimerInt);}else{document.getElementById('adTimer').innerText=sec+'s';}},1000);}
+function closeAd(){document.getElementById('stickyAd').style.display='none';var v=document.getElementById('adVideo');if(v)v.pause();setTimeout(function(){showStickyAd();},20000);}
+function changeAdType(){var t=document.getElementById('adType').value;document.getElementById('adTextBox').style.display=t==='text'?'block':'none';document.getElementById('adImageBox').style.display=t==='image'?'block':'none';document.getElementById('adVideoBox').style.display=t==='video'?'block':'none';}
+function saveAd(){var txt=document.getElementById('adText').value;if(txt)document.getElementById('adTextShow').innerText=txt;var img=document.getElementById('adImage').value;if(img)document.getElementById('adImgShow').src=img;alert('Advert Saved!');}
+function submitVerify(){document.getElementById('verifyMsg').style.display='block';document.getElementById('adminVerify').innerText='New Verification Request - Waiting';alert('Verification submitted. You can still use Find Love while waiting.');}
+function approveVerify(){document.getElementById('myStatus').innerText='(Verified ✅ - Full Access)';document.getElementById('myStatus').style.color='green';alert('User Verified - Blue Tick Given!');}
+function submitScam(){var t=document.getElementById('scamText').value;var w=t.trim().split(/\s+/).length;if(w>50){alert('Too long! Max 50 words. You wrote '+w);return;}document.getElementById('adminScam').innerText=t;alert('Scam Report sent to Admin.');}
+if(location.hash==='#admin'){document.getElementById('adminBtn').style.display='block';}
+// Extra safety: if FIND LOVE clicked, force show
+document.getElementById('btnLove').addEventListener('click', function(){var l=document.getElementById('love');if(l)l.style.display='block';});
+</script>
+<div class="side" id="side"><b>Menu</b><span style="float:right;cursor:pointer" onclick="closeMenu()">X</span><hr><p onclick="goHome();closeMenu()">HOME</p><p onclick="goNews();closeMenu()">NEWS</p><p onclick="goLove();closeMenu()">FIND LOVE</p><p onclick="goAdv();closeMenu()">ADVERTISE</p></div>
+</body></html>

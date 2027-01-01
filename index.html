@@ -168,4 +168,4 @@ function openServe(){openModal('serveModal');}function submitServe(){var t=docum
 function openComplaint(){openModal('complaintModal');}function submitComplaint(){var t=document.getElementById('complaintText').value;document.getElementById('adminComplaint').innerText=t;alert('Complaint Submitted.');closeModal('complaintModal');}function deleteComplaint(){document.getElementById('adminComplaint').innerText='No complaint yet.';alert('Complaint Deleted.');}
 </script>
 <div class="side" id="side"><b>Menu</b><span style="float:right;cursor:pointer" onclick="closeMenu()">X</span><hr><p onclick="needLogin('circles');closeMenu()">👥 Circles</p><p onclick="needLogin('saved');closeMenu()">🔖 Saved</p><p onclick="needLogin('profile');closeMenu()">👤 Profile</p><p onclick="showPage('partnerAmb');closeMenu()">🤝 Partner With Us — Ambassador</p><p onclick="showPage('partnerCrew');closeMenu()">📰 Partner With Us — News Crew</p><p onclick="inviteFriends();closeMenu()">🔗 Invite Friends</p></div>
-</body></html>
+</body></html> 

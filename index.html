@@ -28,44 +28,9 @@ footer{background:#111;color:#fff;padding:12px 8px;text-align:center;margin-top:
 .tier{border:2px solid gold;border-radius:12px;padding:12px;margin:8px 0;background:#FFFDE7}
 </style></head>
 <body>
-<style>
-.hw{padding:5px;background:linear-gradient(90deg,red,orange,yellow,green,blue,indigo,violet);border-radius:12px;margin:4px}
-.hw2{padding:4px;background:linear-gradient(180deg,red,orange,yellow,green,blue,indigo,violet);border-radius:9px}
-header{background:#8a00d4;padding:8px;display:flex;align-items:center;gap:8px;border-radius:7px}
-.hamb{font-size:26px;color:#0026FF;cursor:pointer;font-weight:900}
-.logo-img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff;cursor:pointer}
-.logo-name{font-size:24px;font-weight:900;color:#fff;text-shadow:0 2px 6px #000;cursor:pointer}
-.hbtn{border:0;border-radius:20px;padding:7px 10px;font-weight:900;font-size:16px;cursor:pointer;background:#fff;color:#6a0dad}
-nav{background:#fff;padding:8px;display:flex;gap:8px;overflow-x:auto;white-space:nowrap}
-nav button{border:0;background:#f5f0ff;color:#6a0dad;font-weight:bold;padding:10px 16px;cursor:pointer;flex-shrink:0;border-radius:20px;font-size:14px}
-nav button.active{background:#00C853;color:#fff}
-nav button#btnAdv{background:#00C853;color:#fff}
-nav button.admin-btn{background:#000;color:#FFD700;display:none}
-</style>
-
-<div class="hw"><div class="hw2"><header>
-<span class="hamb" onclick="openMenu()">☰</span>
-<img class="logo-img" src="logo.png" onclick="tapLogo()">
-<div class="logo-name" onclick="tapLogo()">MySureLink</div>
-<div style="margin-left:auto;display:flex;gap:6px;align-items:center">
-<button class="hbtn" onclick="openSearch()">🔍</button>
-<button class="hbtn" onclick="openChat()">💬</button>
-<button class="hbtn" onclick="openNotifs()">🔔</button>
-</div>
-</header></div></div>
-
-<div id="userBar" style="background:#fff;padding:6px 12px;font-size:13px;font-weight:900;color:#6a0dad;display:flex;justify-content:space-between;align-items:center">
-<span>👤 <span id="topUsername">Guest — Not Logged In</span></span>
-<span id="userBarRight"><button class="btn-grey" onclick="openLogin()">Login</button> <button class="btn-grey" onclick="openCreate()">Create Account</button></span>
-</div>
-
-<nav>
-<button id="btnHome" class="active" onclick="showPage('home','btnHome')">HOME</button>
-<button id="btnNews" onclick="showPage('news','btnNews')">NEWS</button>
-<button id="btnLove" onclick="showPage('love','btnLove')">FIND LOVE</button>
-<button id="btnAdv" onclick="showPage('advertise','btnAdv')">ADVERTISE</button>
-<button id="adminBtn" class="admin-btn" onclick="showPage('admin','adminBtn')">ADMIN 👑</button>
-</nav>
+<div class="hw"><div class="hw2"><header><span class="hamb" onclick="openMenu()">☰</span><img class="logo-img" src="logo.png" onclick="tapLogo()"><div class="logo-name" onclick="tapLogo()">MySureLink</div><div style="margin-left:auto;display:flex;gap:5px"><button class="hbtn" onclick="openSearch()">🔍</button><button class="hbtn" onclick="openChat()">💬</button><button class="hbtn" onclick="openNotifs()">🔔</button></div></header></div></div>
+<div id="userBar"><span>👤 <span id="topUsername">Guest — Not Logged In</span></span><span id="userBarRight"><button class="btn-grey" onclick="openLogin()">Login</button> <button class="btn-grey" onclick="openCreate()">Create Account</button></span></div>
+<nav><button id="btnHome" class="active" onclick="showPage('home','btnHome')">HOME</button><button id="btnLove" onclick="showPage('love','btnLove')">FIND LOVE</button><button id="btnAdv" onclick="showPage('advertise','btnAdv')">ADVERTISE</button><button id="btnNews" onclick="showPage('news','btnNews')">NEWS</button><button id="adminBtn" class="admin-btn" onclick="showPage('admin','adminBtn')">ADMIN 👑</button></nav>
 
 <div id="home" class="page"><div class="ad-box"><div style="font-size:22px;font-weight:900;color:#E65100">📢 ADVERTISE HERE</div><p>Reach thousands on MySureLink.</p><button class="ad-btn" onclick="showPage('advertise','btnAdv')">POST YOUR ADVERT →</button></div>
 <div class="pinned"><b>📌 PINNED ADVERT</b><br><span id="pinnedText">Advertise Here — Pinned Advert stays / keeps coming back as you scroll.</span><br><button class="btn-green" style="margin-top:6px" onclick="showPage('advertise','btnAdv')">ORDER NOW →</button></div>
@@ -168,4 +133,4 @@ function openServe(){openModal('serveModal');}function submitServe(){var t=docum
 function openComplaint(){openModal('complaintModal');}function submitComplaint(){var t=document.getElementById('complaintText').value;document.getElementById('adminComplaint').innerText=t;alert('Complaint Submitted.');closeModal('complaintModal');}function deleteComplaint(){document.getElementById('adminComplaint').innerText='No complaint yet.';alert('Complaint Deleted.');}
 </script>
 <div class="side" id="side"><b>Menu</b><span style="float:right;cursor:pointer" onclick="closeMenu()">X</span><hr><p onclick="needLogin('circles');closeMenu()">👥 Circles</p><p onclick="needLogin('saved');closeMenu()">🔖 Saved</p><p onclick="needLogin('profile');closeMenu()">👤 Profile</p><p onclick="showPage('partnerAmb');closeMenu()">🤝 Partner With Us — Ambassador</p><p onclick="showPage('partnerCrew');closeMenu()">📰 Partner With Us — News Crew</p><p onclick="inviteFriends();closeMenu()">🔗 Invite Friends</p></div>
-</body></html> 
+</body></html>

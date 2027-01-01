@@ -24,7 +24,6 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 .profile-card{display:flex;gap:10px;border:1px solid #eee;border-radius:12px;padding:10px;margin:8px 0;align-items:center}
 .profile-card img{width:60px;height:60px;border-radius:50%;object-fit:cover}
 .side{position:fixed;left:-260px;top:0;width:250px;height:100%;background:#fff;z-index:100;transition:.3s;padding:14px}.side.open{left:0}
-/* MIDDLE STICKING ADVERT - NO DARK BACKGROUND */
 #adOverlay{position:fixed;top:0;left:0;right:0;bottom:0;background:transparent;z-index:500;display:none;align-items:center;justify-content:center;padding:16px;pointer-events:none}
 #centerAd{background:#fff;border:3px solid #FF9800;border-radius:18px;width:100%;max-width:360px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45);pointer-events:auto}
 #centerAd .adHead{display:flex;justify-content:space-between;align-items:center;background:#FFF8E1;padding:10px 12px;font-size:12px;font-weight:900;color:#E65100}
@@ -34,6 +33,7 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 #closeAdBtn{display:none;background:#111;color:#fff;border:0;padding:10px 18px;border-radius:20px;font-weight:900;cursor:pointer}
 #waitText{font-size:12px;color:#888;margin-top:8px}
 .eyeBtn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;cursor:pointer}
+.checkRow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.checkRow label{background:#f5f0ff;padding:10px 14px;border-radius:20px;font-size:14px;font-weight:bold;cursor:pointer}.checkRow input{width:auto;margin:0}
 </style></head>
 <body>
 <div class="header-wrap"><div class="header-wrap2">
@@ -47,7 +47,7 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 <button id="adminBtn" class="admin-btn" onclick="goAdmin()">ADMIN 👑</button>
 </nav>
 
-<div id="home" class="tab"><div class="ad-box"><div style="font-size:22px;font-weight:900;color:#E65100">📢 ADVERTISE HERE</div><p>Reach thousands on MySureLink.</p><button class="ad-btn" onclick="goAdv()">POST YOUR ADVERT →</button></div><div class="box"><h3>Welcome to MySureLink</h3><p>Tap FIND LOVE. After 20 seconds, advert sticks in MIDDLE. No dark background. Cancel appears only after it finishes.</p><p style="font-size:13px;margin-top:14px"><b>👁 Eye Toggle Demo:</b></p><div style="position:relative"><input id="passDemo" type="password" placeholder="Password - tap eye to see"><button class="eyeBtn" onclick="toggleEye('passDemo',this)">👁️</button></div></div></div>
+<div id="home" class="tab"><div class="ad-box"><div style="font-size:22px;font-weight:900;color:#E65100">📢 ADVERTISE HERE</div><p>Reach thousands on MySureLink.</p><button class="ad-btn" onclick="goAdv()">POST YOUR ADVERT →</button></div><div class="box"><h3>Welcome to MySureLink</h3><p>Tap FIND LOVE. After 20 seconds, advert sticks in MIDDLE. No dark background.</p><p style="font-size:13px;margin-top:14px"><b>👁 Eye Toggle Demo:</b></p><div style="position:relative"><input id="passDemo" type="password" placeholder="Password - tap eye to see"><button class="eyeBtn" onclick="toggleEye('passDemo',this)">👁️</button></div></div></div>
 
 <div id="news" class="tab" style="display:none"><div class="box"><h3>📰 NEWS</h3><p>News will show here.</p></div></div>
 
@@ -56,7 +56,6 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 <button class="btn-red" onclick="document.getElementById('scamBox').style.display='block'">ARE YOU SCAMMED? FILL THIS SCAM ALERT FORM</button>
 <div id="scamBox" style="display:none;margin-top:10px"><textarea id="scamText" placeholder="Report in not more than 50 words..."></textarea><button class="btn-green" onclick="submitScam()">SEND SCAM REPORT TO ADMIN</button></div>
 <p style="font-size:13px;text-align:center;color:#666">💡 You can use Find Love now. Verify later to get full access + Blue Tick ✅</p></div>
-
 <div id="loveForm" class="box"><h3>❤️ Find Love - Fill Form & Enter</h3>
 <input id="myName" placeholder="Your Name"><input type="file" accept="image/*"><p style="font-size:12px;color:#666">Profile Picture</p>
 <input type="number" placeholder="Age"><input placeholder="State of Origin"><input placeholder="City"><input placeholder="Town (optional)"><input placeholder="Country">
@@ -67,27 +66,36 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 <select><option>I Want: Female / Male</option><option>Female</option><option>Male</option></select>
 <input placeholder="Age Range Wanted e.g. 25 - 35"><input placeholder="Educational Achievement Wanted"><input placeholder="Religion Wanted"><input placeholder="Location Wanted">
 <button class="btn-green" onclick="enterLove()">ENTER FIND LOVE →</button></div>
-
 <div id="loveBrowse" class="box" style="display:none"><h3>❤️ Browse Profiles <span id="myStatus" style="font-size:13px;color:#E65100">(Unverified - Limited)</span></h3>
 <p style="font-size:13px">Tap Chat. After 4 chats, middle advert sticks. <span id="swipeCount" style="font-weight:900">Chats: 0 / 4</span></p>
 <div class="profile-card"><img src="logo.png"><div><b>Amara, 27 ✅</b><br><span style="font-size:13px">Lagos • Graduate • Marriage</span><br><span style="font-size:12px;color:green">● Online Now</span></div><button style="margin-left:auto" onclick="sendReq(this)">Chat</button></div>
 <div class="profile-card"><img src="logo.png"><div><b>Chidinma, 25</b><br><span style="font-size:13px">Abuja • HND • Relationship</span><br><span style="font-size:12px;color:green">● Online Now</span></div><button style="margin-left:auto" onclick="sendReq(this)">Chat</button></div>
 <div class="profile-card"><img src="logo.png"><div><b>Fatima, 29 ✅</b><br><span style="font-size:13px">Kano • Degree • Marriage</span><br><span style="font-size:12px;color:#999">○ Offline - 2h ago</span></div><button style="margin-left:auto" onclick="sendReq(this)">Chat</button></div>
-<div class="profile-card"><img src="logo.png"><div><b>Emeka, 31</b><br><span style="font-size:13px">Enugu • Degree • Marriage</span><br><span style="font-size:12px;color:green">● Online Now</span></div><button style="margin-left:auto" onclick="sendReq(this)">Chat</button></div>
-<div class="profile-card"><img src="logo.png"><div><b>Blessing, 24</b><br><span style="font-size:13px">Port Harcourt • OND • Friendship</span><br><span style="font-size:12px;color:green">● Online Now</span></div><button style="margin-left:auto" onclick="sendReq(this)">Chat</button></div>
 <button class="btn-gold" onclick="document.getElementById('verifyBox').style.display='block'">⭐ VERIFY MY PICTURE + ADDRESS TO GET FULL ACCESS + BLUE TICK</button>
 <div id="verifyBox" style="display:none;margin-top:10px"><p><b>Verification - Optional, For Full Access</b></p><label>Upload Evidence of Address</label><input type="file"><label>Upload Picture Verification (Selfie)</label><input type="file"><button class="btn-green" onclick="submitVerify()">SUBMIT FOR VERIFICATION</button><p id="verifyMsg" style="display:none;color:green;font-weight:bold">Submitted. Admin will verify you. You can still use Find Love while waiting.</p></div>
 <p style="font-size:12px;color:#888;text-align:center;margin-top:10px">Never send money to anyone you meet here. If they ask for money, tap Scam Alert above.</p></div>
 </div>
 
-<div id="advertise" class="tab" style="display:none"><div class="box"><h3>📢 ADVERTISE</h3><p>Advert form - next step. Admin controls middle advert below.</p></div></div>
-<div id="admin" class="tab" style="display:none"><div class="box" style="border:2px solid gold"><h3>👑 ADMIN - Only You</h3>
-<p><b>📢 Middle Advert Control</b></p>
-<select id="adType" onchange="changeAdType()"><option value="text">Text Advert</option><option value="image">Picture / Banner Advert</option><option value="video">Video Advert (7-10 sec)</option></select>
-<input id="adText" placeholder="Advert Text e.g. Buy Pure Honey - Call 080...">
-<input id="adImage" placeholder="Advert Picture Link">
-<button class="btn-green" onclick="saveAd()">SAVE ADVERT</button>
-<p><b>Verification Requests:</b></p><p id="adminVerify">No verification yet.</p><button class="btn-green" onclick="approveVerify()">GIVE BLUE TICK ✅</button><p>Scam Reports:</p><p id="adminScam">No scam report yet.</p></div></div>
+<!-- ADVERTISE FORM - PER SPEC -->
+<div id="advertise" class="tab" style="display:none">
+<div class="box"><h3>📢 ADVERTISE ON MySureLink</h3><p style="font-size:13px">Fill form → Admin reviews + billing conversation → Admin ticks where to feature → Go Live. No advert goes live without Admin approval.</p>
+<input id="advOrg" placeholder="Organization / Business Name"><input id="advWhats" placeholder="WhatsApp Number"><input id="advProduct" placeholder="Product to Advertise"><textarea id="advContent" placeholder="Advert Content - What should people see?"></textarea>
+<p><b>Kind of Advert — Must Specify:</b></p>
+<select id="advKind"><option>Text</option><option>Picture</option><option>Banner</option><option>7 to 10 seconds Video</option></select>
+<input type="file" accept="image/*,video/*"><p style="font-size:12px;color:#666">Upload Picture / Banner / Video (7-10 sec)</p>
+<p><b>Where to Feature Advert: (Your wish - Admin will confirm)</b></p>
+<div class="checkRow"><label><input type="checkbox" value="Feed"> Feed</label><label><input type="checkbox" value="Circles"> Circles</label><label><input type="checkbox" value="Find Love"> Find Love</label><label><input type="checkbox" value="News"> News</label></div>
+<button class="btn-green" onclick="submitAdvert()">SUBMIT ADVERT FOR REVIEW →</button><p id="advSent" style="display:none;color:green;font-weight:bold">✅ Sent to Admin. Admin will contact you on WhatsApp for review + billing. Advert will NOT go live until Admin approves.</p></div>
+</div>
+
+<!-- ADMIN - CONTROL PANEL -->
+<div id="admin" class="tab" style="display:none"><div class="box" style="border:2px solid gold"><h3>👑 ADMIN - Control Panel - Only You</h3>
+<p><b>📢 New Advert Requests - Review + Billing:</b></p><p id="adminAdv">No advert request yet.</p>
+<p><b>Tick Where Advert Is To Feature:</b></p>
+<div class="checkRow"><label><input type="checkbox" id="tickAll" onclick="tickAllBoxes(this)"> ALL</label><label><input type="checkbox" class="tickPlace" value="HOME"> HOME</label><label><input type="checkbox" class="tickPlace" value="FIND LOVE"> FIND LOVE</label><label><input type="checkbox" class="tickPlace" value="NEWS"> NEWS</label></div>
+<button class="btn-green" onclick="goLiveAdvert()">✅ APPROVE + GO LIVE</button><button class="btn-red" style="margin-top:8px" onclick="rejectAdvert()">❌ REJECT ADVERT</button><p id="liveMsg" style="display:none;color:green;font-weight:bold">✅ Advert is now LIVE in selected places. It will show as middle advert.</p>
+<hr><p><b>📢 Current Live Advert Content:</b></p><input id="adText" placeholder="Live Advert Text"><input id="adImage" placeholder="Live Advert Picture Link"><select id="adType" onchange="changeAdType()"><option value="text">Text</option><option value="image">Picture / Banner</option><option value="video">Video (7-10 sec)</option></select><button class="btn-green" onclick="saveAd()">SAVE LIVE ADVERT</button>
+<hr><p><b>Verification Requests:</b></p><p id="adminVerify">No verification yet.</p><button class="btn-green" onclick="approveVerify()">GIVE BLUE TICK ✅</button><p>Scam Reports:</p><p id="adminScam">No scam report yet.</p><p style="font-size:12px;color:#888">Admin can: Approve / Reject News & Adverts • Remove user, post, comment, advert • Suspend / Ban user • Delete post, comment, or account.</p></div></div>
 
 <!-- MIDDLE STICKING ADVERT - NO DARK -->
 <div id="adOverlay"><div id="centerAd"><div class="adHead"><span>📢 SPONSORED ADVERT</span><span id="adTimer">Playing... 10s</span></div><div class="adBody">
@@ -118,6 +126,10 @@ function saveAd(){var txt=document.getElementById('adText').value;if(txt)documen
 function submitVerify(){document.getElementById('verifyMsg').style.display='block';document.getElementById('adminVerify').innerText='New Verification Request - Waiting';alert('Verification submitted. You can still use Find Love while waiting.');}
 function approveVerify(){document.getElementById('myStatus').innerText='(Verified ✅ - Full Access)';document.getElementById('myStatus').style.color='green';alert('User Verified - Blue Tick Given!');}
 function submitScam(){var t=document.getElementById('scamText').value;var w=t.trim().split(/\s+/).length;if(w>50){alert('Too long! Max 50 words. You wrote '+w);return;}document.getElementById('adminScam').innerText=t;alert('Scam Report sent to Admin.');}
+function submitAdvert(){var org=document.getElementById('advOrg').value||'Business';var prod=document.getElementById('advProduct').value||'';var kind=document.getElementById('advKind').value;var whats=document.getElementById('advWhats').value||'';document.getElementById('advSent').style.display='block';document.getElementById('adminAdv').innerText=org+' | Product: '+prod+' | Kind: '+kind+' | WhatsApp: '+whats+' | Content: '+document.getElementById('advContent').value;var c=document.getElementById('advContent').value;if(c)document.getElementById('adTextShow').innerText=c;alert('Advert Submitted to Admin for Review + Billing.');}
+function tickAllBoxes(cb){var boxes=document.querySelectorAll('.tickPlace');for(var i=0;i<boxes.length;i++){boxes[i].checked=cb.checked;}}
+function goLiveAdvert(){var places=[];var boxes=document.querySelectorAll('.tickPlace');for(var i=0;i<boxes.length;i++){if(boxes[i].checked)places.push(boxes[i].value);}if(document.getElementById('tickAll').checked)places=['ALL'];if(places.length===0){alert('Tick where advert is to feature: ALL / HOME / FIND LOVE / NEWS first');return;}document.getElementById('liveMsg').style.display='block';document.getElementById('liveMsg').innerText='✅ Advert is now LIVE in: '+places.join(', ')+'. It will show as middle advert.';alert('Advert Approved + GO LIVE in: '+places.join(', '));}
+function rejectAdvert(){document.getElementById('adminAdv').innerText='Rejected.';document.getElementById('liveMsg').style.display='none';alert('Advert Rejected.');}
 if(location.hash==='#admin'){document.getElementById('adminBtn').style.display='block';}
 </script>
 <div class="side" id="side"><b>Menu</b><span style="float:right;cursor:pointer" onclick="closeMenu()">X</span><hr><p onclick="goHome();closeMenu()">HOME</p><p onclick="goNews();closeMenu()">NEWS</p><p onclick="goLove();closeMenu()">FIND LOVE</p><p onclick="goAdv();closeMenu()">ADVERTISE</p></div>

@@ -59,17 +59,18 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 <div class="box"><h3>🔥 Latest News</h3><div id="homeNews"><p style="font-size:13px;color:#888">No news yet.</p></div><button class="btn-blue" onclick="goNews()">SEE ALL NEWS →</button></div>
 <div class="box"><h3>Welcome to MySureLink</h3><p>Tap FIND LOVE. Advert sticks in MIDDLE only in Find Love.</p><p style="font-size:13px;margin-top:14px"><b>👁 Eye Toggle Demo:</b></p><div style="position:relative"><input id="passDemo" type="password" placeholder="Password - tap eye to see"><button class="eyeBtn" onclick="toggleEye('passDemo',this)">👁️</button></div></div></div>
 
-<!-- NEWS - CLEAN, NO NAME/LOCATION, NO RULE TEXT -->
 <div id="news" class="tab" style="display:none">
 <div class="box"><h3>📰 NEWS</h3>
 <div class="cat-row"><button class="active" onclick="filterNews(this,'ALL')">ALL</button><button onclick="filterNews(this,'EDUCATION')">EDUCATION</button><button onclick="filterNews(this,'SPORTS')">SPORTS</button><button onclick="filterNews(this,'BUSINESS AND ECONOMY')">BUSINESS AND ECONOMY</button><button onclick="filterNews(this,'LIFE')">LIFE</button><button onclick="filterNews(this,'RELIGION')">RELIGION</button><button onclick="filterNews(this,'POLITICS')">POLITICS</button><button onclick="filterNews(this,'HEALTH')">HEALTH</button><button onclick="filterNews(this,'NATURE')">NATURE</button><button onclick="filterNews(this,'ENTERTAINMENT')">ENTERTAINMENT</button></div>
 <div id="newsList"><div class="news-card" data-cat="GENERAL"><img src="logo.png"><div class="np"><b>Welcome to MySureLink News</b><br><span style="font-size:12px;color:#888">General</span><p style="font-size:14px">Stay informed. Admin approves every story before it goes live.</p><button class="btn-blue" onclick="shareNews('Welcome to MySureLink News')">🔗 COPY SHAREABLE LINK</button><input placeholder="Write a comment..."><button onclick="tryComment()">POST COMMENT</button></div></div></div>
 
-<!-- STICKY MIDDLE ADVERT IN NEWS - DOES NOT SCROLL AWAY, DOES NOT OVERLAP -->
 <div id="newsMidAd" class="news-mid-ad"><div class="adHead"><span>📢 SPONSORED ADVERT</span><span id="newsAdTimer">Playing... 10s</span></div><div style="padding:12px"><b id="newsAdText">📢 ADVERTISE HERE - Your Advert Could Be Here!</b><br><img id="newsAdImg" src="logo.png" style="display:none;margin-top:8px"><button class="btn-green" style="margin-top:10px" onclick="goAdv()">ORDER NOW →</button><div style="margin-top:10px"><button id="newsCloseBtn" onclick="closeNewsAd()" style="display:none;background:#111;color:#fff;border:0;padding:9px 16px;border-radius:20px;font-weight:900">CANCEL ADVERT ✖</button><p id="newsWaitText" style="font-size:12px;color:#888">Advert playing... Cancel will appear after it finishes.</p></div></div></div>
 
+<!-- NEWS CREATION - SUBJECT FIRST, THEN TITLE, THEN BODY -->
 <div class="box"><h3>✍️ News Creation (News Crew / Admin)</h3>
-<input id="newsTitle" placeholder="Title Box - News Title"><select id="newsCat"><option>EDUCATION</option><option>SPORTS</option><option>BUSINESS AND ECONOMY</option><option>LIFE</option><option>RELIGION</option><option>POLITICS</option><option>HEALTH</option><option>NATURE</option><option>ENTERTAINMENT</option></select><textarea id="newsContent" class="notepad" placeholder="Big Box like Notepad - Write full news body here..."></textarea><label>Pictorial or Video Evidence</label><input type="file" accept="image/*,video/*">
+<label><b>Subject</b></label><select id="newsCat"><option>EDUCATION</option><option>SPORTS</option><option>BUSINESS AND ECONOMY</option><option>LIFE</option><option>RELIGION</option><option>POLITICS</option><option>HEALTH</option><option>NATURE</option><option>ENTERTAINMENT</option></select>
+<label><b>Title</b></label><input id="newsTitle" placeholder="News Title">
+<label><b>Body of News</b></label><textarea id="newsContent" class="notepad" placeholder="Write full news body here..."></textarea><label>Pictorial or Video Evidence</label><input type="file" accept="image/*,video/*">
 <button class="btn-green" onclick="submitNews()">SUBMIT NEWS FOR REVIEW →</button><p id="newsSent" style="display:none;color:green;font-weight:bold">✅ Sent to Admin.</p></div>
 <div class="footer-ad"><b>📢 ADVERTS - FOOTER</b><br><span id="footerAdText">Advertise Here - Tap ADVERTISE to place your advert in NEWS footer.</span><br><button class="btn-green" style="margin-top:6px" onclick="goAdv()">PLACE ADVERT →</button></div>
 </div>
@@ -111,7 +112,7 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 </div>
 
 <div id="admin" class="tab" style="display:none"><div class="box" style="border:2px solid gold"><h3>👑 ADMIN - Control Panel - Only You</h3>
-<p style="font-size:12px;color:#666">Official / Admin Use Only: NEWS is FREE to read for anybody. Only MySureLink members who created account can comment. This rule is NOT shown to public.</p>
+<p style="font-size:12px;color:#666">Official / Admin Use Only: NEWS is FREE to read for anybody. Only MySureLink members who created account can comment.</p>
 <p><b>📰 News Waiting Review:</b></p><p id="adminNews">No news yet.</p>
 <div class="checkRow"><label><input type="checkbox" id="tickNewsAll" onclick="tickNewsBoxes(this)"> ALL</label><label><input type="checkbox" class="tickNews" value="HOME"> HOME</label><label><input type="checkbox" class="tickNews" value="FIND LOVE"> FIND LOVE</label><label><input type="checkbox" class="tickNews" value="NEWS"> NEWS</label></div>
 <button class="btn-blue" onclick="goLiveNews()">✅ APPROVE NEWS + GO LIVE</button><button class="btn-red" style="margin-top:8px" onclick="rejectNews()">❌ REJECT NEWS</button><p id="newsLiveMsg" style="display:none;color:green;font-weight:bold">✅ News is now LIVE.</p>

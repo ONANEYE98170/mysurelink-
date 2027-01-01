@@ -33,22 +33,20 @@ header{
   background-image:url('header-bg.jpg');
   background-size:cover;
   background-position:center;
-  padding:10px;
+  padding:12px 10px;
   display:flex;
   align-items:center;
   gap:8px;
   border-radius:12px;
-  min-height:64px;
+  min-height:70px;
+  margin:4px;
+  overflow:hidden;
 }
-.hamb{font-size:26px;color:#fff;cursor:pointer;font-weight:900;text-shadow:0 2px 4px #000}
-.logo-img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff;cursor:pointer}
-.logo-name{font-size:24px;font-weight:900;color:#fff;text-shadow:0 2px 6px #000;cursor:pointer}
-.hbtn{border:0;border-radius:20px;padding:7px 10px;font-weight:900;font-size:16px;cursor:pointer;background:#fff;color:#6a0dad}
-nav{background:#fff;padding:8px;display:flex;gap:8px;overflow-x:auto;white-space:nowrap}
-nav button{border:0;background:#f5f0ff;color:#6a0dad;font-weight:bold;padding:10px 16px;cursor:pointer;flex-shrink:0;border-radius:20px;font-size:14px}
-nav button.active{background:#00C853;color:#fff}
-nav button#btnAdv{background:#00C853;color:#fff}
-nav button.admin-btn{background:#000;color:#FFD700;display:none}
+.hamb{font-size:28px;color:#fff;cursor:pointer;font-weight:900;text-shadow:0 2px 4px #000}
+.logo-img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff;cursor:pointer;flex-shrink:0}
+.logo-name{font-size:32px;font-weight:900;color:#fff;text-shadow:0 2px 6px #000;cursor:pointer;white-space:nowrap;letter-spacing:0.5px}
+.hbtn{border:0;border-radius:20px;padding:7px 10px;font-weight:900;font-size:16px;cursor:pointer;background:#fff;color:#6a0dad;flex-shrink:0}
+nav{background:#fff;padding:8px;display:flex;gap:8px;overflow-x:auto;white-space:nowrap;margin-top:0}
 </style>
 
 <header>
@@ -61,7 +59,6 @@ nav button.admin-btn{background:#000;color:#FFD700;display:none}
 <button class="hbtn" onclick="openNotifs()">🔔</button>
 </div>
 </header>
-
 <nav>
 <button id="btnHome" class="active" onclick="showPage('home','btnHome')">HOME</button>
 <button id="btnNews" onclick="showPage('news','btnNews')">NEWS</button>

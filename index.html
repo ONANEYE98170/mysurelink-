@@ -4,8 +4,8 @@
 .header-wrap2{padding:4px;background:linear-gradient(180deg,red,orange,yellow,green,blue,indigo,violet);border-radius:9px}
 header{background-image:url('header-bg.jpg');background-color:#8a00d4;background-size:cover;background-position:center top;background-repeat:no-repeat;padding:8px 8px;display:flex;align-items:center;gap:8px;border-radius:7px;min-height:68px;height:68px;overflow:hidden;width:100%}
 .hamb{font-size:28px;color:#0026FF;cursor:pointer;padding:2px 6px;min-width:30px;font-weight:900;text-shadow:0 1px 2px #fff}
-.logo-img{width:48px;height:48px;min-width:48px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff}
-.logo-name{font-size:26px;font-weight:900;color:#fff;text-shadow:0 2px 6px #000,0 0 10px #000;white-space:nowrap}
+.logo-img{width:48px;height:48px;min-width:48px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff;cursor:pointer}
+.logo-name{font-size:26px;font-weight:900;color:#fff;text-shadow:0 2px 6px #000,0 0 10px #000;white-space:nowrap;cursor:pointer}
 .icons{margin-left:auto;display:flex;gap:10px;font-size:24px;cursor:pointer;flex-shrink:0;align-items:center}
 .chat-blue{width:34px;height:26px;background:#0026FF;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:3px;position:relative}
 .chat-blue i{width:4px;height:4px;background:#fff;border-radius:50%;display:block}
@@ -37,7 +37,7 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 </style></head>
 <body>
 <div class="header-wrap"><div class="header-wrap2">
-<header><span class="hamb" onclick="openMenu()">☰</span><img class="logo-img" src="logo.png"><div class="logo-name">MySureLink</div><div class="icons"><span class="chat-blue" onclick="alert('Chat')"><i></i><i></i><i></i></span><span class="bell" onclick="alert('Notifications')">🔔</span></div></header>
+<header><span class="hamb" onclick="openMenu()">☰</span><img class="logo-img" src="logo.png" onclick="tapLogo()"><div class="logo-name" onclick="tapLogo()">MySureLink</div><div class="icons"><span class="chat-blue" onclick="alert('Chat')"><i></i><i></i><i></i></span><span class="bell" onclick="alert('Notifications')">🔔</span></div></header>
 </div></div>
 <nav>
 <button id="btnHome" class="active" onclick="goHome()">HOME</button>
@@ -93,7 +93,8 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 <div class="checkRow"><label><input type="checkbox" id="tickAll" onclick="tickAllBoxes(this)"> ALL</label><label><input type="checkbox" class="tickPlace" value="HOME"> HOME</label><label><input type="checkbox" class="tickPlace" value="FIND LOVE"> FIND LOVE</label><label><input type="checkbox" class="tickPlace" value="NEWS"> NEWS</label></div>
 <button class="btn-green" onclick="goLiveAdvert()">✅ APPROVE + GO LIVE</button><button class="btn-red" style="margin-top:8px" onclick="rejectAdvert()">❌ REJECT ADVERT</button><p id="liveMsg" style="display:none;color:green;font-weight:bold">✅ Advert is now LIVE in selected places.</p>
 <hr><p><b>📢 Current Live Advert Content:</b></p><input id="adText" placeholder="Live Advert Text"><input id="adImage" placeholder="Live Advert Picture Link"><select id="adType" onchange="changeAdType()"><option value="text">Text</option><option value="image">Picture / Banner</option><option value="video">Video (7-10 sec)</option></select><button class="btn-green" onclick="saveAd()">SAVE LIVE ADVERT</button>
-<hr><p><b>Verification Requests:</b></p><p id="adminVerify">No verification yet.</p><button class="btn-green" onclick="approveVerify()">GIVE BLUE TICK ✅</button><p>Scam Reports:</p><p id="adminScam">No scam report yet.</p></div></div>
+<hr><p><b>Verification Requests:</b></p><p id="adminVerify">No verification yet.</p><button class="btn-green" onclick="approveVerify()">GIVE BLUE TICK ✅</button><p>Scam Reports:</p><p id="adminScam">No scam report yet.</p>
+<hr><p><b>🔑 Change Admin Password:</b></p><input id="newPass" type="password" placeholder="New Admin Password"><button class="btn-gold" onclick="changeAdminPass()">CHANGE PASSWORD</button></div></div>
 
 <div id="adOverlay"><div id="centerAd"><div class="adHead"><span>📢 SPONSORED ADVERT</span><span id="adTimer">Playing... 10s</span></div><div class="adBody">
 <div id="adTextBox"><b id="adTextShow" style="font-size:18px">🍯 Buy Pure Original Honey - Delivery in Lagos! Call 0803-XXX-XXXX</b><br><button class="btn-green" style="margin-top:12px" onclick="alert('Advertiser contact - next step')">ORDER NOW →</button></div>
@@ -103,9 +104,12 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 </div></div></div>
 
 <script>
-var reqCount=0, swipeCount=0, adTimerInt=null, adStarted=false, adTimeout=null;
+var reqCount=0, swipeCount=0, adTimerInt=null, adStarted=false, adTimeout=null, logoTaps=0, logoTimer=null;
+var ADMIN_PASS = localStorage.getItem('msl_admin_pass') || 'mysurelink2027';
 function hideAll(){var tabs=document.getElementsByClassName('tab');for(var i=0;i<tabs.length;i++){tabs[i].style.display='none';}var btns=document.querySelectorAll('nav button');for(var j=0;j<btns.length;j++){btns[j].classList.remove('active');}hideAdNow();}
 function hideAdNow(){var o=document.getElementById('adOverlay');if(o)o.style.display='none';clearInterval(adTimerInt);if(adTimeout)clearTimeout(adTimeout);var v=document.getElementById('adVideo');if(v)v.pause();}
+function tapLogo(){logoTaps++;clearTimeout(logoTimer);logoTimer=setTimeout(function(){logoTaps=0;},1500);if(logoTaps>=3){logoTaps=0;var p=prompt('🔒 Admin Password:');if(p===ADMIN_PASS){document.getElementById('adminBtn').style.display='block';alert('👑 Welcome Admin! Tap ADMIN button now.');}else if(p!==null){alert('Wrong password.');}}}
+function changeAdminPass(){var np=document.getElementById('newPass').value;if(!np||np.length<4){alert('Password must be at least 4 characters');return;}ADMIN_PASS=np;localStorage.setItem('msl_admin_pass',np);alert('Admin Password Changed! Remember it. New password: '+np);document.getElementById('newPass').value='';}
 function goHome(){hideAll();document.getElementById('home').style.display='block';document.getElementById('btnHome').classList.add('active');window.scrollTo(0,0);}
 function goNews(){hideAll();document.getElementById('news').style.display='block';document.getElementById('btnNews').classList.add('active');window.scrollTo(0,0);}
 function goLove(){hideAll();document.getElementById('love').style.display='block';document.getElementById('btnLove').classList.add('active');window.scrollTo(0,0);startAdTimer();}
@@ -128,7 +132,6 @@ function submitAdvert(){var org=document.getElementById('advOrg').value||'Busine
 function tickAllBoxes(cb){var boxes=document.querySelectorAll('.tickPlace');for(var i=0;i<boxes.length;i++){boxes[i].checked=cb.checked;}}
 function goLiveAdvert(){var places=[];var boxes=document.querySelectorAll('.tickPlace');for(var i=0;i<boxes.length;i++){if(boxes[i].checked)places.push(boxes[i].value);}if(document.getElementById('tickAll').checked)places=['ALL'];if(places.length===0){alert('Tick where advert is to feature: ALL / HOME / FIND LOVE / NEWS first');return;}document.getElementById('liveMsg').style.display='block';document.getElementById('liveMsg').innerText='✅ Advert is now LIVE in: '+places.join(', ')+'. It will show as middle advert.';alert('Advert Approved + GO LIVE in: '+places.join(', '));}
 function rejectAdvert(){document.getElementById('adminAdv').innerText='Rejected.';document.getElementById('liveMsg').style.display='none';alert('Advert Rejected.');}
-if(location.hash==='#admin'){document.getElementById('adminBtn').style.display='block';}
 </script>
 <div class="side" id="side"><b>Menu</b><span style="float:right;cursor:pointer" onclick="closeMenu()">X</span><hr><p onclick="goHome();closeMenu()">HOME</p><p onclick="goNews();closeMenu()">NEWS</p><p onclick="goLove();closeMenu()">FIND LOVE</p><p onclick="goAdv();closeMenu()">ADVERTISE</p></div>
 </body></html>

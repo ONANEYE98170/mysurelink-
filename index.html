@@ -52,11 +52,11 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 <button id="adminBtn" class="admin-btn" onclick="goAdmin()">ADMIN 👑</button>
 </nav>
 
-<div id="home"><div class="ad-box"><div style="font-size:22px;font-weight:900;color:#E65100">📢 ADVERTISE HERE</div><p>Reach thousands on MySureLink.</p><button class="ad-btn" onclick="goAdv()">POST YOUR ADVERT →</button></div>
+<div id="home" class="tab"><div class="ad-box"><div style="font-size:22px;font-weight:900;color:#E65100">📢 ADVERTISE HERE</div><p>Reach thousands on MySureLink.</p><button class="ad-btn" onclick="goAdv()">POST YOUR ADVERT →</button></div>
 <div class="box"><h3>🔥 Latest News</h3><div id="homeNews"><p style="font-size:13px;color:#888">No news yet.</p></div><button class="btn-blue" onclick="goNews()">SEE ALL NEWS →</button></div>
 <div class="box"><h3>Welcome to MySureLink</h3><p>Tap FIND LOVE. Advert sticks in MIDDLE only in Find Love.</p><p style="font-size:13px;margin-top:14px"><b>👁 Eye Toggle Demo:</b></p><div style="position:relative"><input id="passDemo" type="password" placeholder="Password - tap eye to see"><button class="eyeBtn" onclick="toggleEye('passDemo',this)">👁️</button></div></div></div>
 
-<div id="news">
+<div id="news" class="tab" style="display:none">
 <div class="box"><h3>📰 NEWS</h3>
 <div class="cat-row"><button class="active" onclick="filterNews(this,'ALL')">ALL</button><button onclick="filterNews(this,'EDUCATION')">EDUCATION</button><button onclick="filterNews(this,'SPORTS')">SPORTS</button><button onclick="filterNews(this,'BUSINESS AND ECONOMY')">BUSINESS AND ECONOMY</button><button onclick="filterNews(this,'LIFE')">LIFE</button><button onclick="filterNews(this,'RELIGION')">RELIGION</button><button onclick="filterNews(this,'POLITICS')">POLITICS</button><button onclick="filterNews(this,'HEALTH')">HEALTH</button><button onclick="filterNews(this,'NATURE')">NATURE</button><button onclick="filterNews(this,'ENTERTAINMENT')">ENTERTAINMENT</button></div>
 <div id="newsList"><div class="news-card" data-cat="GENERAL"><img src="logo.png"><div class="np"><b>Welcome to MySureLink News</b><br><span style="font-size:12px;color:#888">General</span><p style="font-size:14px">Stay informed. Admin approves every story before it goes live.</p><button class="btn-blue" onclick="shareNews('Welcome to MySureLink News')">🔗 COPY SHAREABLE LINK</button><input placeholder="Write a comment..."><button onclick="tryComment()">POST COMMENT</button></div></div></div>
@@ -66,11 +66,10 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 <label><b>Title</b></label><input id="newsTitle" placeholder="News Title">
 <label><b>Body of News</b></label><textarea id="newsContent" class="notepad" placeholder="Write full news body here..."></textarea><label>Pictorial or Video Evidence</label><input type="file" accept="image/*,video/*">
 <button class="btn-green" onclick="submitNews()">SUBMIT NEWS FOR REVIEW →</button><p id="newsSent" style="display:none;color:green;font-weight:bold">✅ Sent to Admin.</p></div>
-<div class="footer-ad"><b>📢 ADVERTS - FOOTER</b><br><span id="footerAdText">Advertise Here - Tap ADVERTISE to place your advert in NEWS footer.</span><br><button class="btn-green" style="margin-top:6px" onclick="goAdv()">PLACE ADVERT →</button></div>
-</div>
+<div class="footer-ad"><b>📢 ADVERTS - FOOTER (NEWS ONLY)</b><br><span id="footerAdText">Advertise Here - Tap ADVERTISE to place your advert in NEWS footer.</span><br><button class="btn-green" style="margin-top:6px" onclick="goAdv()">PLACE ADVERT →</button></div>
 </div>
 
-<div id="love">
+<div id="love" class="tab" style="display:none">
 <div class="box"><div class="warn">⚠️ THIS PLATFORM IS ONLY FOR LOVE SEARCH AND NOT FOR BUSINESS DISCUSSIONS OR BEGGING FOR FINANCIAL HELP. SCAMMERS, KEEP OFF.</div><br>
 <button class="btn-red" onclick="document.getElementById('scamBox').style.display='block'">ARE YOU SCAMMED? FILL THIS SCAM ALERT FORM</button>
 <div id="scamBox" style="display:none;margin-top:10px"><textarea id="scamText" placeholder="Report in not more than 50 words..."></textarea><button class="btn-green" onclick="submitScam()">SEND SCAM REPORT TO ADMIN</button></div></div>
@@ -93,7 +92,7 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 <div id="verifyBox" style="display:none;margin-top:10px"><p><b>Verification - Optional, For Full Access</b></p><label>Upload Evidence of Address</label><input type="file"><label>Upload Picture Verification (Selfie)</label><input type="file"><button class="btn-green" onclick="submitVerify()">SUBMIT FOR VERIFICATION</button><p id="verifyMsg" style="display:none;color:green;font-weight:bold">Submitted. Admin will verify you. You can still use Find Love while waiting.</p></div></div>
 </div>
 
-<div id="advertise">
+<div id="advertise" class="tab" style="display:none">
 <div class="box"><h3>📢 ADVERTISE ON MySureLink</h3><p style="font-size:13px">Fill form → Admin reviews + billing → Admin ticks where to feature → Go Live.</p>
 <input id="advOrg" placeholder="Organization / Business Name"><input id="advWhats" placeholder="WhatsApp Number"><input id="advProduct" placeholder="Product to Advertise"><textarea id="advContent" placeholder="Advert Content - What should people see?"></textarea>
 <p><b>Kind of Advert — Must Specify:</b></p>
@@ -104,7 +103,7 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 <button class="btn-green" onclick="submitAdvert()">SUBMIT ADVERT FOR REVIEW →</button><p id="advSent" style="display:none;color:green;font-weight:bold">✅ Sent to Admin.</p></div>
 </div>
 
-<div id="admin" style="display:none"><div class="box" style="border:2px solid gold"><h3>👑 ADMIN - Control Panel - Only You</h3>
+<div id="admin" class="tab" style="display:none"><div class="box" style="border:2px solid gold"><h3>👑 ADMIN - Control Panel - Only You</h3>
 <p style="font-size:12px;color:#666">Official / Admin Use Only: NEWS is FREE to read. Only members with account can comment.</p>
 <p><b>📰 News Waiting Review:</b></p><p id="adminNews">No news yet.</p>
 <div class="checkRow"><label><input type="checkbox" id="tickNewsAll" onclick="tickNewsBoxes(this)"> ALL</label><label><input type="checkbox" class="tickNews" value="HOME"> HOME</label><label><input type="checkbox" class="tickNews" value="FIND LOVE"> FIND LOVE</label><label><input type="checkbox" class="tickNews" value="NEWS"> NEWS</label></div>
@@ -130,12 +129,12 @@ var reqCount=0,swipeCount=0,adTimerInt=null,adTimeout=null,logoTaps=0,logoTimer=
 var ADMIN_PASS='mysurelink2027';
 try{var s=localStorage.getItem('msl_admin_pass');if(s)ADMIN_PASS=s;}catch(e){}
 var pendingAdText='',pendingAdOrg='',pendingAdKind='',pendingNewsTitle='',pendingNewsContent='',pendingNewsCat='';
-function setActive(id){var b=document.querySelectorAll('nav button');for(var i=0;i<b.length;i++){b[i].classList.remove('active');}var el=document.getElementById(id);if(el)el.classList.add('active');}
-function goHome(){setActive('btnHome');document.getElementById('home').scrollIntoView({behavior:'smooth'});}
-function goNews(){setActive('btnNews');document.getElementById('news').scrollIntoView({behavior:'smooth'});startNewsAdTimer();}
-function goLove(){setActive('btnLove');document.getElementById('love').scrollIntoView({behavior:'smooth'});startAdTimer();}
-function goAdv(){setActive('btnAdv');document.getElementById('advertise').scrollIntoView({behavior:'smooth'});}
-function goAdmin(){document.getElementById('admin').style.display='block';document.getElementById('admin').scrollIntoView({behavior:'smooth'});}
+function hideAll(){var t=document.getElementsByClassName('tab');for(var i=0;i<t.length;i++){t[i].style.display='none';}var b=document.querySelectorAll('nav button');for(var j=0;j<b.length;j++){b[j].classList.remove('active');}var o=document.getElementById('adOverlay');if(o)o.style.display='none';}
+function goHome(){hideAll();document.getElementById('home').style.display='block';document.getElementById('btnHome').classList.add('active');window.scrollTo(0,0);}
+function goNews(){hideAll();document.getElementById('news').style.display='block';document.getElementById('btnNews').classList.add('active');window.scrollTo(0,0);startNewsAdTimer();}
+function goLove(){hideAll();document.getElementById('love').style.display='block';document.getElementById('btnLove').classList.add('active');window.scrollTo(0,0);startAdTimer();}
+function goAdv(){hideAll();document.getElementById('advertise').style.display='block';document.getElementById('btnAdv').classList.add('active');window.scrollTo(0,0);}
+function goAdmin(){hideAll();document.getElementById('admin').style.display='block';window.scrollTo(0,0);}
 function openMenu(){document.getElementById('side').classList.add('open');}
 function closeMenu(){document.getElementById('side').classList.remove('open');}
 function tapLogo(){logoTaps++;clearTimeout(logoTimer);logoTimer=setTimeout(function(){logoTaps=0;},1500);if(logoTaps>=3){logoTaps=0;var p=prompt('🔒 Admin Password:');if(p===ADMIN_PASS){document.getElementById('adminBtn').style.display='block';goAdmin();}else if(p!==null){alert('Wrong password.');}}}

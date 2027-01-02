@@ -131,6 +131,45 @@ function copyAmb(){var c=document.getElementById('ambCode').value;try{navigator.
 function submitCrew(){document.getElementById('crewMsg').style.display='block';document.getElementById('adminPartner').innerText='New News Crew: '+(document.getElementById('crewName').value||'Applicant');alert('News Crew Application Sent.');}
 function openServe(){openModal('serveModal');}function submitServe(){var t=document.getElementById('serveText').value;document.getElementById('adminServe').innerText=t;alert('Thank you!');closeModal('serveModal');}function deleteServe(){document.getElementById('adminServe').innerText='No How Can We Serve You Better yet.';alert('Observation Deleted.');}
 function openComplaint(){openModal('complaintModal');}function submitComplaint(){var t=document.getElementById('complaintText').value;document.getElementById('adminComplaint').innerText=t;alert('Complaint Submitted.');closeModal('complaintModal');}function deleteComplaint(){document.getElementById('adminComplaint').innerText='No complaint yet.';alert('Complaint Deleted.');}
+  // --- FIX: Save News + Share Link ---
+function getSavedNews(){
+  try{ return JSON.parse(localStorage.getItem('msl_news')||'[]'); }catch(e){ return []; }
+}
+function saveNewsToStorage(title, cat, content){
+  var all = getSavedNews();
+  all.unshift({title:title, cat:cat, content:content, time:Date.now()});
+  try{ localStorage.setItem('msl_news', JSON.stringify(all)); }catch(e){}
+}
+function renderSavedNews(){
+  var all = getSavedNews();
+  if(!all.length) return;
+  var html = '';
+  for(var i=0;i<all.length;i++){
+    var n = all[i];
+    var link = 'https://www.mysurelink.com/#news-'+encodeURIComponent(n.title);
+    html += '<div class="news-card" data-cat="'+n.cat+'"><img src="logo.png"><div class="np"><b>'+n.title+'</b><br><span style="font-size:12px;color:#888">'+n.cat+'</span><p style="font-size:14px">'+n.content+'</p><button class="btn-blue" onclick="shareNews(\''+n.title.replace(/'/g,'')+'\')">🔗 COPY SHAREABLE LINK</button> <button class="btn-gold" onclick="saveNews(this)">🔖 Save</button><p style="font-size:12px;color:#888">Shareable Link: '+link+'</p><input placeholder="Write a comment..."><button onclick="tryComment()">POST COMMENT</button></div></div>';
+  }
+  document.getElementById('newsList').innerHTML = html + document.getElementById('newsList').innerHTML;
+  document.getElementById('homeNews').innerHTML = html;
+}
+// Override old goLiveNews to also save
+var oldGoLiveNews = goLiveNews;
+goLiveNews = function(){
+  if(!pendingNewsTitle){ alert('No news to go live.'); return; }
+  saveNewsToStorage(pendingNewsTitle, pendingNewsCat, pendingNewsContent);
+  oldGoLiveNews();
+};
+// Load saved news on start + handle share link
+window.addEventListener('load', function(){
+  renderSavedNews();
+  setTimeout(function(){
+    if(location.hash.indexOf('#news-')===0){
+      var title = decodeURIComponent(location.hash.replace('#news-',''));
+      showPage('news','btnNews');
+      setTimeout(function(){ alert('Opening news: '+title); }, 500);
+    }
+  }, 500);
+});
 </script>
 <div class="side" id="side"><b>Menu</b><span style="float:right;cursor:pointer" onclick="closeMenu()">X</span><hr><p onclick="needLogin('circles');closeMenu()">👥 Circles</p><p onclick="needLogin('saved');closeMenu()">🔖 Saved</p><p onclick="needLogin('profile');closeMenu()">👤 Profile</p><p onclick="showPage('partnerAmb');closeMenu()">🤝 Partner With Us — Ambassador</p><p onclick="showPage('partnerCrew');closeMenu()">📰 Partner With Us — News Crew</p><p onclick="inviteFriends();closeMenu()">🔗 Invite Friends</p></div>
 </body></html>
